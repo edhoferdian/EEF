@@ -79,15 +79,31 @@ you whether it's plain Python, Django, or FastAPI, but `manage.py` does.
 | `build.gradle.kts` has `org.jetbrains.compose` | `references/compose-multiplatform.md` | `android.md` |
 | any `.csproj`/`.fsproj`/`.sln` file | `references/dotnet.md` | — |
 | `CMakeLists.txt`, or any `.cpp`/`.hpp`/`.cc` file in scope | `references/cpp.md` | — |
+| C++ in scope that looks like engine or real-time code (a main loop, `vulkan/`/`d3d12.h`/`SDL`/`entt` includes, `engine/`/`renderer/`/`ecs/` folders), a `.uproject`/`UCLASS`, or `Q_OBJECT`/`find_package(Qt6)` | `references/cpp-game-engine.md` | `cpp.md` |
 | `torch` import or dependency in scope | `references/pytorch.md` | `code-review-edho-ferdian/references/mle-lens.md` |
 | any `.pl`/`.pm`/`.t` file, or `cpanfile`/`Makefile.PL`/`.perlcriticrc` at repo root | `references/perl.md` | — |
 | `oh-package.json5`/`module.json5` at repo root, or `.ets` files in scope | `references/arkts.md` | — |
 | `Gemfile` at repo root, `config/routes.rb`, or `.rb`/`.rake`/`.erb` files in scope | `references/ruby.md` | — |
+| `tsconfig.json` at the repo root or in a workspace package, or any `.ts`/`.tsx` file in scope (base layer under the React/Angular/Nest/Vue/React Native rows) | `references/typescript.md` | — |
+| `package.json` with no TypeScript, or any `.js`/`.mjs`/`.cjs` file in scope | `references/javascript-node.md` | — |
+| `composer.json` without `laravel/framework`, any `.php` file with no `artisan`, `config/bundles.php` (Symfony), or `wp-config.php`/a plugin header (WordPress) | `references/php.md` | — |
+| any `.c` file (or a `.h` with no C++ siblings), or a C `Makefile`/`meson.build` | `references/c.md` | — |
+| any `.sh`/`.bash`/`.zsh`/`.ps1`/`.psm1` file, or non-trivial shell in CI/Makefile/Dockerfile | `references/shell.md` | — |
+| any `.sql` file, a SQL migrations folder, a dbt project, or substantial SQL in code strings | `references/sql.md` | — |
+| any `.lua` file with no Roblox markers (`.luacheckrc`, `.rockspec`, LÖVE/Neovim/embedded host) | `references/lua.md` | — |
+| `default.project.json`, `wally.toml`, `selene.toml`, `.rbxl`/`.rbxm`, `--!strict` headers, or Roblox service calls in `.lua`/`.luau` files | `references/luau-roblox.md` | `lua.md` |
+| `mix.exs` at the repo root, or any `.ex`/`.exs` file in scope | `references/elixir.md` | — |
+| `build.sbt`/`build.sc`, or any `.scala`/`.sc` file in scope | `references/scala.md` | — |
+| `DESCRIPTION`/`renv.lock`, or any `.R`/`.Rmd`/`.qmd` file in scope | `references/r.md` | — |
+| `build.zig`/`build.zig.zon`, or any `.zig` file in scope | `references/zig.md` | — |
+| any `.sol` file, `foundry.toml`, or a Hardhat config (security depth: `security-review-edho-ferdian`'s smart-contract section) | `references/solidity.md` | — |
 | Any `.py` file in scope and no Python framework row above matched | `references/python.md` alone | — |
 
 Multiple signals can be true at once — load every reference that matches
 (e.g. a Django project with a React frontend in the same repo loads
-`react.md` + `python.md` + `python-django.md`; a Django project that also
+`react.md` + `python.md` + `python-django.md`; a Roblox project loads
+`luau-roblox.md` + `lua.md`; a C++ game engine loads `cpp.md` +
+`cpp-game-engine.md`; a Django project that also
 uses Celery loads `python.md` + `python-django.md` + `python-django-
 celery.md`). State which lens file(s) you loaded in the Phase 0 summary,
 same as the other conditional lenses. If no signal matches (a stack without
@@ -152,7 +168,8 @@ extension.
 ## Lens maturity
 
 Angular, NestJS, Python, and React lenses are field-proven; every other
-stack's lens is **FOLD-M** — medium-depth and plausible, but not yet
+stack's lens is **FOLD-M** (the C++ engine and Luau/Roblox lenses are
+user-active, so expect them to meet real code first) — medium-depth and plausible, but not yet
 verified against a real project, so its findings get the same confidence
 discipline as the Ground-truth rule above, not field-proven trust. Kotlin
 and the four mobile stacks (React Native, Flutter, Android, Compose
@@ -162,6 +179,13 @@ general SEC-01/02/10 codes and name the gap rather than inventing
 stack-specific criteria. Per-stack history, status, and provenance live in
 `references/lens-status.md` — open it when adding a stack or auditing where
 a lens came from, not on a normal review.
+
+## Usage sections
+
+Every lens ends with a `## Usage` section (when it loads, example requests in
+Indonesian and English, a parameters table, one worked review). Read it to see
+which knobs a lens supports; pass them in the request, or leave them at their
+defaults.
 
 ## Worked examples
 
