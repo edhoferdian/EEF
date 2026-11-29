@@ -55,10 +55,12 @@ different work (e.g. "review the design" = motion review or code review?).
 | Situation | Load |
 |---|---|
 | Build/compile/startup error, stack trace | `build-fix-edho-ferdian` |
+| Builds fine but behaves wrong: failing test, flaky run, wrong output, 500 for some users | `build-fix-edho-ferdian` (`references/debugging-method.md`) |
 | A button/form does nothing or state snaps back | `click-path-audit-edho-ferdian` |
 | Slow, laggy, memory leak | `performance-audit-edho-ferdian` |
 | Production down, incident, rollback | `deployment-ops-edho-ferdian` |
 | Not on Google | `seo-audit-edho-ferdian` |
+| Add a language, translate locale files, a key missing in one language | `i18n-edho-ferdian` |
 | Billing incident, double charge, refund request | `billing-ops-edho-ferdian` |
 | Network, DNS, homelab | `networking-ops-edho-ferdian` |
 

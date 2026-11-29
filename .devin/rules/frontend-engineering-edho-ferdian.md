@@ -124,6 +124,7 @@ and follow it — don't write its part from memory.
 - A user-journey test → `e2e-testing-edho-ferdian`
 - Page speed, bundle size or Core Web Vitals → `performance-audit-edho-ferdian`
 - Meta tags, indexing, structured data → `seo-audit-edho-ferdian`
+- More than one language, locale files, translation completeness → `i18n-edho-ferdian`
 - Reviewing the finished change → `code-review-edho-ferdian`
 
 ## Language routing (fixed — see skill-authoring-edho-ferdian's canonical contract)

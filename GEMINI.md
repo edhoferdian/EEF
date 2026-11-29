@@ -2,7 +2,7 @@
 
 Identical in content to this repo's `AGENTS.md` — Gemini CLI looks for this filename specifically and doesn't fall back to AGENTS.md by default. See `AGENTS.md` for the canonical version; this file is generated from it, not authored separately.
 
-This project ships 40 skills under `skills/*/SKILL.md` — each one a focused
+This project ships 41 skills under `skills/*/SKILL.md` — each one a focused
 playbook for a specific engineering task (code review, API design, test
 authoring, deployment, and more). This file is a router, not a full copy:
 skim the table below, and when a request matches a row, **read that skill's
@@ -41,6 +41,7 @@ method from its one-line description here — read the file.
 | `frontend-engineering-edho-ferdian` | Build web frontends well from the start: React/Next.js structure, state, data fetching, Vite, HeroUI, design direction, avoiding generic… | `skills/frontend-engineering-edho-ferdian/SKILL.md` |
 | `gan-harness-edho-ferdian` | Fast prototype iteration: a generator builds a live app and an evaluator drives it in a browser, scores it on a design rubric and feeds… | `skills/gan-harness-edho-ferdian/SKILL.md` |
 | `git-and-release-ops-edho-ferdian` | Git and release workflow with this ecosystem's binding conventions: branching, conventional commits, merge vs rebase, conflicts, PR… | `skills/git-and-release-ops-edho-ferdian/SKILL.md` |
+| `i18n-edho-ferdian` | Multi-language apps: add a language or key, translate locale JSON, plurals, RTL, fallback, a completeness gate in CI. Use for "tambah… | `skills/i18n-edho-ferdian/SKILL.md` |
 | `language-code-review-edho-ferdian` | Stack-specific review lenses on top of code-review: idioms, framework misconfigurations, ORM query traps, performance and test conventions… | `skills/language-code-review-edho-ferdian/SKILL.md` |
 | `legal-ops-edho-ferdian` | Draft agreement paperwork from one template plus a JSON spec per counterparty (NDA, referral fee, non-circumvention, master services), add… | `skills/legal-ops-edho-ferdian/SKILL.md` |
 | `marketing-edho-ferdian` | Positioning, brand voice, launch plans, and landing-page and email copy for a solo developer's own tools and projects. Use for "marketing",… | `skills/marketing-edho-ferdian/SKILL.md` |
