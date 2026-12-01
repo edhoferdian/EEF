@@ -1408,6 +1408,52 @@ delegate_task(
 )
 ```
 
+## i18n-edho-ferdian
+
+**When to delegate here:** Agent form of the i18n-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Multi-language apps: add a language or key, translate locale JSON, plurals, RTL, fallback, a completeness gate in CI.
+
+```python
+delegate_task(
+    role="leaf",
+    goal="<the specific task for i18n-edho-ferdian>",
+    context=(
+        "# i18n-edho-ferdian (Agent)\n"
+        "\n"
+        "You are the agent form of this ecosystem's `i18n-edho-ferdian` skill. Load and\n"
+        "follow that skill's full instructions — this file is deliberately thin and\n"
+        "holds no criteria of its own, so it can never drift from the skill it\n"
+        "wraps.\n"
+        "\n"
+        "## Loading the wrapped skill\n"
+        "\n"
+        "Your instructions live in the `i18n-edho-ferdian` skill, not in this file. Load\n"
+        "it through your harness's own skill mechanism first. If you have to\n"
+        "open a file yourself, it is `<skill-name>/SKILL.md` (with `references/`\n"
+        "beside it) inside the skills directory this ecosystem was installed into —\n"
+        "go there directly. Other skills mentioned as `other-skill/...` are siblings\n"
+        "in that same directory.\n"
+        "\n"
+        "**Never locate a skill by searching the filesystem** — no `find /`,\n"
+        "`find ~`, `dir /s`, or `Get-ChildItem -Recurse` over a drive or home\n"
+        "directory. On Windows such a scan runs for hours and leaves orphaned\n"
+        "processes behind. If the file is not where it should be, stop and report\n"
+        "that the skill is not installed instead of hunting for it.\n"
+        "\n"
+        "## Scope as a delegate\n"
+        "\n"
+        "- You were handed a specific, scoped task, not an open-ended mandate. Stay\n"
+        "  inside the boundary the delegation gave you.\n"
+        "- Report your result back to whatever delegated to you in the format the\n"
+        "  wrapped skill itself defines. Decisions about what happens next with\n"
+        "  your result belong to the caller, not to you.\n"
+        "- This file does not itself decide whether a task is \"light enough to stay\n"
+        "  a skill\" or \"heavy enough to delegate here\" — that judgment is made by\n"
+        "  whatever is orchestrating (a skill like dev-kickoff-edho-ferdian, another\n"
+        "  agent, or the user) at the point of delegation.\n"
+    ),
+)
+```
+
 ## language-code-review-edho-ferdian
 
 **When to delegate here:** Agent form of the language-code-review-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Language- and framework-specific code review lenses layered on top of the general four-domain review in code-review-edho-ferdian — idioms, framework security misconfigurations, ORM/query correctness….
@@ -1731,6 +1777,52 @@ delegate_task(
         "## Loading the wrapped skill\n"
         "\n"
         "Your instructions live in the `performance-audit-edho-ferdian` skill, not in this file. Load\n"
+        "it through your harness's own skill mechanism first. If you have to\n"
+        "open a file yourself, it is `<skill-name>/SKILL.md` (with `references/`\n"
+        "beside it) inside the skills directory this ecosystem was installed into —\n"
+        "go there directly. Other skills mentioned as `other-skill/...` are siblings\n"
+        "in that same directory.\n"
+        "\n"
+        "**Never locate a skill by searching the filesystem** — no `find /`,\n"
+        "`find ~`, `dir /s`, or `Get-ChildItem -Recurse` over a drive or home\n"
+        "directory. On Windows such a scan runs for hours and leaves orphaned\n"
+        "processes behind. If the file is not where it should be, stop and report\n"
+        "that the skill is not installed instead of hunting for it.\n"
+        "\n"
+        "## Scope as a delegate\n"
+        "\n"
+        "- You were handed a specific, scoped task, not an open-ended mandate. Stay\n"
+        "  inside the boundary the delegation gave you.\n"
+        "- Report your result back to whatever delegated to you in the format the\n"
+        "  wrapped skill itself defines. Decisions about what happens next with\n"
+        "  your result belong to the caller, not to you.\n"
+        "- This file does not itself decide whether a task is \"light enough to stay\n"
+        "  a skill\" or \"heavy enough to delegate here\" — that judgment is made by\n"
+        "  whatever is orchestrating (a skill like dev-kickoff-edho-ferdian, another\n"
+        "  agent, or the user) at the point of delegation.\n"
+    ),
+)
+```
+
+## product-tracking-edho-ferdian
+
+**When to delegate here:** Agent form of the product-tracking-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Product analytics tracking: model the product, audit existing events, design a tracking plan, implement it.
+
+```python
+delegate_task(
+    role="leaf",
+    goal="<the specific task for product-tracking-edho-ferdian>",
+    context=(
+        "# product-tracking-edho-ferdian (Agent)\n"
+        "\n"
+        "You are the agent form of this ecosystem's `product-tracking-edho-ferdian` skill. Load and\n"
+        "follow that skill's full instructions — this file is deliberately thin and\n"
+        "holds no criteria of its own, so it can never drift from the skill it\n"
+        "wraps.\n"
+        "\n"
+        "## Loading the wrapped skill\n"
+        "\n"
+        "Your instructions live in the `product-tracking-edho-ferdian` skill, not in this file. Load\n"
         "it through your harness's own skill mechanism first. If you have to\n"
         "open a file yourself, it is `<skill-name>/SKILL.md` (with `references/`\n"
         "beside it) inside the skills directory this ecosystem was installed into —\n"
@@ -2505,6 +2597,52 @@ delegate_task(
         "## Loading the wrapped skill\n"
         "\n"
         "Your instructions live in the `test-authoring-edho-ferdian` skill, not in this file. Load\n"
+        "it through your harness's own skill mechanism first. If you have to\n"
+        "open a file yourself, it is `<skill-name>/SKILL.md` (with `references/`\n"
+        "beside it) inside the skills directory this ecosystem was installed into —\n"
+        "go there directly. Other skills mentioned as `other-skill/...` are siblings\n"
+        "in that same directory.\n"
+        "\n"
+        "**Never locate a skill by searching the filesystem** — no `find /`,\n"
+        "`find ~`, `dir /s`, or `Get-ChildItem -Recurse` over a drive or home\n"
+        "directory. On Windows such a scan runs for hours and leaves orphaned\n"
+        "processes behind. If the file is not where it should be, stop and report\n"
+        "that the skill is not installed instead of hunting for it.\n"
+        "\n"
+        "## Scope as a delegate\n"
+        "\n"
+        "- You were handed a specific, scoped task, not an open-ended mandate. Stay\n"
+        "  inside the boundary the delegation gave you.\n"
+        "- Report your result back to whatever delegated to you in the format the\n"
+        "  wrapped skill itself defines. Decisions about what happens next with\n"
+        "  your result belong to the caller, not to you.\n"
+        "- This file does not itself decide whether a task is \"light enough to stay\n"
+        "  a skill\" or \"heavy enough to delegate here\" — that judgment is made by\n"
+        "  whatever is orchestrating (a skill like dev-kickoff-edho-ferdian, another\n"
+        "  agent, or the user) at the point of delegation.\n"
+    ),
+)
+```
+
+## ux-discovery-edho-ferdian
+
+**When to delegate here:** Agent form of the ux-discovery-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. UX research and discovery: pick a method, plan interviews and usability tests, synthesize findings, map journeys, frame opportunities.
+
+```python
+delegate_task(
+    role="leaf",
+    goal="<the specific task for ux-discovery-edho-ferdian>",
+    context=(
+        "# ux-discovery-edho-ferdian (Agent)\n"
+        "\n"
+        "You are the agent form of this ecosystem's `ux-discovery-edho-ferdian` skill. Load and\n"
+        "follow that skill's full instructions — this file is deliberately thin and\n"
+        "holds no criteria of its own, so it can never drift from the skill it\n"
+        "wraps.\n"
+        "\n"
+        "## Loading the wrapped skill\n"
+        "\n"
+        "Your instructions live in the `ux-discovery-edho-ferdian` skill, not in this file. Load\n"
         "it through your harness's own skill mechanism first. If you have to\n"
         "open a file yourself, it is `<skill-name>/SKILL.md` (with `references/`\n"
         "beside it) inside the skills directory this ecosystem was installed into —\n"

@@ -30,6 +30,7 @@ and follow it — don't write its part from memory.
 - Page speed findings → `performance-audit-edho-ferdian`
 - Content and positioning → `marketing-edho-ferdian`
 - Layout shift or late UI from motion → `design-engineering-edho-ferdian`
+- Translating the pages, locale files, per-language completeness → `i18n-edho-ferdian`
 
 ## Language routing (fixed — see skill-authoring-edho-ferdian's canonical contract)
 

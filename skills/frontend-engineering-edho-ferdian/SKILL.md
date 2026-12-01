@@ -1,12 +1,11 @@
 ---
 name: frontend-engineering-edho-ferdian
 description: >-
-  Build web frontends well from the start: React/Next.js structure, state,
-  data fetching, Vite, HeroUI, design direction, avoiding generic AI-looking
-  UI. Use for any new or changed tampilan, halaman, landing page, dashboard
-  or komponen: "buatkan halaman", "bikin landing page", "ubah tampilan",
-  "struktur component ini", "setup Vite", "biar UI-nya gak keliatan AI
-  banget", "desainnya generic banget".
+  Build web frontends: React/Next.js structure, state, data fetching, Vite,
+  HeroUI, design direction, no generic AI-looking UI. Use for any new or
+  changed tampilan, halaman, landing page, dashboard or komponen: "buatkan
+  halaman", "bikin landing page", "ubah tampilan", "struktur component ini",
+  "setup Vite", "desainnya generic banget".
 metadata:
   last_reviewed: "2026-09-19"
 ---
@@ -132,6 +131,7 @@ and follow it — don't write its part from memory.
 - A user-journey test → `e2e-testing-edho-ferdian`
 - Page speed, bundle size or Core Web Vitals → `performance-audit-edho-ferdian`
 - Meta tags, indexing, structured data → `seo-audit-edho-ferdian`
+- More than one language, locale files, translation completeness → `i18n-edho-ferdian`
 - Reviewing the finished change → `code-review-edho-ferdian`
 
 ## Language routing (fixed — see skill-authoring-edho-ferdian's canonical contract)
