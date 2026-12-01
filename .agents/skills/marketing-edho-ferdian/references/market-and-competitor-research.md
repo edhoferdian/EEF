@@ -252,3 +252,40 @@ Order matters: decisions first, methodology last.
 - **Blending dimensions into a total.** Hides the asymmetry that matters.
 - **Running the deep path for a decision that doesn't need it.** Most
   requests are answered by `SKILL.md` Step 1 item 4 in five minutes.
+
+---
+
+## Appendix — Win/loss review
+
+Desk research tells you what rivals say; a win/loss review tells you why
+real buyers chose. Use it when you have a handful of recent deals, trials
+or enquiries (won, lost, and "chose nothing") and want to adjust positioning
+or the competitor profile with evidence.
+
+1. **List the decisions.** For each: date, who decided, outcome (won, lost to
+   a named rival, lost to doing nothing or a spreadsheet), and the source of
+   what you know (the buyer's own words, your notes, a call). Mark what is
+   observed and what is inferred.
+2. **Ask the buyer, briefly and honestly.** Short, optional, no pressure to
+   buy; ask for the real reason, not praise. Typical prompts: what were you
+   trying to get done, what else did you consider, what decided it, what
+   almost stopped you. A person sends these; do not guess answers.
+3. **Code the reasons.** Tag each decision with the deciding factor (price,
+   a missing feature, trust, timing, ease of setup, an existing habit, the
+   alternative's strength). Count tags only as patterns, never as
+   statistics, when the sample is small; say the sample size.
+4. **Feed the research.** Reasons that repeat go into the competitor profile
+   cards ("Read for us") and the tension plot; claims you cannot yet support
+   come out of the positioning. A rival you never lose to is not Direct tier.
+5. **Do not overfit.** One loud loss is an anecdote. Act on a reason when it
+   appears in several decisions or is cheap to test.
+
+**Usage.** Loads when the user has real deal or trial outcomes to learn from
+("kenapa kita kalah", "win loss", "analisis calon klien yang batal"). Example
+invocations: "Kenapa 5 dari 8 calon klien memilih kompetitor?" / "Run a
+win/loss review on these six lost trials." Parameters: `decisions`
+(required: list with outcome and source), `rival` (optional, default: all
+named), `sample note` (optional, default: state the count). Worked example:
+eight decisions, three lost to a spreadsheet, each citing setup effort; the
+profile card gains "main substitute: spreadsheet", and the onboarding path
+(`onboarding-and-retention.md`) is cut before touching price.

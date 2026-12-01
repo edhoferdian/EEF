@@ -28,6 +28,8 @@ rusak. Skill ini mengaudit itu secara sistematis, bukan menebak-nebak.
 
 `references/fix-recipes.md` — curl checks that prove a finding, and Next.js/HTML fixes for metadata, sitemap, robots, JSON-LD, hreflang, redirects. Read it when doing the work, not before routing.
 
+`references/information-architecture.md` — one job per page, findable key messages, internal linking and URL structure audit. `references/site-migration.md` — URL inventory, redirect map, launch checks and a two-week watch when a site moves.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
