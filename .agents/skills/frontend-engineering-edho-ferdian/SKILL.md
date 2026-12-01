@@ -1,12 +1,11 @@
 ---
 name: frontend-engineering-edho-ferdian
 description: >-
-  Build web frontends well from the start: React/Next.js structure, state,
-  data fetching, Vite, HeroUI, design direction, avoiding generic AI-looking
-  UI. Use for any new or changed tampilan, halaman, landing page, dashboard
-  or komponen: "buatkan halaman", "bikin landing page", "ubah tampilan",
-  "struktur component ini", "setup Vite", "biar UI-nya gak keliatan AI
-  banget", "desainnya generic banget".
+  Build web frontends: React/Next.js structure, state, data fetching, Vite,
+  HeroUI, design direction, no generic AI-looking UI. Use for any new or
+  changed tampilan, halaman, landing page, dashboard or komponen: "buatkan
+  halaman", "bikin landing page", "ubah tampilan", "struktur component ini",
+  "setup Vite", "desainnya generic banget".
 metadata:
   last_reviewed: "2026-09-19"
 ---

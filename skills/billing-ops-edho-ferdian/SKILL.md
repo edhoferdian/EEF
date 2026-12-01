@@ -1,12 +1,11 @@
 ---
 name: billing-ops-edho-ferdian
 description: >-
-  Diagnose billing and subscription incidents (duplicate subscriptions,
-  failed checkout, double charges, broken billing portal) and verify
-  pricing/entitlement claims against the code. Refunds, credits and
-  cancellations need an explicit go-ahead. Use for "pelanggan minta refund",
-  "subscription ganda", "checkout gagal", "kena tagih dua kali", "billing
-  portal rusak".
+  Diagnose billing incidents (duplicate subscriptions, failed checkout,
+  double charges, broken portal) and verify pricing/entitlement claims
+  against code. Refunds, credits, cancellations need an explicit go-ahead.
+  Use for "pelanggan minta refund", "subscription ganda", "checkout gagal",
+  "kena tagih dua kali", "billing portal rusak".
 metadata:
   last_reviewed: "2026-09-09"
 ---

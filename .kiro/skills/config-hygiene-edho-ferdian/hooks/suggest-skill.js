@@ -84,6 +84,8 @@ const ROUTES = [
   { skills: ["security-review-edho-ferdian"], re: /\b(keamanan|security|vulnerab\w*|celah keamanan|xss|sql injection|aman gak|audit keamanan)\b/i },
   { skills: ["test-authoring-edho-ferdian"], re: /\b(unit test|tulis test|bikin test|testing|pytest|vitest|jest|tes unit)\b/i },
   { skills: ["e2e-testing-edho-ferdian"], re: /\b(e2e|end-to-end|playwright|cypress|alur pengguna|user flow)\b/i },
+  { skills: ["product-tracking-edho-ferdian"], re: /\b(tracking plan|event tracking|analytics event|product analytics|audit tracking|pasang analytics|metrik produk|north star|event apa yang)\b/i },
+  { skills: ["ux-discovery-edho-ferdian"], re: /\b(riset user|user research|wawancara (user|pengguna)|usability test|journey map|service blueprint|persona)\b/i },
   { skills: ["i18n-edho-ferdian"], re: /\b(i18n|l10n|locale|terjemah\w*|tambah bahasa|multi-?bahasa|translation|translate|localiz\w+|bahasa baru|rtl)\b/i },
   { skills: ["seo-audit-edho-ferdian"], re: /\b(seo|meta tags?|sitemap|robots\.txt|google search|structured data|muncul di google)\b/i },
   { skills: ["deployment-ops-edho-ferdian"], re: /\b(deploy|rilis ke production|production down|rollback|ci\/cd|pipeline|postmortem|insiden)\b/i },

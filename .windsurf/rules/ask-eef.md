@@ -33,6 +33,8 @@ different work (e.g. "review the design" = motion review or code review?).
 | A codebase with no docs, need to understand it first | `spec-mining-edho-ferdian` → then `dev-kickoff-edho-ferdian` |
 | A big technical decision (architecture, monolith vs services, "apa yang rusak kalau…") | `system-design-edho-ferdian` |
 | "Riset dulu", compare tools, current facts | `research-ops-edho-ferdian` |
+| Understand users before building: interviews, usability test, journey map, persona | `ux-discovery-edho-ferdian` |
+| Decide what product events to track, audit analytics, tracking plan | `product-tracking-edho-ferdian` |
 
 ### Building
 

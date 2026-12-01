@@ -1,8 +1,8 @@
 ---
 name: i18n-edho-ferdian
 description: >-
-  Multi-language apps: add a language or key, translate locale JSON, plurals,
-  RTL, fallback, a completeness gate in CI. Use for "tambah bahasa",
+  Multi-language apps: add a language or key, translate locale JSON,
+  fallback, a completeness gate in CI. Use for "tambah bahasa",
   "terjemahkan", "i18n", "sinkronkan locale", "ada key yang belum
   diterjemahkan".
 metadata:

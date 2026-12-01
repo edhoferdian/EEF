@@ -1285,6 +1285,42 @@
         }
       }
     },
+    "product-tracking-edho-ferdian": {
+      "tier": "standard",
+      "effort": "medium",
+      "profiles": {
+        "hemat": {
+          "claude": {
+            "model": "sonnet",
+            "effort": "low"
+          },
+          "codex": {
+            "model": "gpt-6.1-sol",
+            "effort": "low"
+          }
+        },
+        "seimbang": {
+          "claude": {
+            "model": "sonnet",
+            "effort": "medium"
+          },
+          "codex": {
+            "model": "gpt-6.1-sol",
+            "effort": "medium"
+          }
+        },
+        "maksimal": {
+          "claude": {
+            "model": "sonnet",
+            "effort": "high"
+          },
+          "codex": {
+            "model": "gpt-6.1-sol",
+            "effort": "high"
+          }
+        }
+      }
+    },
     "research-fact-checker-edho-ferdian": {
       "tier": "standard",
       "effort": "high",
@@ -1785,6 +1821,42 @@
           "codex": {
             "model": "gpt-6.1-sol",
             "effort": "xhigh"
+          }
+        }
+      }
+    },
+    "ux-discovery-edho-ferdian": {
+      "tier": "standard",
+      "effort": "medium",
+      "profiles": {
+        "hemat": {
+          "claude": {
+            "model": "sonnet",
+            "effort": "low"
+          },
+          "codex": {
+            "model": "gpt-6.1-sol",
+            "effort": "low"
+          }
+        },
+        "seimbang": {
+          "claude": {
+            "model": "sonnet",
+            "effort": "medium"
+          },
+          "codex": {
+            "model": "gpt-6.1-sol",
+            "effort": "medium"
+          }
+        },
+        "maksimal": {
+          "claude": {
+            "model": "sonnet",
+            "effort": "high"
+          },
+          "codex": {
+            "model": "gpt-6.1-sol",
+            "effort": "high"
           }
         }
       }
