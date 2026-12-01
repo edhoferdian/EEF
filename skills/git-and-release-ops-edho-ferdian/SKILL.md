@@ -1,12 +1,11 @@
 ---
 name: git-and-release-ops-edho-ferdian
 description: >-
-  Git and release workflow with this ecosystem's binding conventions:
-  branching, conventional commits, merge vs rebase, conflicts, PR readiness,
-  CI failure triage, releases and changelogs. Load it even for a quick
-  commit-message question. Use for "strategi branch", "commit message-nya
-  apa", "rebase atau merge", "PR ini siap merge belum", "CI merah", "bikin
-  release".
+  Git and release workflow: branching, conventional commits, merge vs
+  rebase, conflicts, PR readiness, CI failure triage, releases, changelogs.
+  Load it even for a quick commit-message question. Use for "strategi
+  branch", "commit message-nya apa", "rebase atau merge", "PR ini siap merge
+  belum", "CI merah", "bikin release".
 metadata:
   last_reviewed: "2026-10-08"
 ---

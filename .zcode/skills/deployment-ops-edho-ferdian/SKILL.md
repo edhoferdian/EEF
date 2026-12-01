@@ -2,11 +2,10 @@
 name: deployment-ops-edho-ferdian
 description: >-
   Ship a build and keep it healthy: release strategy, CI/CD gates, health
-  checks and Kubernetes, rollback, readiness verdict, dashboards,
-  post-deploy watch, and production incidents with postmortems. Use for
-  "deploy ini gimana", "pipeline CI/CD", "rollback", "siap rilis belum",
-  "pantau setelah deploy", "production down", "ada insiden", "tulis
-  postmortem".
+  checks, Kubernetes, rollback, readiness verdict, post-deploy watch,
+  incidents and postmortems. Use for "deploy ini gimana", "pipeline CI/CD",
+  "rollback", "siap rilis belum", "pantau setelah deploy", "production
+  down", "ada insiden", "tulis postmortem".
 metadata:
   last_reviewed: "2026-10-29"
 ---

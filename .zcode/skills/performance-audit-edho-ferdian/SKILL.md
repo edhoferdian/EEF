@@ -2,11 +2,10 @@
 name: performance-audit-edho-ferdian
 description: >-
   Measure, fix, re-measure: profile with real tooling (Lighthouse, bundle
-  analyzers, heap snapshots, profilers, EXPLAIN), fix, and prove the delta.
-  Load it whenever something is reported slow, even when the cause looks
-  obvious in the code. Use for "app terasa lambat", "kenapa lemot", "lama
-  banget kebukanya", "optimize performance", "find memory leak", "why is
-  this slow".
+  analyzers, heap snapshots, EXPLAIN), fix, prove the delta. Load it
+  whenever something is reported slow. Use for "app terasa lambat", "kenapa
+  lemot", "lama banget kebukanya", "optimize performance", "find memory
+  leak", "why is this slow".
 metadata:
   last_reviewed: "2026-10-09"
 ---
