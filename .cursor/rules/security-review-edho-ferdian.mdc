@@ -147,6 +147,17 @@ Phase 4  Report                             (Mode A only — Mode B reports via 
 1. **Scope.** Single file, module, or `git diff` against base — same
    scoping rule as `code-review-edho-ferdian` Phase 0: default to the change
    set in a repo, whole-file/module only when asked or there's no diff.
+   **Size a diff range before reading it.** Write the range two-sided
+   (`<merge-base>..HEAD`, or `<sha>^..<sha>`; never a bare sha, which git
+   compares against the working tree), then count it:
+   `git diff --numstat <range> -- <scope dirs>`. Lines are files; the sum of
+   the two number columns is changed lines. A `-` row (binary or `-diff`
+   file) has no readable count, and an unknown count is never small, so treat
+   that range as large. No changed files means nothing to review: say so and
+   stop. Roughly 5 files and 300 lines or less is a single focused pass;
+   larger ranges are split by directory and the unread parts are named in
+   the report. State the numbers ("4 files, 90 lines against `main`") before
+   Phase 1 so the promise matches the work.
 2. **Stack detection — reuse, don't reinvent.** Detect language/framework
    using the **same manifest-signal table** `language-code-review-edho-
    ferdian/SKILL.md` already defines (`package.json` + `react`/`react-dom` →
@@ -184,6 +195,14 @@ Phase 4  Report                             (Mode A only — Mode B reports via 
    or mobile app, webview bridge, helper or local IPC
    (→ `desktop-mobile-ipc.md`); C/C++/Rust `unsafe`/FFI, drivers, loaders
    (→ `memory-safety-native.md`).
+   Seven method references load only when their trigger appears: an agent
+   runtime or tool gateway (→ `agent-runtime-hardening.md`); an MCP config
+   file (→ `mcp-selector-classification.md`); a live URL or staging host
+   to check (→ `live-perimeter-probe.md`); a Rails app
+   (→ `rails-deep-dive.md`); new or widened auth, scopes or tokens
+   (→ `credential-reach-and-control-proof.md`); a CRITICAL/HIGH candidate
+   needing the strongest check (→ `refutation-panel.md`); a request to fix
+   confirmed findings (→ `patch-from-finding.md`).
 4. State detected stack + active domain sections in one line before Phase 1.
 
 ### Phase 1 — Checklist pass
@@ -395,6 +414,16 @@ This skill keeps `SKILL.md` lean and pushes the checklists into
   `supply-chain-release.md` (SUP-SEC), `protocols-messaging.md`
   (MSG-SEC), `resource-exhaustion.md` (RES-SEC), `desktop-mobile-ipc.md`
   (IPC-SEC), `memory-safety-native.md` (MEM-SEC).
+- Method references, loaded only on their trigger (Phase 0 step 3):
+  `references/agent-runtime-hardening.md` (agent runtimes, tool gateways),
+  `mcp-selector-classification.md` (can an MCP config silently drift),
+  `live-perimeter-probe.md` (bounded probe of a live edge, with its safety
+  contract), `rails-deep-dive.md` (opt-out sweep for Rails),
+  `credential-reach-and-control-proof.md` (what a credential reaches, and
+  proving a control holds), `refutation-panel.md` (three-lens vote with a
+  deterministic count, for CRITICAL/HIGH), `patch-from-finding.md`
+  (verified patch files, checked by `security-patch-verifier-edho-ferdian`).
+  Each ends with a `## Usage` section.
 - `references/full-audit.md` — Mode C: storage guard, inline recon,
   coverage ledger, agent plan, hunt, independent verification,
   `findings.json`, reports, post-fix re-check, production-readiness

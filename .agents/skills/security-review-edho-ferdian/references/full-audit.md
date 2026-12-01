@@ -123,6 +123,16 @@ labels as human text, `starting_paths`, `ordinary_attack_class_block`,
   rank in a tie. A diff review is not audit coverage; never mark a unit
   `covered` from it.
 
+**Skipped-directory ledger.** Account for every top-level directory of the
+repository before the hunt: each is either covered by at least one unit or
+listed in `skipped` in the run notes with a one-line reason (`vendored`,
+`generated`, `fixtures only`, `docs`, `out of scope per user`). A directory
+in neither list is **unaccounted**; name it in the report as neither scanned
+nor skipped. Never present a clean result without this ledger: "clean"
+means covered and clean, not "not examined". Reasons are judged, not
+assumed: a directory called `vendor` or `scripts` that holds first-party
+code with an entrypoint is not skippable on its name.
+
 Validate after seeding and after every update:
 
 ```bash
