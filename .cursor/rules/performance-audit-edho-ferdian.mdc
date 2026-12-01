@@ -263,3 +263,6 @@ stack — `references/web-frontend.md`). Backend/API latency and throughput
   non-Node backends: on-CPU vs off-CPU (wall-clock) profiling, reading a
   flame graph (wide plateaus, tall towers), and tool-specific workflows for
   Python (`py-spy`), Go (`pprof`), and Java (`async-profiler`).
+
+- `references/scaling-ladder.md` — the order of levers (query, pool, resize,
+  replica, cache, partition, distribute) with a check before each rung.

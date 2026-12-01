@@ -66,3 +66,59 @@ network call, not a fire-and-forget side effect:
 Say what happened, whether it is retryable, and what the user can do. Never
 leak stack traces, SQL, internal hostnames, or provider error strings. Attach
 a correlation id the user can quote and you can grep.
+
+## Stable error codes and the retry-owner layer
+
+Status codes are too coarse for callers to branch on. Give every failure type
+a stable, documented code next to the status:
+
+```json
+{ "error": { "code": "INVENTORY_INSUFFICIENT",
+             "message": "Item X has 2 in stock, 5 requested",
+             "details": { "sku": "X", "available": 2, "requested": 5 } } }
+```
+
+- The `code` is a contract: never reword or reuse it without a deprecation.
+  The `message` is for humans and logs; clients localize on their own.
+  `details` is structured data, not prose to regex.
+- Expose HTTP errors externally in the problem-details shape
+  (`application/problem+json`); internal services may use their own as long as
+  it is consistent.
+- Split by blame: caller errors (bad input, conflict) are not retried and do
+  not log at error level; system errors are logged, may page, and are
+  retried only if safe. Mixing them pages on-call for a user typo.
+
+**Exactly one layer owns retries.** Decide where (the call site with an
+explicit policy, or the queue framework with dead-letter rules) and retry
+only there. Stacked retries multiply: 3 at the call, 3 at the consumer, 3 at
+the cron is 27 attempts per logical operation, which turns a flaky provider
+into a self-inflicted overload. Every outbound call also has a timeout, and a
+parent deadline is divided among its children (a DB call inside a 30 s request
+gets seconds, not the full 30).
+
+## Usage
+
+**When it loads:** designing failure handling for a service, or reviewing
+where retries and error codes live.
+
+**Example invocations**
+
+- "Tentukan kode error yang stabil untuk API pembayaran kita."
+- "Who should own retries: the HTTP client, the job runner, or the cron?"
+- "Kenapa satu provider yang lambat bikin kita kena lonjakan request?"
+
+**Parameters**
+
+| Name | Required | Values | Default |
+|---|---|---|---|
+| surface | required | http-api, queue-consumer, cli, internal-library | none, ask |
+| retry_owner | optional | call-site, queue-framework, caller | call-site for outbound, queue-framework for consumers |
+| error_shape | optional | problem-json, project-custom | problem-json when public |
+
+**Worked example.** A worker calls a shipping API. Owner of retries: the
+worker's queue framework (3 attempts, exponential backoff with jitter,
+dead-letter after); the HTTP client inside has a 5 s timeout and zero retries.
+Errors map: provider 4xx becomes `SHIPPING_REQUEST_REJECTED` (not retried,
+job dead-lettered with details), 5xx and timeouts become
+`SHIPPING_UNAVAILABLE` (retried). The result: at most 3 provider calls per
+job, instead of 9.

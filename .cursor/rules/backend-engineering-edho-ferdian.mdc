@@ -55,6 +55,23 @@ alwaysApply: false
   sizing, retry/backoff classification, dead-letter queues generically, job
   idempotency keys, and queue observability.
 
+## Design-time references
+
+- `references/component-design-gate.md` — the pre-code gate for any
+  server-side component: stakes-scaled depth, component-type table, pre-mortem.
+- `references/authn-authz-design.md` — authN/authZ split, RBAC vs ABAC vs
+  ReBAC, enforcement points, tenancy.
+- `references/instrumentation-by-component.md` — which logs, metrics and
+  health signals each component type emits.
+- `references/metrics-and-dashboards.md` — turning that into a dashboard and a
+  small alert set (low priority).
+- `references/prompt-caching-economics.md` — cost arithmetic, hit-rate
+  definitions and tenant-scoped keys for LLM prompt caching.
+- `references/external-writes-and-auth.md` — gating writes to outside systems,
+  token capability checks, never printing secrets.
+- `references/error-and-resilience.md` also holds the stable error codes and
+  single retry-owner section.
+
 ## External docs (fixed — see skill-authoring-edho-ferdian's canonical contract)
 
 Before using a fast-moving or rarely-touched framework/queue/ORM API surface
