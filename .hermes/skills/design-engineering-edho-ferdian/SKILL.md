@@ -1,12 +1,12 @@
 ---
 name: design-engineering-edho-ferdian
 description: >-
-  Make UI feel right: animation and transitions, gestures and sheets, Expo
-  motion, interaction polish, mobile-web feel, worst-case data tests, design
-  variants, library picks, Swift. Use when building or fixing any tampilan,
-  halaman, landing page or komponen: "rapikan UI", "animasikan ini",
-  "animasinya patah-patah", "gak ngikutin jari", "kebanyakan animasi", "di HP
-  rasanya aneh", "coba data terburuk", "kasih beberapa versi".
+  Make UI feel right: animation, transitions, gestures, sheets, Expo motion,
+  polish, mobile-web feel, worst-case data tests, design variants, Swift.
+  Use when building or fixing any tampilan, halaman, landing page or
+  komponen: "rapikan UI", "animasikan ini", "animasinya patah-patah", "gak
+  ngikutin jari", "kebanyakan animasi", "di HP rasanya aneh", "coba data
+  terburuk", "kasih beberapa versi".
 metadata:
   last_reviewed: "2026-11-19"
 ---

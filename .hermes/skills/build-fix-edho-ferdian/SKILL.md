@@ -37,6 +37,8 @@ away, correctly," don't drift into general review commentary.
 
 `references/worked-fixes.md` — six real errors (TS, Next.js SSR, Python circular import, lockfile, Prisma generate, Go rename) each with root cause, minimal diff and the verifying command. Read it when doing the work, not before routing.
 
+`references/debugging-method.md` — for a build that is green but behaves wrong at runtime (failing test, 500 for some users, wrong output, flaky run): check the instrument, scope the symptom, build a red loop, rank falsifiable hypotheses, fix, prove.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
