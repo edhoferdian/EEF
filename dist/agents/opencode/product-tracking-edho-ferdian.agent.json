@@ -1,0 +1,20 @@
+{
+  "agent": {
+    "product-tracking-edho-ferdian": {
+      "description": "Agent form of the product-tracking-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Product analytics tracking: model the product, audit existing events, design a tracking plan, implement it.",
+      "mode": "subagent",
+      "prompt": "{file:prompts/agents/product-tracking-edho-ferdian.txt}",
+      "tools": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": true
+      },
+      "permission": {
+        "task": {
+          "*": "deny"
+        }
+      }
+    }
+  }
+}
