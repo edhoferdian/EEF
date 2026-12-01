@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: "Measure, fix, re-measure: profile with real tooling (Lighthouse, bundle analyzers, heap snapshots, profilers, EXPLAIN), fix, and prove the delta. Load it whenever something is reported slow, even when the cause looks obvious in the code. Use for \"app terasa lambat\", \"kenapa lemot\", \"lama banget kebukanya\", \"optimize performance\", \"find memory leak\", \"why is this slow\"."
+description: "Measure, fix, re-measure: profile with real tooling (Lighthouse, bundle analyzers, heap snapshots, EXPLAIN), fix, prove the delta. Load it whenever something is reported slow. Use for \"app terasa lambat\", \"kenapa lemot\", \"lama banget kebukanya\", \"optimize performance\", \"find memory leak\", \"why is this slow\"."
 ---
 
 # Performance Audit — Edho Ferdian Mode (Skill Edition)
@@ -238,5 +238,7 @@ as `code-review-edho-ferdian`'s saved report.
    improvement.
 3. **Preserve intent.** Fix the measured characteristic, not the surrounding
    design, unless asked.
+4. **Say when a tool isn't available** rather than inventing a plausible
+   number; mark confidence accordingly.
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/performance-audit-edho-ferdian/SKILL.md` for complete instructions.

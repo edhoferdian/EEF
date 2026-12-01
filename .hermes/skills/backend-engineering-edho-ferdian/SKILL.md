@@ -1,12 +1,11 @@
 ---
 name: backend-engineering-edho-ferdian
 description: >-
-  Write server-side code well: service layering and ports/adapters, typed
-  errors, retry with backoff and circuit breakers, background jobs and
-  queues, structured logging, new integrations; NestJS and Rails guides. Use
-  for "struktur service layer", "error handling di backend", "retry/circuit
-  breaker", "background job / queue", "tambah integrasi baru", "bikin app
-  Rails".
+  Server-side code: service layering and ports/adapters, typed errors, retry
+  and circuit breakers, background jobs and queues, structured logging, new
+  integrations; NestJS and Rails guides. Use for "struktur service layer",
+  "error handling di backend", "retry/circuit breaker", "background job",
+  "tambah integrasi baru", "bikin app Rails".
 metadata:
   last_reviewed: "2026-09-24"
 ---

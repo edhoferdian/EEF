@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: "The single source of security review criteria: OWASP-style checklist (SEC-01..19) plus stack- and domain-specific items, standalone, as code-review's security depth, or a lean full-repo audit before production. Use for \"cek keamanan kode ini\", \"security audit\", \"find vulnerabilities\", \"aman gak ini\", \"is it safe to ship security-wise\", \"audit menyeluruh sebelum production\"."
+description: "Security review criteria: OWASP-style checklist (SEC-01..19) plus stack and domain items; standalone, as code-review's security depth, or a lean full-repo audit before production. Use for \"cek keamanan kode ini\", \"security audit\", \"find vulnerabilities\", \"aman gak ini\", \"is it safe to ship\", \"audit menyeluruh sebelum production\"."
 ---
 
 # Security Review — Edho Ferdian Mode (Skill Edition)

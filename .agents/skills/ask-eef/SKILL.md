@@ -40,6 +40,8 @@ different work (e.g. "review the design" = motion review or code review?).
 | A codebase with no docs, need to understand it first | `spec-mining-edho-ferdian` → then `dev-kickoff-edho-ferdian` |
 | A big technical decision (architecture, monolith vs services, "apa yang rusak kalau…") | `system-design-edho-ferdian` |
 | "Riset dulu", compare tools, current facts | `research-ops-edho-ferdian` |
+| Understand users before building: interviews, usability test, journey map, persona | `ux-discovery-edho-ferdian` |
+| Decide what product events to track, audit analytics, tracking plan | `product-tracking-edho-ferdian` |
 
 ### Building
 
@@ -62,10 +64,12 @@ different work (e.g. "review the design" = motion review or code review?).
 | Situation | Load |
 |---|---|
 | Build/compile/startup error, stack trace | `build-fix-edho-ferdian` |
+| Builds fine but behaves wrong: failing test, flaky run, wrong output, 500 for some users | `build-fix-edho-ferdian` (`references/debugging-method.md`) |
 | A button/form does nothing or state snaps back | `click-path-audit-edho-ferdian` |
 | Slow, laggy, memory leak | `performance-audit-edho-ferdian` |
 | Production down, incident, rollback | `deployment-ops-edho-ferdian` |
 | Not on Google | `seo-audit-edho-ferdian` |
+| Add a language, translate locale files, a key missing in one language | `i18n-edho-ferdian` |
 | Billing incident, double charge, refund request | `billing-ops-edho-ferdian` |
 | Network, DNS, homelab | `networking-ops-edho-ferdian` |
 
