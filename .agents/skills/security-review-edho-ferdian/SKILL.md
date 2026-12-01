@@ -8,7 +8,7 @@ description: >-
   vulnerabilities", "aman gak ini", "is it safe to ship security-wise",
   "audit menyeluruh sebelum production".
 metadata:
-  last_reviewed: "2026-12-02"
+  last_reviewed: "2026-12-01"
 ---
 
 # Security Review — Edho Ferdian Mode (Skill Edition)
