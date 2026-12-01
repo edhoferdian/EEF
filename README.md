@@ -135,8 +135,8 @@ The plugin is the whole Claude Code setup in one install:
   context each session);
 - **hooks** from [`hooks/hooks.json`](hooks/hooks.json): the always-on
   rules (a plugin can't ship `CLAUDE.md`, so a `SessionStart` hook loads
-  `rules/*.md`), `skill-router`, `skill-guard`, `fs-guard` and the local
-  telemetry.
+  `rules/*.md`), `skill-router`, `skill-guard`, `fs-guard`, `write-lint` (warn-only)
+  and the local telemetry.
 
 The plugin and `eef-install` work side by side: when the plugin is
 installed, `eef-install --target claude|claude-agents|claude-rules` steps
