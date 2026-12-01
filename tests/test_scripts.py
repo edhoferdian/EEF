@@ -131,6 +131,58 @@ class ReviewDates(unittest.TestCase):
         self.assertEqual(self.check(lines), ([], []))
 
 
+class HostCompat(unittest.TestCase):
+    FENCE = "`" * 3
+
+    def check(self, text):
+        with tempfile.TemporaryDirectory() as d:
+            md = Path(d) / "demo" / "SKILL.md"
+            md.parent.mkdir()
+            md.write_text(text, encoding="utf-8")
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+            return errors
+
+    def shell(self, body, lang="bash"):
+        return f"# s\n\n{self.FENCE}{lang}\n{body}\n{self.FENCE}\n"
+
+    def test_claude_only_token_in_shell_fence_fails(self):
+        for token in ("${CLAUDE_SKILL_DIR}", "$CLAUDE_PROJECT_DIR", "${CLAUDE_PLUGIN_ROOT}",
+                      "${CLAUDE_SESSION_ID}", "$ARGUMENTS"):
+            errors = self.check(self.shell(f"ls {token}/x"))
+            self.assertEqual(len(errors), 1, token)
+            self.assertIn(":4:", errors[0])
+
+    def test_token_in_prose_or_non_shell_fence_passes(self):
+        text = "Use ${CLAUDE_SKILL_DIR} here.\n\n" + self.shell("ls ${CLAUDE_SKILL_DIR}", "text")
+        self.assertEqual(self.check(text), [])
+
+    def test_token_after_the_fence_closes_passes(self):
+        text = self.shell("echo ok", "sh") + "\n$ARGUMENTS\n"
+        self.assertEqual(self.check(text), [])
+
+    def test_marker_exempts_the_line(self):
+        self.assertEqual(self.check(self.shell("ls ${CLAUDE_SKILL_DIR}  # claude-only-ok")), [])
+
+    def test_other_shell_languages_are_checked(self):
+        self.assertEqual(len(self.check(self.shell("echo $ARGUMENTS", "zsh"))), 1)
+        self.assertEqual(len(self.check(self.shell("cd ${CLAUDE_PROJECT_DIR}", "powershell"))), 1)
+        self.assertEqual(len(self.check("~~~sh\necho $ARGUMENTS\n~~~\n")), 1)
+
+    def test_longer_names_are_not_false_positives(self):
+        self.assertEqual(self.check(self.shell("echo $ARGUMENTS_FILE ${CLAUDE_SKILL_DIRS}")), [])
+
+    def test_missing_export_dir_is_ignored(self):
+        errors = []
+        validate_skills.check_host_compat(errors, [Path("/nonexistent-dir-xyz")])
+        self.assertEqual(errors, [])
+
+    def test_real_exports_are_clean(self):
+        errors = []
+        validate_skills.check_host_compat(errors)
+        self.assertEqual(errors, [])
+
+
 class RegenAllList(unittest.TestCase):
     def test_every_listed_generator_exists_and_has_check(self):
         for name in regen_all.GENERATORS:

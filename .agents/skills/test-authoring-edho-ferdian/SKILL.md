@@ -113,6 +113,15 @@ stack-agnostic checklist above by hand, and note in your response that
 stack-specific guidance for that language isn't written yet — don't
 silently fall back to React-flavored advice for a non-React stack.
 
+## Proving and tracking protection
+
+- **`references/mutation-and-seams.md`** — break the source on purpose and
+  require a red; choose seams before writing specs.
+- **`references/module-regression-ledger.md`** — which modules and
+  consumers rerun after a change (downstream lists from Salak importers).
+- **`references/test-registry-and-evidence.md`** — which rules and bugs must
+  be protected, state, and the evidence.
+
 ## Worked examples
 
 `references/worked-tests.md` — choosing cases (classes, boundaries), table tests in TS/pytest/Go, controlling time and network, hooks, property-based tests, regression tests. Read it when doing the work, not before routing.

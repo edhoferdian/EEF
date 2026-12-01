@@ -59,6 +59,12 @@ isolatable, revertable unit of work** never mixed with an unrelated feature
 change or bug fix (Global rules 1 and 5). Full contract:
 `skill-authoring-edho-ferdian` §10.
 
+## Choosing what to simplify first
+
+For "what should we clean up" or an unordered refactor list:
+`references/debt-triage.md` (classify, score by impact, risk and effort, plan
+in revertable steps).
+
 ## Worked examples
 
 `references/before-after.md` — every Phase 2 pattern as before/after code in TypeScript, Python and Go, and a report row. Read it when doing the work, not before routing.

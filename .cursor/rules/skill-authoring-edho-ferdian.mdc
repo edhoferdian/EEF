@@ -296,6 +296,12 @@ and follow it — don't write its part from memory.
 - Checking existing skills for overlap or staleness → `skill-audit-edho-ferdian`
 - Updating README and catalog docs → `docs-sync-edho-ferdian`
 
+## Host compatibility
+
+Exported copies for other hosts must not rely on Claude-only substitutions in
+fenced shell; `scripts/validate_skills.py` check 10 enforces it. Rules and
+the exemption marker: `references/host-compat.md`.
+
 ## Worked examples
 
 `references/skill-template.md` — a copy-ready SKILL.md, a weak vs good description, a worked-example skeleton, the wiring steps (router, guard, handoffs, dev-kickoff) and the pre-PR checks.

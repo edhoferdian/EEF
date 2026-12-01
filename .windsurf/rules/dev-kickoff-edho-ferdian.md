@@ -97,6 +97,20 @@ handoff at any stage follows the same rule: skip only with a stated reason
 (e.g. the touched surface has no matching specialist skill yet), never
 silently.
 
+## Situational references
+
+Load only when the situation arises; each ends with a Usage section.
+
+| Situation | Reference |
+|---|---|
+| An idea with no problem or scope yet | `references/idea-refinement.md` |
+| No PRD, or a PRD an executor cannot build from | `references/spec-writing.md` |
+| More items than capacity; ranking or cutting scope | `references/prioritization.md` |
+| Existing codebase: audit a slice, gap register, retro-ADRs | `references/brownfield-retro.md` |
+| Task depends on a fast-moving library, SDK or API | `references/source-grounding.md` |
+| Wide work split across subagents (briefs, merging results) | `references/orchestrating-subagents.md` |
+| Pausing, ending or closing out a session | `references/session-handoff.md` |
+
 ## Worked examples
 
 `references/worked-kickoff.md` — a short PRD to intake questions, decision register, context pack, derived plan, and one task through PLAN→IMPROVE with real tests and commands. Read it when doing the work, not before routing.
@@ -196,20 +210,5 @@ plan and treat it as authoritative. Same rule for a missing `ARCHITECTURE`.
 Method (task breakdown, dependency identification, risk flagging, and how to
 present it for approve/reject/amend): **`references/derived-plan.md`**.
 
-Read every document before classifying it, and classify by content —
-filenames lie (a `code-review-*` file once held a WBS).
-
-**Salak (optional, auto-detected).** If the `salak` CLI is installed, use its
-ground-truth `depends_on`/`imports` facts to cross-check `ARCHITECTURE`
-claims here and to ground Phase 3 REVIEW. If it's absent, do nothing and
-don't mention it. Detection, freshness, and commands:
-**`references/salak-integration.md`**.
-
-Per-phase files and `_MANIFEST.md` (Architect V1.2), precedence rules,
-the intake matrix format, and the consistency checklist:
-**`references/intake-validation.md`**.
-
-Mode C's brownfield trace in that file answers *what the code does*. Before
-Phase 3 writes new code into that area, also align *how it is written*
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/dev-kickoff-edho-ferdian/SKILL.md` for complete instructions.

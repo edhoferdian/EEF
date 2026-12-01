@@ -98,6 +98,20 @@ handoff at any stage follows the same rule: skip only with a stated reason
 (e.g. the touched surface has no matching specialist skill yet), never
 silently.
 
+## Situational references
+
+Load only when the situation arises; each ends with a Usage section.
+
+| Situation | Reference |
+|---|---|
+| An idea with no problem or scope yet | `references/idea-refinement.md` |
+| No PRD, or a PRD an executor cannot build from | `references/spec-writing.md` |
+| More items than capacity; ranking or cutting scope | `references/prioritization.md` |
+| Existing codebase: audit a slice, gap register, retro-ADRs | `references/brownfield-retro.md` |
+| Task depends on a fast-moving library, SDK or API | `references/source-grounding.md` |
+| Wide work split across subagents (briefs, merging results) | `references/orchestrating-subagents.md` |
+| Pausing, ending or closing out a session | `references/session-handoff.md` |
+
 ## Worked examples
 
 `references/worked-kickoff.md` — a short PRD to intake questions, decision register, context pack, derived plan, and one task through PLAN→IMPROVE with real tests and commands. Read it when doing the work, not before routing.

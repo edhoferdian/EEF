@@ -37,6 +37,13 @@ Checks (all must pass):
    re-check against current docs, which CI cannot do. After that re-check,
    bump the date in the same commit as any fix it led to.
 
+10. Host compatibility — in the exported non-Claude copies (.agents, .hermes,
+   .kiro, .zcode) no fenced shell block uses a Claude-only substitution
+   (CLAUDE_SKILL_DIR, CLAUDE_PROJECT_DIR, CLAUDE_PLUGIN_ROOT,
+   CLAUDE_SESSION_ID, ARGUMENTS). Other hosts leave the token as literal
+   text, so the command silently runs against a path that does not exist.
+   A line marked `claude-only-ok` is exempt.
+
 What this deliberately does NOT check (left to periodic manual
 skill-audit-edho-ferdian runs, since they need human judgment and are
 prone to false positives in CI): staleness of provenance dates,
@@ -314,6 +321,40 @@ def check_review_dates(errors: list[str], warnings: list[str], today: datetime.d
                             "re-check it against current docs, then bump the date")
 
 
+# Exported non-Claude copies. Claude Code expands these substitutions inside
+# a skill; every other host leaves them as literal text, so a fenced shell
+# command that relies on one runs against a path that does not exist.
+EXPORT_SKILL_DIRS = [REPO_ROOT / d for d in (".agents/skills", ".hermes/skills", ".kiro/skills", ".zcode/skills")]
+CLAUDE_ONLY_RE = re.compile(r"\$\{?(CLAUDE_(?:SESSION_ID|SKILL_DIR|PLUGIN_ROOT|PROJECT_DIR)|ARGUMENTS)\b")
+SHELL_FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})\s*(bash|sh|zsh|shell|powershell|pwsh|ps1)\b", re.IGNORECASE)
+
+
+def check_host_compat(errors: list[str], export_dirs: list[Path] | None = None) -> None:
+    """No Claude-only substitution inside fenced shell in an exported copy."""
+    for export_dir in (EXPORT_SKILL_DIRS if export_dirs is None else export_dirs):
+        if not export_dir.is_dir():
+            continue
+        for md_file in sorted(export_dir.rglob("*.md")):
+            try:
+                rel = md_file.relative_to(REPO_ROOT)
+            except ValueError:
+                rel = md_file
+            fence = None  # the opening marker of the shell fence we are inside
+            for i, line in enumerate(md_file.read_text(encoding="utf-8").splitlines(), 1):
+                opener = SHELL_FENCE_RE.match(line)
+                if fence is None:
+                    if opener:
+                        fence = opener.group(1)[0] * 3
+                    continue
+                if line.strip().startswith(fence):
+                    fence = None
+                    continue
+                m = CLAUDE_ONLY_RE.search(line)
+                if m and "claude-only-ok" not in line:
+                    errors.append(f"{rel}:{i}: Claude-only substitution `{m.group(0)}` in fenced shell of an exported copy — "
+                                  "resolve it to a path or `$(pwd)`, or mark the line `claude-only-ok`")
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -326,6 +367,7 @@ def main() -> int:
     check_filesystem_wide_search(errors)
     check_external_rule_pointers(errors)
     check_review_dates(errors, warnings)
+    check_host_compat(errors)
 
     for w in warnings:
         print(f"WARNING: {w}")
