@@ -149,6 +149,26 @@ Pick one host (`www` or apex) and one protocol (https) and 301 the rest.
 Parameters for sorting/filters: canonical to the clean URL, or block
 crawling of infinite filter combinations.
 
+Test a redirect map (one `old_path,new_path` pair per line in
+`redirects.csv`) against a host, such as staging or production. Each pair
+should be exactly one permanent hop to a URL that answers 200:
+
+```bash
+HOST=https://example.com
+while IFS=, read -r old new; do
+  out=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$HOST$old")
+  code=${out%% *}; loc=${out#* }
+  hop=$(curl -s -o /dev/null -w '%{http_code}' "$HOST$new")
+  if [ "$code" = 301 ] || [ "$code" = 308 ]; then
+    case "$loc" in "$HOST$new"|"$new") [ "$hop" = 200 ] && r=PASS || r="FAIL target=$hop";; *) r="FAIL lands=$loc";; esac
+  else r="FAIL status=$code"; fi
+  echo "$r  $old"
+done < redirects.csv
+```
+
+A 302, a different landing URL (a chain) or a target that is not 200 is a
+failure. Run it before launch against staging and again right after the switch.
+
 ## Images
 
 ```tsx

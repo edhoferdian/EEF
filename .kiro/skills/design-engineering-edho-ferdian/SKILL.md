@@ -43,6 +43,11 @@ whole folder.
 | "Kasih beberapa versi" — variants behind a live picker | `references/prototype-variants.md` | manual |
 | Which library to use; Sonner toasts | `references/library-picks.md` | manual for picking, auto for Sonner help |
 | Turn this session's design corrections into rules | `references/learn-taste.md` | manual |
+| Judge a design or flow before polishing it | `references/ux-critique.md` | manual |
+| Test accessibility by hand: keyboard, screen reader, zoom | `references/a11y-manual-pass.md` | manual |
+| How a control should behave: triggers, rules, states, undo | `references/interaction-model.md` | auto |
+| Interface text: buttons, errors, empty states, microcopy | `references/ux-writing.md` | auto |
+| Hand a design to engineering, or check a build against it | `references/design-handoff-and-qa.md` | manual |
 | Unsure which fits | `references/design-flow.md` | — |
 
 **Manual** rows run only when the user asks for them by name or picks one

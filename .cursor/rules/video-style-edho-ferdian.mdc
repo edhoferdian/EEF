@@ -67,6 +67,8 @@ drift monthly.
 - `references/application.md` — generating takes not shots, cutting rules,
   grading rules, overlays as elements, removing borrowed UI, the 3D branch,
   numeric verification, and NLE/Blender handoff.
+- `references/promo-from-product.md` — a 30-60 s product film, engine-agnostic: rhythm, craft, sound and copy rules, brand-to-motion presets, energy arc, beat-sync loop with measured cut error, independent review gate, with/without-music delivery.
+- `references/shot-cards.md` — schema and authoring guide for building your own shot-card library from your own work; no media or third-party cards.
 
 ## External docs (fixed — see skill-authoring-edho-ferdian's canonical contract)
 
