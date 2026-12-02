@@ -162,6 +162,31 @@ PRODUCT GAP
 
 `references/verification-recipes.md` — read-only Stripe CLI and SQL checks, duplicate-vs-multi-seat table, a correct webhook handler, Midtrans/Xendit notes, the handoff block. Read it when doing the work, not before routing.
 
+`references/worked-billing-incident.md` — a double-charge ticket run through all four steps: classify, trace the code, hold the refund for a go-ahead, write the handoff block.
+
+## Usage
+
+| You say | Step or reference it loads | Parameters it uses |
+|---|---|---|
+| "pelanggan minta refund, katanya kena tagih dua kali" | Steps 1-4, `verification-recipes.md` | `customer`, `incident class`, `data source` |
+| "subscription ganda, ini bug atau sengaja?" | Step 1 (duplicate vs multi-seat table) | `customer`, `incident class` |
+| "checkout gagal tapi saldo kepotong" | Step 1 (charged but not provisioned) | `customer`, `payment provider` |
+| "apa benar pricing kita per-seat?" | Step 2 (verify in code), product-truth layer | `layer` = product truth |
+| "billing portal rusak, user tidak bisa cancel" | Step 1 (missing self-serve control), Step 4 product gap | `customer`, `layer` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `layer` | yes | customer remediation, product truth | classified first; both are surfaced when a ticket reveals a general gap |
+| `customer` | for a customer incident | matched identity such as customer ID or exact email, never a name fragment | none |
+| `incident class` | optional | duplicate subscription, multi-seat, failed checkout, missing self-serve control, product defect | classified in Step 1 |
+| `data source` | yes | live or last-known snapshot, with its timestamp | stated in every report |
+| `payment provider` | optional | Stripe, Midtrans, Xendit | the provider found in the code |
+| `go-ahead` | for any money or subscription change | explicit yes from the user | not granted: the skill diagnoses and drafts only |
+
+Output: the Step 4 block (SNAPSHOT, CUSTOMER IMPACT, PRODUCT TRUTH,
+RECOMMENDED ACTION marked not executed, PRODUCT GAP). Worked run:
+`references/worked-billing-incident.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

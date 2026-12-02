@@ -61,6 +61,33 @@ distinction.
 
 `references/pipeline-examples.md` — GitHub Actions with a manual gate, smoke script, health/readiness endpoints, Kubernetes probes, rollback per platform, flags. Read it when doing the work, not before routing.
 
+`references/worked-release.md` — one release of a stateless API to a VPS: strategy, gates, readiness verdict, deploy then watch, rollback.
+
+## Usage
+
+| You say | Step or reference it loads | Parameters it uses |
+|---|---|---|
+| "deploy ini gimana, canary atau rolling?" | Step 1: `release-strategies.md` | `release strategy` |
+| "bikin pipeline CI/CD GitHub Actions" | Step 2: `cicd-pipeline.md`, `pipeline-examples.md` | `platform` |
+| "siap rilis belum?" | Step 4: `production-readiness.md` | `rollback path` |
+| "pantau setelah deploy" | Step 5: `post-deploy-watch.md` | `watch mode` |
+| "production down, ada insiden" | Step 7: `incident-response.md` (mitigate before diagnosing) | none |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `release strategy` | optional | rolling, blue-green, canary (needs a named metric, threshold and automatic action) | rolling |
+| `platform` | optional | Kubernetes (adds Step 3), Terraform, other | other |
+| `rollback path` | yes for a ship verdict | a written path for this release | none: without one the verdict is capped as not ready |
+| `watch mode` | optional | single pass, sustained (every N minutes for M hours), diff (staging vs production) | single pass |
+
+Running a production deploy needs your explicit yes; the agent never applies
+Terraform.
+
+Output: a readiness verdict (score band, Blockers, High-value fixes, Evidence
+checked, Evidence missing, Next action), a watch report of deltas against a
+dated baseline, or an incident mitigation first, postmortem after. Worked run:
+`references/worked-release.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
