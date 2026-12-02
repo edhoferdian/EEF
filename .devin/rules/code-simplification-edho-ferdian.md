@@ -62,6 +62,28 @@ in revertable steps).
 
 `references/before-after.md` — every Phase 2 pattern as before/after code in TypeScript, Python and Go, and a report row. Read it when doing the work, not before routing.
 
+`references/worked-simplify.md` — one nested function from the gate through the report, with the test command after each step.
+
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "sederhanakan fungsi `applyDiscount`" | Phases 0-3 on one function | `target` = function or file |
+| "nesting-nya kebanyakan di `orders.py`" | Phase 2 guard clause / early return | `target` = file; `pattern` optional |
+| "ini over-engineered, interface-nya cuma satu implementasi" | Phase 1 over-factored direction, collapse indirection | `target` = the abstraction |
+| "mana yang dirapikan duluan?" | `references/debt-triage.md` | `target` = module or the unordered list |
+| "refactor ini, belum ada test-nya" | Phase 0 stops and asks: characterization tests, or trivial-only | `risk` decision |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `target` | required | function, file, module, or a hotspot list | none: ask if unclear |
+| `pattern` | optional | extract, guard clause, merge duplicate branches, loop to higher-order call, collapse indirection, conditional to strategy | chosen per hotspot, one at a time |
+| safety net | gate | existing tests, new characterization tests, or accepted-risk trivial changes only | existing tests; without any, the skill stops and asks |
+
+Output: the code changed one pattern at a time, with test status after each
+step, then a report of what changed, what was left alone and why, and what
+the safety net did not cover. A full run is in `references/worked-simplify.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
@@ -197,26 +219,5 @@ English for identifiers/paths):
 2. **No safety net → stop or downgrade to trivial-only changes.** Never
    silently proceed on faith that a rewrite preserved behavior.
 3. **Simplification runs both directions** — extracting from under-factored
-   code AND removing over-factored abstraction both count; a skill that only
-   does one is doing half the job.
-4. **Verify after every single pattern application**, not just at the end.
-5. **One simplification pass = one isolatable, revertable unit of work.**
-   Never mixed with unrelated changes.
-6. **Defer to specialists at the edges**: `language-code-review-edho-ferdian`
-   for idiom-correct shape, `test-authoring-edho-ferdian` when a
-   characterization test is needed first, `build-fix-edho-ferdian` when the
-   code doesn't run yet, `dead-code-cleanup-edho-ferdian` when it's not run
-   at all.
-7. **Language routing** as defined above.
 
-## Provenance
-
-Native to this ecosystem — not ported from any external source (checked
-against `project-memory/06-ecc-286-item-ledger.md`, this project's full
-upstream-porting survey: no matching item) and not a port of any generic
-marketplace "code-simplification" skill; written fresh to fit this
-ecosystem's own domain split against `code-review-edho-ferdian`
-(CQ-01/CQ-04/CQ-04b), `dead-code-cleanup-edho-ferdian`, and
-`build-fix-edho-ferdian`'s explicit "never refactor while fixing" rule.
-Built 2026-09-12 per direct user request, after confirming via grep that no
-equivalent skill or agent already existed in `skills/` or `agents/`.
+> **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/code-simplification-edho-ferdian/SKILL.md` for complete instructions.

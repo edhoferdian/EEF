@@ -123,6 +123,27 @@ Load only when the situation arises; each ends with a Usage section.
 
 `references/worked-kickoff.md` — a short PRD to intake questions, decision register, context pack, derived plan, and one task through PLAN→IMPROVE with real tests and commands. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "mulai proyek dari PRD dan SRS ini" | Mode A, full kickoff | spec documents; no `/project-memory/` yet |
+| "buat context pack untuk handoff ke Cursor" | Mode B, stops after Phase 2 | target tool (`CLAUDE.md`, `AGENTS.md`/`.cursorrules`, Copilot, or `context-pack.md`) |
+| "lanjutkan proyek" (repo has `/project-memory/`) | Mode C, jumps to Phase 3 at the last task | none, or a pasted Session Snapshot |
+| "aku punya ide, belum ada PRD" | `references/idea-refinement.md`, then `references/spec-writing.md` | the idea |
+| "cek repo ini dulu, gap-nya apa" | `references/brownfield-retro.md` | the slice to audit |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| source documents | required for A and B | PRD, SRS, WBS, RFC, ADRs or equivalents, classified by role not filename | none: the skill reports missing roles |
+| mode | detected | A full kickoff, B handoff pack only, C resume | from what exists in the repo; not asked |
+| `doc_lang` | detected | `id` or `en`, from the source documents | confirmed in one line |
+| `artifact_lang` | fixed | English for machine-facing files | English unless you ask otherwise (recorded as accepted risk) |
+
+Output: an intake matrix, a Decision Register, the context pack and agent
+roster, `/project-memory/` files, then one PLAN to IMPROVE loop per task with
+a snapshot after each. A full run is in `references/worked-kickoff.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
