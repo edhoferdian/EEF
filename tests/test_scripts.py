@@ -131,6 +131,105 @@ class ReviewDates(unittest.TestCase):
         self.assertEqual(self.check(lines), ([], []))
 
 
+class HostCompat(unittest.TestCase):
+    FENCE = "`" * 3
+
+    def check(self, text):
+        with tempfile.TemporaryDirectory() as d:
+            md = Path(d) / "demo" / "SKILL.md"
+            md.parent.mkdir()
+            md.write_text(text, encoding="utf-8")
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+            return errors
+
+    def shell(self, body, lang="bash"):
+        return f"# s\n\n{self.FENCE}{lang}\n{body}\n{self.FENCE}\n"
+
+    def test_claude_only_token_in_shell_fence_fails(self):
+        for token in ("${CLAUDE_SKILL_DIR}", "$CLAUDE_PROJECT_DIR", "${CLAUDE_PLUGIN_ROOT}",
+                      "${CLAUDE_SESSION_ID}", "$ARGUMENTS"):
+            errors = self.check(self.shell(f"ls {token}/x"))
+            self.assertEqual(len(errors), 1, token)
+            self.assertIn(":4:", errors[0])
+
+    def test_token_in_prose_or_non_shell_fence_passes(self):
+        text = "Use ${CLAUDE_SKILL_DIR} here.\n\n" + self.shell("ls ${CLAUDE_SKILL_DIR}", "text")
+        self.assertEqual(self.check(text), [])
+
+    def test_token_after_the_fence_closes_passes(self):
+        text = self.shell("echo ok", "sh") + "\n$ARGUMENTS\n"
+        self.assertEqual(self.check(text), [])
+
+    def test_marker_exempts_the_line(self):
+        self.assertEqual(self.check(self.shell("ls ${CLAUDE_SKILL_DIR}  # claude-only-ok")), [])
+
+    def test_other_shell_languages_are_checked(self):
+        self.assertEqual(len(self.check(self.shell("echo $ARGUMENTS", "zsh"))), 1)
+        self.assertEqual(len(self.check(self.shell("cd ${CLAUDE_PROJECT_DIR}", "powershell"))), 1)
+        self.assertEqual(len(self.check("~~~sh\necho $ARGUMENTS\n~~~\n")), 1)
+
+    def test_longer_names_are_not_false_positives(self):
+        self.assertEqual(self.check(self.shell("echo $ARGUMENTS_FILE ${CLAUDE_SKILL_DIRS}")), [])
+
+    def test_missing_export_dir_fails(self):
+        errors = []
+        validate_skills.check_host_compat(errors, [Path("/nonexistent-dir-xyz")])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing or holds no", errors[0])
+
+    def test_empty_export_dir_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+        self.assertEqual(len(errors), 1)
+
+    def test_console_cmd_shellscript_and_untagged_fences_are_checked(self):
+        for lang in ("console", "bat", "cmd", "shellscript", ""):
+            self.assertEqual(len(self.check(self.shell("run $ARGUMENTS", lang))), 1, lang)
+
+    def test_longer_fence_closes_only_on_equal_or_longer_marker(self):
+        four = "`" * 4
+        # A 3-backtick line inside a 4-backtick shell fence is content, so the
+        # token after it is still inside the fence.
+        text = f"{four}bash\n{self.FENCE}\necho $ARGUMENTS\n{four}\n"
+        self.assertEqual(len(self.check(text)), 1)
+        # A closing line carrying text does not close the fence.
+        text = f"{self.FENCE}bash\n{self.FENCE}x\necho $ARGUMENTS\n{self.FENCE}\n"
+        self.assertEqual(len(self.check(text)), 1)
+
+    def test_shell_fence_nested_in_text_fence_is_not_scanned(self):
+        four = "`" * 4
+        text = f"{four}text\n{self.FENCE}bash\necho $ARGUMENTS\n{self.FENCE}\n{four}\n"
+        self.assertEqual(self.check(text), [])
+
+    def test_unclosed_fence_runs_to_end_of_file(self):
+        self.assertEqual(len(self.check(f"{self.FENCE}bash\necho ok\necho $ARGUMENTS\n")), 1)
+
+    def test_crlf_files_are_scanned(self):
+        text = f"{self.FENCE}bash\r\necho $ARGUMENTS\r\n{self.FENCE}\r\n"
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_bytes(text.encode("utf-8"))
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+        self.assertEqual(len(errors), 1)
+
+    def test_mdc_files_are_scanned(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "rule.mdc").write_text(self.shell("echo ${CLAUDE_SKILL_DIR}"), encoding="utf-8")
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+        self.assertEqual(len(errors), 1)
+
+    def test_positional_parameters_are_not_flagged(self):
+        self.assertEqual(self.check(self.shell("log() { echo $1 $0; }")), [])
+
+    def test_real_exports_are_clean(self):
+        errors = []
+        validate_skills.check_host_compat(errors)
+        self.assertEqual(errors, [])
+
+
 class RegenAllList(unittest.TestCase):
     def test_every_listed_generator_exists_and_has_check(self):
         for name in regen_all.GENERATORS:
