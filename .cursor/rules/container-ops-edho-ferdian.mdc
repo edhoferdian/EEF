@@ -75,6 +75,29 @@ drift.
 
 `references/worked-stacks.md` — production Dockerfiles for Next.js, Python (uv) and Go, a .dockerignore, a dev compose stack, and build checks. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "setup Docker untuk project ini" | `build-and-compose.md`, `worked-stacks.md` | `ask`, `stack` |
+| "docker-compose untuk dev environment" | `build-and-compose.md` | `ask`, `target environment` |
+| "image-nya besar banget" | `debugging-and-sizing.md` (multi-stage first) | `ask` |
+| "build-nya lambat terus" | `build-and-compose.md` (layer-cache order) | `ask` |
+| "container ini crash terus" | `debugging-and-sizing.md`, logs / exec / inspect first | `ask`, `evidence` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `ask` | yes | new setup, slow build, large image, crash or misbehaviour | read from the request (workflow step 1) |
+| `stack` | optional | Next.js, Python (uv), Go, or another stack | detected from the project; the three named have full Dockerfiles |
+| `target environment` | optional | dev compose, production image | dev/prod parity: divergence is flagged, not accepted silently |
+| `evidence` | for a crash | `docker compose logs`, `exec`, `inspect` output | the skill gathers it before proposing a change |
+
+Non-root, capabilities, pinned digests and secrets in layers are handed to
+`security-review-edho-ferdian`, never answered here.
+
+Output: Dockerfile and compose files (English) plus the commands that check
+the build, or a diagnosis backed by the logs and `inspect` output.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

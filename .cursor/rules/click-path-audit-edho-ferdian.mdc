@@ -150,6 +150,27 @@ asserts `setComposeMode` was called would have passed against the original bug.
 
 `references/worked-examples.md` — each of the six bug patterns with buggy code, the numbered trace, the fix and the regression test; a side-effect map and a report entry. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it does | Parameters it uses |
+|---|---|---|
+| "tombol New Email diklik tapi gak ada yang terjadi" | Step 1 map of the store, then Step 2 trace of that control | `scope` = one control, `target` |
+| "halaman checkout baru, cek semua tombolnya" | map plus trace of every handler on the screen | `scope` = one screen, `target` |
+| "habis refactor store, cek semua pemanggil action-nya" | map first, then every caller of the changed actions | `scope` = one store, `target` |
+| "audit semua klik sebelum rilis" | whole-app map, then Step 2 fanned out per screen | `scope` = whole app |
+| "state-nya balik lagi setelah di-set" | pattern 6 (effect interference) first | `scope` = one control, `target` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `scope` | yes | one control, one screen, one store, whole app | none: scope is fixed before Step 1 |
+| `target` | for all but whole app | the control label, the screen file or the store file | none |
+| `tracing mode` | optional | parallel `click-path-tracer-edho-ferdian` delegates (whole app, harness with delegation) or inline | inline |
+
+Output: `CLICK-PATH-NNN [SEVERITY]` entries with the numbered call trace and
+the conflicting write marked, expected vs actual, and a suggested fix. The
+audit does not edit code; each finding goes to a test. Examples:
+`references/worked-examples.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

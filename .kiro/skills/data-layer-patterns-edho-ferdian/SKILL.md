@@ -98,6 +98,28 @@ explicit statement of what's different and why.
 
 `references/worked-migration.md` — a column split done expand-contract with Prisma: dual write, batched backfill, read switch, contract, cache key versioning, rollback per phase. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "desain schema untuk fitur booking" | `postgres.md`, `schema-invariants.md` | `engine`, `access pattern` |
+| "setup Prisma dengan connection pooling" | `prisma.md` | `engine`, `access pattern` |
+| "cache invalidation strategy untuk list produk" | `redis.md` | `access pattern` |
+| "tambah kolom wajib di tabel besar, migration yang aman?" | `migrations.md`, `worked-migration.md` | `existing data`, `engine` |
+| "database-nya MySQL / pakai JPA" | `mysql.md` / `jpa.md` | `engine` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `engine` | yes | Postgres, MySQL/MariaDB, Prisma, Redis, JPA, MyBatis | none: it picks the reference file |
+| `access pattern` | yes | point lookups or range scans, read- or write-heavy, row-count order of magnitude | none: if missing, the output says the design is a guess |
+| `existing data` | for a migration | table already holds rows, or new | rows present means expand-contract, reversible per phase |
+
+Reviewing a schema or query that already exists is a `code-review-edho-ferdian`
+(database lens) job.
+
+Output: the schema, index, cache or migration plan, with staged phases and a
+rollback per phase for any change that touches live data.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

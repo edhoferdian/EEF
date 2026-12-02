@@ -81,6 +81,28 @@ Full rationale and the cross-stack equivalents (Python, Go, Rust) are in
 
 `references/worked-setup.md` — Biome + Husky + lint-staged from zero, the rollout commit, CI, ESLint/Prettier and Ruff/pre-commit alternatives, verifying the gate. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "setup Biome dan husky di project ini" | `javascript-typescript.md` §1, `worked-setup.md` | `stack`, `linter` |
+| "pakai ESLint + Prettier, kita butuh jsx-a11y" | `javascript-typescript.md` (ESLint path) | `linter` |
+| "setup lint untuk project Python" | `other-stacks.md` (Ruff, pre-commit) | `stack` |
+| "apa yang masuk pre-commit, apa yang di CI?" | the pre-commit / pre-push / CI split on this page | `hook scope` |
+| "commit ke-block linter" | "My commit is blocked" section of `worked-setup.md` | `stack` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `stack` | yes | JS/TS, Python, Go, Rust | read from the project manifest |
+| `linter` | optional | Biome, ESLint + Prettier | Biome; ESLint when a plugin or a large existing config needs it |
+| `hook scope` | optional | pre-commit (lint + format on staged files), pre-push (type check and tests), CI-only (full suite, build) | the split on this page |
+
+A config that used to pass and now fails is a `build-fix-edho-ferdian` case,
+not a new setup.
+
+Output: config files, the versioned hook scripts, the CI step that runs the
+same commands, and the commands that prove the gate blocks a bad commit.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

@@ -104,6 +104,28 @@ consumers").
 
 `references/worked-api.md` — an orders API: resources, payloads, problem+json errors, cursor pagination, idempotent create, OpenAPI as source of truth, a non-breaking evolution. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Step or reference it loads | Parameters it uses |
+|---|---|---|
+| "desain API untuk fitur order" | Steps 1-3: `rest-conventions.md`, `contract-evolution.md` | `consumer jobs`, `contract artifact`, `existing consumers` |
+| "API contract berubah, client lama jangan rusak" | Step 2: `contract-evolution.md` | `existing consumers`, `contract artifact` |
+| "pagination yang cocok buat list ini" | Step 1: `rest-conventions.md` | `pagination basis` |
+| "expose tool ini ke LLM lewat MCP" | Step 1b: `mcp-tool-surface.md` | `consumer type` = LLM |
+| "REST atau event stream untuk ini?" | hands off to `system-design-edho-ferdian` | none |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `consumer jobs` | yes | what the client must render or do (Gate A5) | none: design starts from this, not from the database |
+| `consumer type` | optional | human-facing app, another service, an LLM calling tools (adds Step 1b) | REST conventions only |
+| `existing consumers` | optional | none, or live clients | none; with live clients the design must state a migration or versioning path (Gate A4) |
+| `pagination basis` | optional | dataset size and consumer type, giving offset or cursor | none: a stated reason is mandatory (Gate A2) |
+| `contract artifact` | optional | OpenAPI, schema or proto file | none: exactly one authoritative artifact is named (Gate A3) |
+
+Output: a design note with status codes, error shape, pagination and
+versioning reasons, the one named contract artifact, and Gate A1-A5 results.
+Full example: `references/worked-api.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
