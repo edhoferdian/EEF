@@ -171,6 +171,17 @@ Any FAIL → fix before presenting, or state explicitly why it's being
 presented anyway (e.g. "no real alternative exists — this is a constrained
 choice, not a preference, because <reason>").
 
+## Additional references
+
+- `references/boring-by-default.md` — four-question pre-check before new
+  infrastructure enters a trade-off table.
+- `references/plan-review-panel.md` — multi-seat attack on a plan or design,
+  fact-check of disputed claims, one human gate; only on request.
+- `references/deprecation-and-sunset.md` — retiring a system or API:
+  decision, notice, measurement, removal.
+- `references/domain-language.md` — shared glossary per bounded area (low
+  priority).
+
 ## Worked examples
 
 `references/worked-example.md` — one decision end to end: grounding, requirements, options table, capacity tiers, the ADR, schema and change impact. Read it when doing the work, not before routing.

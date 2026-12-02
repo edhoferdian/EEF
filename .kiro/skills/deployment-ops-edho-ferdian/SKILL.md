@@ -56,6 +56,14 @@ Actions workflow with parallel gates and a branch/event-guarded deploy job,
 lockfile-hash-keyed caching, and the fail-fast-vs-fail-informatively
 distinction.
 
+## Additional references
+
+- `references/terraform.md` — state layout, `for_each` vs `count`, `moved` and
+  `import` blocks, plan with `-out` then apply the saved plan; the agent never
+  applies.
+- `references/merged-vs-deployed.md` — evidence ladder for claiming something
+  is live; load it before saying "deployed".
+
 ## Worked examples
 
 `references/pipeline-examples.md` — GitHub Actions with a manual gate, smoke script, health/readiness endpoints, Kubernetes probes, rollback per platform, flags. Read it when doing the work, not before routing.

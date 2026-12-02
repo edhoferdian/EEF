@@ -34,6 +34,15 @@ the native replacement.
   applications (which may legitimately use date/build versioning instead of
   strict SemVer).
 
+- `references/issue-review.md` — verify one issue against a pinned SHA,
+  duplicates by root cause only, draft-only (never close or assign).
+- `references/commit-message-review.md` — write or check a message against
+  the repo's measured history; split mixed diffs.
+- `references/worktree-and-stacked-prs.md` — worktree hygiene, restacking
+  with `--onto`, and cleanup that deletes only provably merged branches and
+  clean worktrees.
+- Plain-language release notes: the section in `references/release-and-changelog.md`.
+
 ## Worked examples
 
 `references/command-cookbook.md` — exact non-interactive commands for commits, rebases, conflicts, undo, bisect, PRs, CI triage and releases. Read it when doing the work, not before routing.
