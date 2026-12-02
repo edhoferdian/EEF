@@ -3,8 +3,10 @@
 **Detect.** `composer.json` requiring `laravel/framework`, an `artisan` file
 at repo root, or `app/Http/Kernel.php` / `bootstrap/app.php` present. This
 file is the only Laravel review lens — unlike Python/Django/FastAPI there is
-no separate base-language file to load first, since PHP outside a framework
-isn't part of this ecosystem's detection table yet.
+no separate base-language file to load first. For non-Laravel PHP (Symfony,
+WordPress, plain PHP) use `php.md`; its modern-PHP language items (loose
+comparison, `strict_types`, `match`/enums) also apply to Laravel code, so load
+it alongside this file when a change is mostly language-level.
 
 **Boundary — read before flagging anything.** Generic injection (SQL/command/
 path traversal via string concatenation), generic secret handling, generic
@@ -141,6 +143,64 @@ skill's Phase 2 rule.
   "mock only service boundaries" rule and tends to test the mock, not the
   code. **CQ-11.**
 
+### HIGH — transactions, queues, cache and runtime (deepening)
+
+- **Side effect inside a transaction that can roll back or run before
+  commit**: dispatching a job, firing an event, sending mail or calling an
+  external API inside `DB::transaction()`; the queue worker can run before the
+  commit. Use `afterCommit()`/`ShouldDispatchAfterCommit`, or dispatch after
+  the closure returns. **CQ-11.**
+- **Read-modify-write without a lock**: `$model->balance += $x; $model->save()`
+  under concurrency; use `increment()`/`decrement()`, `lockForUpdate()`, or an
+  atomic update. **CQ-11.**
+- **`env()` outside `config/*.php`**: returns `null` once the config is cached
+  (`php artisan config:cache`). Read through `config()`. **CQ-11.**
+- **Lazy loading left on in non-production**: no
+  `Model::preventLazyLoading(! app()->isProduction())` (and
+  `preventSilentlyDiscardingAttributes`), so N+1s and silently dropped
+  attributes are never reported in tests. **CQ-11.**
+- **Unbounded result sets**: `Model::all()` or `->get()` on a large table in a
+  command or job, `->get()->count()`; use `chunkById`/`lazyById`/`cursor`,
+  `exists()`, and `count()` at the query level. **CQ-11.**
+- **Octane / long-running workers keep state**: static properties, singletons
+  that capture the `Request` or the auth user, container-bound closures that
+  retain the first request's data. **CQ-11.**
+- **Queue configuration**: jobs with no `tries`/`backoff`/`timeout`, no
+  `failed()` handler, `retry_after` shorter than the job timeout (duplicate
+  runs), serialized Eloquent models carrying sensitive or huge attributes, no
+  `WithoutOverlapping`/`ShouldBeUnique` where duplicates matter. **CQ-11.**
+- **Policy bypass**: a controller that authorizes some actions with
+  `$this->authorize()` or `can` middleware and forgets others (`update` is
+  checked, `destroy` is not). Route the exploit reading to
+  `security-review-edho-ferdian`. **CQ-11.**
+
+### MEDIUM — Eloquent, API and Livewire details (deepening)
+
+- **Casts and enums**: status strings compared in code instead of a backed
+  `enum` with an Eloquent cast; `$casts` missing for JSON/date/decimal
+  columns (float arithmetic on money); `Carbon` mutated in place (use
+  `CarbonImmutable`). **CQ-11.**
+- **API Resources**: returning models directly (leaks columns, breaks on
+  schema change) instead of `JsonResource` with `whenLoaded`; missing
+  pagination meta; a resource that triggers lazy queries. **CQ-11.**
+- **Caching**: `Cache::remember` with no TTL decision or key versioning,
+  per-user data under a shared key, stampede on a hot key (no lock or
+  `Cache::flexible`). **CQ-11.**
+- **Scheduler and commands**: `schedule` entries with no
+  `withoutOverlapping()`/`onOneServer()` on multi-server deployments;
+  commands that load everything into memory; no `--dry-run` for destructive
+  commands. **CQ-11.**
+- **Observers and events that hide work**: model observers doing queries or
+  HTTP calls on every save, listeners not queued, `saveQuietly` used to dodge
+  a side effect instead of fixing it. **CQ-11.**
+- **Livewire / Inertia**: public Livewire properties holding large models
+  (serialized to the client every request) or sensitive data, missing
+  `#[Locked]` on identifiers a user must not edit, expensive computed work
+  without `#[Computed]`, validation only on submit. **CQ-11.**
+- **Testing**: factories that build heavy graphs by default, `Http::fake()`
+  without asserting the outgoing request, no test for the `403`/`422` paths,
+  time-based logic without `Carbon::setTestNow`/`travel`. **CQ-11.**
+
 ---
 
 ## False-positive traps
@@ -211,6 +271,10 @@ PHP with **no framework present** — a standalone script, a Composer
 library, or a project not detected as Laravel by this skill's manifest
 table — and was not covered anywhere else in this ecosystem before this
 addition.
+
+**Superseded in depth by `php.md`**, which now covers modern-PHP language
+items plus Symfony and WordPress; this section stays for its PSR-12 and
+Composer checks.
 
 **Detect.** A `composer.json` present with no `laravel/framework`
 requirement, or any `.php` file in review scope with no `artisan` file and
@@ -301,3 +365,53 @@ detailed than, the Laravel-specific sections earlier in this file. Only
 the framework-agnostic subset above (PSR-12/type-system conventions,
 Composer package hygiene, plain-PHP auth/crypto primitives) was a genuine
 gap; this is a deliberate scope decision, not an oversight.
+
+
+---
+
+## Usage
+
+**When it loads.** `composer.json` requiring `laravel/framework`, an `artisan`
+file, or `app/Http/Kernel.php`/`bootstrap/app.php`. For non-Laravel PHP use
+`php.md`.
+
+**Example invocations.**
+
+- ID: "review controller Laravel ini, ada N+1 atau masalah transaksi?"
+- ID: "cek job queue ini aman kalau dijalankan dua kali?"
+- EN: "review this Laravel service for transaction and queue issues"
+- EN: "audit the Eloquent models and API resources"
+
+**Parameters.**
+
+| Name | Required | Values | Default |
+|---|---|---|---|
+| `laravel_version` | optional | e.g. `10`, `11`, `12` (gates structure findings such as `bootstrap/app.php` vs `Kernel`) | read from `composer.lock` |
+| `runtime` | optional | `fpm`, `octane`, `vapor`, `queue-worker` (`octane` enables the shared-state items) | detected |
+| `scope` | optional | `diff`, path, `repo` | `diff` |
+
+**Worked example.**
+
+```php
+public function store(Request $r)
+{
+    DB::transaction(function () use ($r) {
+        $order = Order::create($r->all());
+        Mail::to($r->user())->send(new OrderPlaced($order));
+        ProcessPayment::dispatch($order);
+        $order->user->balance -= $order->total;
+        $order->user->save();
+    });
+    $key = env('PAYMENT_KEY');
+}
+```
+
+- **[HIGH, CQ-11]** Mail and job dispatched inside the transaction: the worker
+  may start before commit and not find the order, and a rollback still sends
+  the mail. Dispatch after the closure or use `afterCommit()`.
+- **[HIGH, CQ-11]** `$r->all()` into `create()` is mass assignment from an
+  unvalidated request (see the SEC-08 entry in the security file); use a Form
+  Request and `validated()`.
+- **[HIGH, CQ-11]** `balance -= total; save()` is a lost-update race; use
+  `decrement` or `lockForUpdate`. `env()` outside config returns `null` once
+  config is cached. Confirm with `php artisan test` and `config:cache`.
