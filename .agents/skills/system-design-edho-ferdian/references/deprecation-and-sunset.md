@@ -14,6 +14,10 @@ the decision and the consumer-facing process around it.
 4. What does migration cost each consumer? Automate it if it is trivial.
 5. What does keeping it cost (security risk, engineer time, complexity)?
 
+For HTTP APIs the signalling mechanics (`Sunset` header, `410 Gone` after the
+date, version policy) are in `api-design-edho-ferdian` →
+`references/rest-conventions.md` §8; use them rather than inventing a scheme.
+
 ## Advisory or compulsory
 
 | Kind | Use when | Mechanism |
@@ -53,6 +57,9 @@ slice is everything.
 - Old code, tests, docs and config are gone; no references remain.
 - Data retention and deletion obligations handled.
 
+A public API usually needs a longer window than the 90 days used in the
+example, which is for non-public consumers.
+
 ## Usage
 
 **When it loads:** retiring an endpoint, library, service or feature;
@@ -68,13 +75,13 @@ planning a sunset date; migrating consumers to a replacement.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| target | required | what is being retired | none, ask |
+| target | required | what is being retired | - (ask if missing) |
 | kind | optional | advisory, compulsory | advisory |
 | consumers | optional | count or list | measure from logs |
 | deadline | optional | date | none for advisory; required for compulsory |
 
 **Worked example.** `/v1/export` replaced by `/v2/export`. Logs show 9 callers,
-two of them 90% of traffic. Compulsory, 90 days: notice with the migration
+two of them 90% of traffic. Non-public consumers you can contact, compulsory, 90 days: notice with the migration
 steps and a response header carrying the removal date on every v1 call; the
 two big callers get a migration PR; a one-hour brownout at day 75; removal at
 day 90 when the caller count is 0 for two weeks. Then delete the handler,

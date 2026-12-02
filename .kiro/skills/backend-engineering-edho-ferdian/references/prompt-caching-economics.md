@@ -65,6 +65,12 @@ A cache hint is routing and accounting, not an access control.
 - Do not log private prompt contents while debugging hit rates; log counters
   and hashes.
 
+## Minimum prefix and limits
+
+Minimum cacheable length and retention differ by provider and model (the
+old "about 1,024 tokens" rule of thumb is not universal): check the current
+docs for the exact model before deciding a prefix is large enough.
+
 ## Common mistakes
 
 - Dynamic data (date, user name) inside the system prompt.
@@ -98,6 +104,6 @@ window, `w = 1.25`, `h = 0.1` (placeholders; use the live price page).
 Uncached: 50 * 12,400 = 620,000 token-units. Cached: 12,000 * 1.25 + 49 *
 12,000 * 0.1 + 50 * 400 = 15,000 + 58,800 + 20,000 = 93,800. Roughly an 85%
 input-cost reduction if the window holds. Then verify with counters: a token
-hit rate far below 49/50 of the prefix means the prefix is breaking, usually
+hit rate far below the best case (about 94.8%: 12,000 * 49 / (12,400 * 50), since the first request writes and the suffix is never cached) means the prefix is breaking, usually
 a timestamp near the top. Multi-tenant: per-tenant documents go after the
 shared instructions and the key carries the tenant id.

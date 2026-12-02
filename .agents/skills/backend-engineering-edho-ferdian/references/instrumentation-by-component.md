@@ -7,7 +7,8 @@ happened, whether it is healthy, and where a request went, without shell
 access to the host.
 
 Dashboards and alert wiring for the operations side live in
-`deployment-ops-edho-ferdian` → `references/observability.md`; this file is
+`deployment-ops-edho-ferdian` → `references/observability.md` (its
+operator-question layout is the source for panel order); this file is
 what the code itself must emit.
 
 ## Choose by component type
@@ -70,7 +71,7 @@ log/measure for a worker, cron, consumer or integration.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| component | required | handler, worker, consumer, cron, batch, integration, cli | none, ask |
+| component | required | handler, worker, consumer, cron, batch, integration, cli | - (ask if missing) |
 | backend | optional | otel, prometheus, vendor-specific, none-yet | whatever the project already uses |
 | pii | optional | none, present | present: redact at the logger |
 

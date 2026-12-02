@@ -62,7 +62,7 @@ should live (schema vs code).
 | Name | Required | Values | Default |
 |---|---|---|---|
 | engine | optional | postgres, mysql, other | postgres |
-| entity | required | the table or model being designed | none, ask |
+| entity | required | the table or model being designed | - (ask if missing) |
 | tenancy | optional | single, multi | single |
 | existing_data | optional | none, present | none; present switches to expand-contract |
 

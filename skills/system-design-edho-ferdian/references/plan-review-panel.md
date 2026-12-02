@@ -89,7 +89,7 @@ multi-seat review of a plan or design.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| mode | required | plan-review, design-panel | plan-review when a plan exists |
+| mode | required | plan-review, design-panel | - (plan-review if a plan exists, else ask) |
 | seats | optional | 2 to 4 | 2 for plan-review, 4 for design-panel |
 | model_families | optional | 1 or more | 2 when available |
 | rounds | optional | 1 to 3 | 1 for plan-review, 3 for design-panel |

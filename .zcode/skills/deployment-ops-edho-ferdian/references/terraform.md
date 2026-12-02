@@ -87,6 +87,8 @@ production credentials; unpinned providers.
 
 ## Usage
 
+Applying is not a parameter: it is always a human or approval-gated CI step.
+
 **When it loads:** writing or reviewing `.tf`/`.tfvars`, structuring modules
 or states, a failing plan, or refactoring resources.
 
@@ -101,12 +103,13 @@ or states, a failing plan, or refactoring resources.
 | Name | Required | Values | Default |
 |---|---|---|---|
 | tool | optional | terraform, opentofu | whichever the repo uses |
-| task | required | layout, review-plan, refactor, ci, debug | none, ask |
+| task | required | layout, review-plan, refactor, ci, debug | - (ask if missing) |
 | env | optional | dev, staging, prod | dev; prod is read/plan only for the agent |
-| apply | optional | never | never (human step) |
 
 **Worked example.** Renaming `aws_db_instance.main` to `aws_db_instance.primary`
 in code. Add a `moved` block from the old address to the new one, run
-`plan -out`, and confirm the summary says "1 to move, 0 to destroy". The human
+`plan -out`, and confirm the plan shows no add or destroy for that resource and lists an entry
+saying it `has moved to` the new address (the summary counts have no "to move"
+figure; check the wording against your Terraform/OpenTofu version). The human
 applies the saved plan. The `moved` block stays until staging and production
 have both applied it.

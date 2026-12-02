@@ -82,13 +82,18 @@ Controller / batch job -> Service (transaction boundary) -> Mapper -> Database
 |---|---|---|---|
 | style | optional | xml, annotation, mixed-legacy | xml for non-trivial SQL |
 | framework | optional | spring-boot, plain, legacy-xml | spring-boot |
-| engine | optional | postgres, mysql, other | ask |
+| engine | optional | postgres, mysql, other | ask when unknown |
 | page_mode | optional | keyset, offset | keyset for large tables |
 
 **Worked example.** Sortable user list. The service maps the requested sort
 key through a fixed map (`name` to `display_name`, `created` to `created_at`),
 falling back to `created_at`, and passes the resulting identifier plus a
 `DESC`/`ASC` literal to the mapper. The mapper binds `tenantId` and `limit`
-with `#{}` and uses `${}` only for the two allowlisted fragments. Paging uses
-`WHERE (created_at, id) < (#{lastCreated}, #{lastId})` plus a matching
-composite index.
+with `#{}` and uses `${}` only for the two allowlisted fragments. Paging is keyset and must follow the ORDER BY: for
+`ORDER BY created_at DESC, id DESC` the predicate is
+`(created_at, id) < (#{lastCreated}, #{lastId})`; for ASC it flips to `>`, and
+mixed directions need an expanded OR form instead of a row comparison. Add a
+composite index in the same column order and direction. On MySQL, row-value
+comparisons may not use the index as expected on some versions, so confirm
+with EXPLAIN and fall back to the expanded form
+(`created_at < ? OR (created_at = ? AND id < ?)`) if it does not.

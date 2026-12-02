@@ -10,9 +10,10 @@ evidence from the running side.
   deploy** (a job-spec function that inlines a file, a local build context)
   bakes in whatever that checkout had. A deploy from a stale or differently
   branched checkout ships old content even though history looks correct.
-- A branch cut before a fix, deployed, then rebased onto the fix makes the fix
-  an ancestor of the deployed commit, so "is it merged?" answers yes while the
-  cluster still runs the old content.
+- Ancestry checks mislead: "is the fix an ancestor of main?" answers yes as
+  soon as it merges, while the cluster still runs content built before it.
+  Rebasing creates new commits, so compare the deployed commit or digest
+  itself, not branch history.
 - A version bump in a manifest does not mean a deploy: some tooling skips jobs
   whose version field did not change.
 - A skipped CI job is not recovered by a re-run: re-runs use the workflow file
@@ -65,13 +66,14 @@ HEAD while others predate it, a combination one checkout could not produce.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| target | required | environment or service name | none, ask |
+| target | required | environment or service name | - (ask if missing) |
 | commit | optional | sha or tag | the merge commit under discussion |
 | evidence_level | optional | artifact-id, content-diff, behaviour | content-diff |
 
 **Worked example.** A config fix merged Monday; Wednesday the bug persists.
-Step 2 shows the deploy job ran on Tuesday. Step 3: the image digest matches
-the previous release, so the job ran against an old commit, because the
+Rung 2: the deploy job ran on Tuesday, but on which commit? Rung 3: the image
+digest equals the previous release, so the job ran an old commit because the
 pipeline was re-run from an earlier workflow run. Report: merged yes, built
 for the fix no. Action: trigger a fresh pipeline from the merge commit, then
-check the digest and the live config value, then watch the error rate.
+check the digest (rung 3) and the live config value (rung 4), then watch the
+error rate (rung 5).

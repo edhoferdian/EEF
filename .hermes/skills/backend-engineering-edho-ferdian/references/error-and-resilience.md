@@ -70,23 +70,29 @@ a correlation id the user can quote and you can grep.
 ## Stable error codes and the retry-owner layer
 
 Status codes are too coarse for callers to branch on. Give every failure type
-a stable, documented code next to the status:
+a stable, documented code next to the status. Internal shape, matching the
+public envelope in `api-design-edho-ferdian` → `references/rest-conventions.md`
+§4 (lowercase snake_case codes, `details` as an array):
 
 ```json
-{ "error": { "code": "INVENTORY_INSUFFICIENT",
+{ "error": { "code": "inventory_insufficient",
              "message": "Item X has 2 in stock, 5 requested",
-             "details": { "sku": "X", "available": 2, "requested": 5 } } }
+             "details": [ { "field": "quantity", "message": "max 2", "code": "too_large" } ] } }
 ```
 
 - The `code` is a contract: never reword or reuse it without a deprecation.
   The `message` is for humans and logs; clients localize on their own.
   `details` is structured data, not prose to regex.
-- Expose HTTP errors externally in the problem-details shape
-  (`application/problem+json`); internal services may use their own as long as
-  it is consistent.
-- Split by blame: caller errors (bad input, conflict) are not retried and do
-  not log at error level; system errors are logged, may page, and are
-  retried only if safe. Mixing them pages on-call for a user typo.
+- For the public HTTP shape follow §4 of the REST conventions. If the API
+  instead adopts RFC 9457 problem details (`type`, `title`, `status`,
+  `detail`, `instance`, plus extension members such as a `code`), use that
+  consistently; do not mix the two shapes in one API.
+- Classify by **transient vs permanent**, not by status class. Caller-caused
+  permanent failures (bad input, conflict, forbidden) are not retried and do
+  not log at error level. Transient failures are retried within policy, even
+  when they are 4xx: 408, 425 and 429, and any response carrying `Retry-After`
+  (wait at least that long). System faults (5xx, timeouts) are logged, may
+  page, and are retried only if the operation is idempotent.
 
 **Exactly one layer owns retries.** Decide where (the call site with an
 explicit policy, or the queue framework with dead-letter rules) and retry
@@ -111,14 +117,15 @@ where retries and error codes live.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| surface | required | http-api, queue-consumer, cli, internal-library | none, ask |
+| surface | required | http-api, queue-consumer, cli, internal-library | - (ask if missing) |
 | retry_owner | optional | call-site, queue-framework, caller | call-site for outbound, queue-framework for consumers |
 | error_shape | optional | problem-json, project-custom | problem-json when public |
 
 **Worked example.** A worker calls a shipping API. Owner of retries: the
 worker's queue framework (3 attempts, exponential backoff with jitter,
 dead-letter after); the HTTP client inside has a 5 s timeout and zero retries.
-Errors map: provider 4xx becomes `SHIPPING_REQUEST_REJECTED` (not retried,
-job dead-lettered with details), 5xx and timeouts become
-`SHIPPING_UNAVAILABLE` (retried). The result: at most 3 provider calls per
+Errors map: permanent provider rejections (400, 404, 422) become
+`shipping_request_rejected` (not retried, job dead-lettered with details);
+5xx, timeouts, 429 and 408 become `shipping_unavailable` (retried, honouring
+`Retry-After`). The result: at most 3 provider calls per
 job, instead of 9.

@@ -5,7 +5,8 @@ person on call will thank you for. This is the pre-check that runs before a
 trade-off table gets built around a shiny option: if the boring option
 already solves the problem, there is nothing to trade off.
 
-Relation to the rest: `references/tradeoff-analysis.md` compares real
+Load tiers for tuning (not architecture) are in `performance-audit-edho-ferdian`
+→ `references/scaling-ladder.md`. Relation to the rest: `references/tradeoff-analysis.md` compares real
 candidates; `references/nfr-and-scaling.md` says which scale tier a decision
 is for. This file decides whether a new piece of technology gets to enter the
 comparison at all.
@@ -30,10 +31,12 @@ steps.
 
 ## Default stack (deviate with a reason)
 
+Thresholds are rough guides; measure before moving.
+
 | Need | Default | Moves up when |
 |---|---|---|
 | Relational data | one Postgres | measured ceiling, not a feeling |
-| Queue | a jobs table with row-level skip-locked claiming | thousands of messages per second sustained |
+| Queue | a Postgres-backed queue library (pg-boss, graphile-worker; see `backend-engineering-edho-ferdian` → `references/jobs-and-queues.md`), not a hand-rolled table without retry, backoff and dead-letter handling | measured throughput nears the library's ceiling |
 | Cache | none, or Redis | an indexed query is still too slow and reads dominate |
 | Search | built-in full-text and trigram | ranking and scale needs exceed it |
 | User web auth | server-side sessions | stateless edge with no central store, or cross-org SSO |
@@ -81,14 +84,14 @@ written.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| proposal | required | the technology or pattern proposed | none, ask |
+| proposal | required | the technology or pattern proposed | - (ask if missing) |
 | evidence | optional | measured numbers, incident links | ask for them |
 | verdict_style | optional | short, with-alternative-steps | with-alternative-steps |
 
 **Worked example.** Proposal: add a message broker for email sending, currently
 about 2,000 emails a day. Q1: no measured problem, the cron job is just
-slow-looking. Q2: a `jobs` table with skip-locked claiming and a worker
-process in the same deploy. Q3: a broker adds backup, upgrade and monitoring
+slow-looking. Q2: a Postgres-backed queue library with a worker process in the same
+deploy (retry, backoff and dead-letter come with it). Q3: a broker adds backup, upgrade and monitoring
 work for a two-person team. Q4: nobody is on call for it. Verdict: stay
 boring; revisit when sustained volume or a second consumer appears, and
 record that trigger in the ADR.

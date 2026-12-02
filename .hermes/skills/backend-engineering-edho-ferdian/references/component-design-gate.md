@@ -57,8 +57,9 @@ For each failure write: detect, surface, recover. Typical lists:
   resumable on re-run.
 - Batch: bad row (audit and skip), upstream format change (fail loud).
 - Cron: previous run still going, missed window (catch up or drop).
-- Outbound call: remote 4xx (do not repeat), 5xx (retry with backoff and
-  jitter), timeout (outcome unknown, so an idempotency key is required).
+- Outbound call: remote permanent rejection such as 400/404/422 (do not
+  repeat), transient failure such as 5xx, 429, 408 or `Retry-After` (retry with
+  backoff and jitter), timeout (outcome unknown, so an idempotency key is required).
 
 Error taxonomy and retry layering: `references/error-and-resilience.md`.
 
@@ -77,7 +78,7 @@ N+1 arrives before N. Queue-side detail: `references/jobs-and-queues.md`.
 ## Step 6 — Observability
 
 What does a stranger need at 3 a.m.? Logs at the boundary, the right
-metrics for the component type, a health signal that exercises dependencies.
+metrics for the component type, a readiness signal that exercises dependencies (liveness stays cheap).
 Choice by component: `references/instrumentation-by-component.md`.
 
 ## Pre-mortem
@@ -97,7 +98,7 @@ Data: entities, invariants (and where each is enforced), schema change?
 Failures: table of failure | detect | surface | recover
 AuthZ: principal, scope, enforcement point
 Replay/concurrency: one line each, idempotency key contract
-Observability: logs, metrics, health
+Observability: logs, metrics, readiness/liveness
 Build order: small phases, each shippable
 Pre-mortem: three causes, three answers
 Open questions
@@ -129,7 +130,7 @@ asked to design one; skipped for edits inside an already-designed component.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| component | required | endpoint, worker, consumer, cron, cli, batch, daemon, integration | inferred from the request |
+| component | required | endpoint, worker, consumer, cron, cli, batch, daemon, integration | - (inferred from the request) |
 | stakes | optional | trivial, normal, high | normal; high when money, deletes, permissions or other tenants are touched |
 | expected_load | optional | free text, e.g. "5 req/s peak" | ask once if unknown |
 | output | optional | inline, design-note | inline unless a real choice exists |
@@ -140,8 +141,11 @@ reminders. Classified as cron + outbound integration, normal stakes, about
 by a unique row in `reminder_log(invoice_id, sent_on)`. Failure: provider
 timeout leaves the outcome unknown, so the log row is written first with
 status `pending` and the provider call carries the row id as its idempotency
-key. Overlap: a Postgres advisory lock makes a second run exit immediately.
+key. A crash can leave a `pending` row behind, so each run first reconciles
+stale pending rows (older than a timeout) by asking the provider about that
+key and marking them sent or retrying them; a pending row never blocks a retry
+forever. Overlap: a Postgres advisory lock makes a second run exit immediately.
 Metrics: last-success timestamp, rows processed, provider error rate.
 Pre-mortem cause #1: provider rate limit at month-end volume; mitigation is
-batching with a cap per minute. Build order: log table, sender behind a port,
+batching with a cap per minute. Numbers here are illustrative. Build order: log table, sender behind a port,
 job runner, alert on stale last-success.

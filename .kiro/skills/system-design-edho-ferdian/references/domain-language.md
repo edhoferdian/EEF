@@ -49,7 +49,7 @@ terminology clash, or writing the glossary for a module.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| area | required | the bounded area or module | none, ask |
+| area | required | the bounded area or module | - (ask if missing) |
 | action | optional | create, reconcile, audit | create |
 | location | optional | path for the glossary file | module docs folder |
 

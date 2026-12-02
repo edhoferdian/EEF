@@ -5,7 +5,9 @@ touch. Treat them as two systems; most auth holes come from letting one stand
 in for the other ("the token is valid, so the handler trusts the body").
 
 Review-side checks live in `security-review-edho-ferdian`; this file is the
-design side, used while choosing the mechanism.
+design side, used while choosing the mechanism. Boundary: designing the
+mechanism and model is here; auditing policies, tokens and the perimeter is
+`security-review-edho-ferdian`.
 
 ## Five questions for any auth change
 
@@ -56,7 +58,12 @@ a real policy (regulatory, contextual) cannot be said any other way.
   order?"). Centralize the checks in one policy module; scattered
   `if user.is_admin` is unauditable.
 - **Data layer:** the floor. Row-level security or a non-bypassable tenant
-  filter, so a service bug cannot leak across tenants.
+  filter, so a service bug cannot leak across tenants. Caveat for Postgres RLS:
+  policies do not bind the table owner, superusers or roles with BYPASSRLS. Use
+  `FORCE ROW LEVEL SECURITY`, connect the application as a non-owner role
+  without BYPASSRLS, set the tenant with `SET LOCAL` inside each transaction,
+  and remember that a transaction-mode pooler makes session-level settings
+  unreliable. The policy review itself belongs to `security-review-edho-ferdian`.
 
 The route guard checking a role and the handler then loading
 `Order.find(body.id)` with no ownership check is the classic broken-object
@@ -100,7 +107,7 @@ design gate.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| caller | required | web-user, mobile-spa, service, webhook, operator | none, ask |
+| caller | required | web-user, mobile-spa, service, webhook, operator | - (ask if missing) |
 | tenancy | optional | single, multi | single |
 | model | optional | rbac, abac, rebac, auto | auto (recommend per the table) |
 | enforcement | optional | middleware, service, data-layer, all | all |
@@ -110,7 +117,7 @@ share documents with individuals. Caller: web user, multi-tenant. Roles alone
 cannot express "can edit this one document", so the recommendation is RBAC
 for workspace roles plus a `document_share(document_id, user_id, level)` table
 checked in one policy function, with workspace id on every row and a
-row-level policy on `workspace_id`. Revisit ReBAC only if shares start to
+row-level policy on `workspace_id` (with the RLS caveats above). Revisit ReBAC only if shares start to
 nest (folders inside folders). Enforcement: session middleware attaches the
 principal and workspace; handlers call `can(principal, 'edit', document)`;
 the database policy is the backstop. Audit line per denial.

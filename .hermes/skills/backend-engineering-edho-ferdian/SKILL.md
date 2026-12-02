@@ -65,6 +65,8 @@ metadata:
 
 - `references/component-design-gate.md` — the pre-code gate for any
   server-side component: stakes-scaled depth, component-type table, pre-mortem.
+- Boundary: designing authN/authZ (mechanism, model, enforcement) is here;
+  auditing policies, tokens and the perimeter is `security-review-edho-ferdian`.
 - `references/authn-authz-design.md` — authN/authZ split, RBAC vs ABAC vs
   ReBAC, enforcement points, tenancy.
 - `references/instrumentation-by-component.md` — which logs, metrics and

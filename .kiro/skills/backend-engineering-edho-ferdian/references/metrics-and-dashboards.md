@@ -1,6 +1,6 @@
 # Metrics and dashboards (backend side)
 
-Low-priority companion to `references/instrumentation-by-component.md`.
+Numbers in the examples are illustrative. Low-priority companion to `references/instrumentation-by-component.md`.
 That file says what to emit; this one says how to turn it into a dashboard
 and a small set of alerts. The operations half (panel layout, severity
 classes) is `deployment-ops-edho-ferdian` → `references/observability.md`.
@@ -57,7 +57,7 @@ dashboard or alert set for a backend service.
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| component | required | handler, worker, cron, integration | none, ask |
+| component | required | handler, worker, cron, integration | - (ask if missing) |
 | stack | optional | prometheus-grafana, cloud-native, other | whatever exists |
 | paging | optional | page, ticket, none | ticket |
 

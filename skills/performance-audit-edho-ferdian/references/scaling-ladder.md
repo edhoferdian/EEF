@@ -33,6 +33,11 @@ teams assume; most real systems stop at rung 3 to 5.
 
 ## Load tiers
 
+Numbers are rough orders of magnitude, not limits. These descriptive load
+tiers differ from the 10x/100x/1000x growth tiers in
+`system-design-edho-ferdian` → `references/nfr-and-scaling.md`; use that file
+for architecture decisions and this one for tuning an existing service.
+
 | Tier | Rough load | Typical posture |
 |---|---|---|
 | Trickle | under 1 req/s | boring monolith, one database, no cache |
@@ -68,7 +73,7 @@ is "what do we do first".
 
 | Name | Required | Values | Default |
 |---|---|---|---|
-| peak_load | required | requests per second or jobs per minute | ask |
+| peak_load | required | requests per second or jobs per minute | - (ask if missing) |
 | target | optional | e.g. "p95 under 300 ms" | ask |
 | bottleneck | optional | cpu, memory, db-connections, io, network, third-party | measure first |
 | start_rung | optional | 1 to 7 | 1 |
