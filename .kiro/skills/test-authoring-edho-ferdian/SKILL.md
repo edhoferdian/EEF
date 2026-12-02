@@ -126,6 +126,28 @@ silently fall back to React-flavored advice for a non-React stack.
 
 `references/worked-tests.md` — choosing cases (classes, boundaries), table tests in TS/pytest/Go, controlling time and network, hooks, property-based tests, regression tests. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Reference it loads | Parameters |
+|---|---|---|
+| "tulis test untuk component form login ini" | `references/react.md` | `stack` = react, `target` |
+| "test hook `useCart` secara terpisah" | `references/react.md` (`renderHook`) | `target` |
+| "tulis test pytest untuk service ini" | `references/python-pytest.md` | `stack` = python, `target` |
+| "ada bug di diskon, tulis test regresinya" | `references/regression-testing.md` | `kind` = regression, `target` (the bug) |
+| "tests-nya beneran menangkap bug nggak?" | `references/mutation-and-seams.md` | `target` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `target` | yes | the function, component, hook or bug to test | none |
+| `stack` | no | React, Python, Go, Vue, other | detected from the project; for "other" it says no stack file exists |
+| `kind` | no | new test, regression test | new test |
+| coverage floor | no | a number you set | 80%, with the qualifications in `baseline-testing-standards.md` |
+
+Output: test files that query by role or label and assert what the user
+sees, plus the command that ran them and its result. Whole-journey tests go
+to `e2e-testing`; judging an existing test goes to `code-review`.
+Worked examples: `references/worked-tests.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

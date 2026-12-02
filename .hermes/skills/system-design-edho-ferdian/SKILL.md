@@ -193,6 +193,27 @@ choice, not a preference, because <reason>").
 
 `references/worked-example.md` — one decision end to end: grounding, requirements, options table, capacity tiers, the ADR, schema and change impact. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it does | Parameters |
+|---|---|---|
+| "microservices atau monolith untuk app ini?" | trade-off analysis, then an ADR draft | `decision` (required) |
+| "bikin ADR untuk pakai queue di checkout" | Steps 1-6, ends in `docs/adr/ADR-NNN-<slug>.md` | `decision`, `adr location` |
+| "kenapa kita pilih Postgres dulu?" | ADR reading mode: scan the index, quote Context and Decision | none |
+| "apa yang rusak kalau tabel orders diubah?" | `references/change-impact.md`, no ADR | `decision` (the change in question) |
+| "kalau traffic naik 10x, apa yang jebol?" | NFR and scaling tiers | `non-functional target` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `decision` | yes | one architectural question | none |
+| `non-functional target` | no | e.g. "p99 under 200 ms", "survives one AZ failure" | a rough number you state and flag as an estimate |
+| `adr location` | no | an existing ADR folder | `docs/adr/` |
+| ADR write approval | yes, to write | explicit yes after the draft | no file is written without it |
+
+Output: an options table (pros, cons, rejected-because), scaling tiers at
+10x / 100x / 1000x, and an ADR with status `proposed` plus its index row.
+Worked example: `references/worked-example.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
