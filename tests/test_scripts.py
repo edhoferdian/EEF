@@ -172,10 +172,57 @@ class HostCompat(unittest.TestCase):
     def test_longer_names_are_not_false_positives(self):
         self.assertEqual(self.check(self.shell("echo $ARGUMENTS_FILE ${CLAUDE_SKILL_DIRS}")), [])
 
-    def test_missing_export_dir_is_ignored(self):
+    def test_missing_export_dir_fails(self):
         errors = []
         validate_skills.check_host_compat(errors, [Path("/nonexistent-dir-xyz")])
-        self.assertEqual(errors, [])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing or holds no", errors[0])
+
+    def test_empty_export_dir_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+        self.assertEqual(len(errors), 1)
+
+    def test_console_cmd_shellscript_and_untagged_fences_are_checked(self):
+        for lang in ("console", "bat", "cmd", "shellscript", ""):
+            self.assertEqual(len(self.check(self.shell("run $ARGUMENTS", lang))), 1, lang)
+
+    def test_longer_fence_closes_only_on_equal_or_longer_marker(self):
+        four = "`" * 4
+        # A 3-backtick line inside a 4-backtick shell fence is content, so the
+        # token after it is still inside the fence.
+        text = f"{four}bash\n{self.FENCE}\necho $ARGUMENTS\n{four}\n"
+        self.assertEqual(len(self.check(text)), 1)
+        # A closing line carrying text does not close the fence.
+        text = f"{self.FENCE}bash\n{self.FENCE}x\necho $ARGUMENTS\n{self.FENCE}\n"
+        self.assertEqual(len(self.check(text)), 1)
+
+    def test_shell_fence_nested_in_text_fence_is_not_scanned(self):
+        four = "`" * 4
+        text = f"{four}text\n{self.FENCE}bash\necho $ARGUMENTS\n{self.FENCE}\n{four}\n"
+        self.assertEqual(self.check(text), [])
+
+    def test_unclosed_fence_runs_to_end_of_file(self):
+        self.assertEqual(len(self.check(f"{self.FENCE}bash\necho ok\necho $ARGUMENTS\n")), 1)
+
+    def test_crlf_files_are_scanned(self):
+        text = f"{self.FENCE}bash\r\necho $ARGUMENTS\r\n{self.FENCE}\r\n"
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_bytes(text.encode("utf-8"))
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+        self.assertEqual(len(errors), 1)
+
+    def test_mdc_files_are_scanned(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "rule.mdc").write_text(self.shell("echo ${CLAUDE_SKILL_DIR}"), encoding="utf-8")
+            errors = []
+            validate_skills.check_host_compat(errors, [Path(d)])
+        self.assertEqual(len(errors), 1)
+
+    def test_positional_parameters_are_not_flagged(self):
+        self.assertEqual(self.check(self.shell("log() { echo $1 $0; }")), [])
 
     def test_real_exports_are_clean(self):
         errors = []
