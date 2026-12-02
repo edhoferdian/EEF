@@ -42,6 +42,28 @@ the way. Full contract: `skill-authoring-edho-ferdian` §10.
 
 `references/worked-example.md` — a knip run classified by risk and removed in three verified commits; vulture and jscpd equivalents. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it does | Parameters it uses |
+|---|---|---|
+| "bersihkan kode mati di repo ini" | Phases 0-4, all four categories in fixed order | `categories`, `test command` |
+| "hapus dependency yang tidak dipakai" | category 1 only, then a test run and a commit | `categories` = dependencies |
+| "cleanup unused exports" | category 2; a published library's exports stay CAREFUL | `categories`, `published package` |
+| "consolidate duplicates" | category 4, last because it changes call sites | `categories` |
+| "remove dead code di service Python" | the Python tooling (vulture, deptry) | `stack` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `categories` | optional | dependencies, exports, files, duplicates | all four, always in that order, one commit each |
+| `stack` | optional | JS/TS, Python, Go, Rust, other | detected from the manifest, not asked |
+| `test command` | yes in practice | a runnable suite (`npm test`, `pytest`, `go test`, `cargo test`) | probed in Phase 0; with none, only unused dependencies go, after your confirmation |
+| `published package` | optional | yes or no | no; yes makes every export CAREFUL at minimum |
+| `override` | optional | remove a RISKY item after seeing the reason | off: RISKY items are reported, not removed |
+
+Output: the Phase 4 report (removed per category with counts, items the Salak
+check downgraded, CAREFUL/RISKY left alone, test status after each category)
+and one revertable commit per category. Example: `references/worked-example.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

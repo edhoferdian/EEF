@@ -183,33 +183,30 @@ format, and the iteration/stop-condition rules: **`references/evaluate-phase.md`
 
 `references/worked-loop.md` — a landing page through spec, rubric, two generate/evaluate rounds with scored feedback, stop conditions and the final report. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "gan-harness: iterasi dashboard ini sampai bagus" (project kicked off) | Plan from the Decision Register, then Generate and Evaluate rounds | scope source 1; `max_iterations` |
+| "perbaiki UI app lama ini, spec-nya sudah di-mining" | Plan from `mined-specs/*.md` | scope source 2 |
+| "coba eksplorasi tampilan, belum ada spec" | Plan proposes 3-5 items marked `[EXPLORATORY — NOT APPROVED]`; you approve first | scope source 3 |
+| "nilai ulang app yang jalan di localhost" | Evaluate phase only, `references/evaluate-phase.md` | running app URL |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| scope source | detected | Decision Register, mined specs, or approved exploratory scope | first one found, in that order; never an invented feature list |
+| `max_iterations` | optional | a number of rounds | 5; confirm with you for a longer unattended run |
+| pass threshold | fixed | weighted score 7.0 (design 0.3, originality 0.2, craft 0.3, functionality 0.2) | 7.0 |
+| evaluation mode | recorded | `live-driver`, `screenshot`, `code-only` | what was actually achieved, never what was requested |
+
+Not for production features with correctness guarantees: that is
+`dev-kickoff-edho-ferdian`.
+
+Output: `spec.md` and `eval-rubric.md`, a built live app committed per
+round, and a feedback file per round with scores and the evaluation mode.
+Full run: `references/worked-loop.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
-
-When the work reaches one of these, load that skill with the Skill tool
-and follow it — don't write its part from memory.
-
-- Structure of the generated app → `frontend-engineering-edho-ferdian`
-- Motion and polish in the rubric → `design-engineering-edho-ferdian`
-- Journey tests the evaluator drives → `e2e-testing-edho-ferdian`
-
-## Language routing (fixed — see skill-authoring-edho-ferdian's canonical contract)
-
-Communication to the user (Plan/Generate/Evaluate narration, feedback to the
-Generator) in Bahasa Indonesia; generated code, spec documents, and
-evaluator reports in English — fixed, never ask. Full contract:
-`skill-authoring-edho-ferdian` §7.
-4. **This is not dev-kickoff.** Don't pull this skill's looser discipline
-   into production feature work, and don't pull dev-kickoff's heavier
-   discipline into a fast prototyping loop where it isn't wanted — name
-   which mode you're in when starting.
-5. **Iteration has a cap.** Never loop unbounded; confirm the max-iteration
-   count with the user if it isn't the 5-iteration default, and stop and
-   report honestly if the threshold isn't reached by the cap rather than
-   quietly extending it. Before starting a loop, or if one is behaving
-   oddly (spinning, score climbing while the app looks worse, scope
-   drifting), run the Gate 0 checklist and failure-mode guards in
-   **`references/loop-design-review.md`** — the iteration cap alone bounds
-   cost, it doesn't catch a badly-designed loop.
 
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/gan-harness-edho-ferdian/SKILL.md` for complete instructions.

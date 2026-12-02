@@ -92,6 +92,27 @@ contract: `skill-authoring-edho-ferdian` §10.
 
 `references/worked-integration.md` — a WhatsApp notifier with a port, adapter, typed errors, retry with jitter, circuit breaker, job runner, wiring and tests with fakes. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "struktur service layer untuk modul order" | `component-design-gate.md`, `layering-and-boundaries.md` | `component`, `stakes` |
+| "retry dan circuit breaker untuk API pembayaran" | `error-and-resilience.md` | `component` = outbound integration |
+| "bikin background job kirim email" | `jobs-and-queues.md` | `component` = queue worker, `queue backend` |
+| "tambah integrasi WhatsApp" | `layering-and-boundaries.md` (new-integration checklist), `worked-integration.md` | `component` = outbound integration |
+| "bikin app Rails" / "struktur project NestJS" | `rails.md` / `nestjs.md` | `framework` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `component` | yes | sync endpoint, queue worker, event consumer, cron/scheduler, CLI/admin script, batch/ETL, daemon, outbound integration | none: the gate classifies it first |
+| `peak load` | optional | requests or jobs per second | asked if unknown |
+| `stakes` | optional | trivial, normal, high (payments, deletes, permissions, other tenants) | judged from what the component touches; sets how deep the gate goes |
+| `framework` | optional | NestJS, Rails, other | other: framework-agnostic references |
+| `queue backend` | optional | BullMQ, SQS, pg-boss or graphile-worker | none: `jobs-and-queues.md` compares them |
+
+Output: a 10-20 line design summary before code (written answers for high
+stakes), then the implementation with typed errors and tests with fakes.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

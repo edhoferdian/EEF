@@ -32,6 +32,27 @@ away, correctly," don't drift into general review commentary.
 
 `references/debugging-method.md` — for a build that is green but behaves wrong at runtime (failing test, 500 for some users, wrong output, flaky run): check the instrument, scope the symptom, build a red loop, rank falsifiable hypotheses, fix, prove.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "gagal build: Cannot find module './lib/x'" | `javascript-typescript.md` (stack detected) | `error text`, `stack` |
+| "fix the build, ini stack trace-nya" + paste | the lens that matches the lockfile or config | `error text` |
+| "dependency conflict pas npm install" | `javascript-typescript.md`, loop guard | `error text`, `dependency bump` |
+| "migration error pas startup Django" | `django-python.md` | `error text`, `stack` |
+| "build hijau tapi test gagal / 500 untuk sebagian user" | `debugging-method.md` | `error text` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `error text` | yes | the exact, unedited output of the failing command | the skill runs the project's build or startup command to capture it |
+| `build command` | optional | the real build, compile or startup command | found from the manifest and scripts |
+| `stack` | optional | one of the ~18 lenses in Phase 0 | detected from lockfiles and config; no match means the cross-cutting rules only |
+| `dependency bump` | optional | allowed only when you ask | off: lockfile edits and version bumps are escalated, not applied |
+
+Output: one `[FIXED] path:line` block per error (error text, fix, remaining
+count) and a closing `Build Status: SUCCESS|FAILED | Errors Fixed: N | Files
+Modified: N` line. Worked errors: `references/worked-fixes.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
@@ -194,31 +215,5 @@ solution onto a different-shaped problem:
 
 **Context7 hook (signature/version-drift errors only).** If Phase 2's
 classification is actually a library API signature that changed or a
-version-drift issue — not a typo, not a project-specific bug — resolve the
-correct current signature live via Context7
-(`mcp__context7__resolve-library-id` → `query-docs`) before writing the fix,
-rather than patching from a memorized (possibly stale) signature. Full
-contract, including the rate-limit fallback chain:
-`skill-authoring-edho-ferdian` §9. Don't invoke it for errors that are
-plainly project-local (typo, missing env var, wrong path) — that's not what
-it's for.
-
-**Salak hook (optional, auto-detected, detect-defer-never-require).** For
-import-cycle errors specifically: if the `salak` CLI is installed (see
-`dev-kickoff-edho-ferdian`'s `salak-integration.md` for the full detect/
-defer/version-drift contract — don't duplicate that logic here), walk the
-real cycle with `salak query imports <file>` from each module in the error
-instead of grepping import statements by hand to reconstruct it. If
-Salak isn't installed, do nothing and don't mention it — grep the imports
-the normal way.
-
-## Uji akar-masalah (jalankan sebelum menyebut sebuah fix "selesai")
-
-Kegagalan paling umum bukan salah memperbaiki — melainkan berhenti di gejala
-dan menamainya akar masalah. Tiga tanda bahaya, ambil langsung dari disiplin
-investigasi non-conformance manufaktur regulasi (di sana konsekuensi berhenti
-di gejala terukur dan terdokumentasi):
-
-1. **"Akar masalah"-mu mengandung kata *error*, *lupa*, atau *salah ketik*.**
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/build-fix-edho-ferdian/SKILL.md` for complete instructions.

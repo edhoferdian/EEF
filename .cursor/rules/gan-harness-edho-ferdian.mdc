@@ -184,6 +184,29 @@ format, and the iteration/stop-condition rules: **`references/evaluate-phase.md`
 
 `references/worked-loop.md` — a landing page through spec, rubric, two generate/evaluate rounds with scored feedback, stop conditions and the final report. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "gan-harness: iterasi dashboard ini sampai bagus" (project kicked off) | Plan from the Decision Register, then Generate and Evaluate rounds | scope source 1; `max_iterations` |
+| "perbaiki UI app lama ini, spec-nya sudah di-mining" | Plan from `mined-specs/*.md` | scope source 2 |
+| "coba eksplorasi tampilan, belum ada spec" | Plan proposes 3-5 items marked `[EXPLORATORY — NOT APPROVED]`; you approve first | scope source 3 |
+| "nilai ulang app yang jalan di localhost" | Evaluate phase only, `references/evaluate-phase.md` | running app URL |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| scope source | detected | Decision Register, mined specs, or approved exploratory scope | first one found, in that order; never an invented feature list |
+| `max_iterations` | optional | a number of rounds | 5; confirm with you for a longer unattended run |
+| pass threshold | fixed | weighted score 7.0 (design 0.3, originality 0.2, craft 0.3, functionality 0.2) | 7.0 |
+| evaluation mode | recorded | `live-driver`, `screenshot`, `code-only` | what was actually achieved, never what was requested |
+
+Not for production features with correctness guarantees: that is
+`dev-kickoff-edho-ferdian`.
+
+Output: `spec.md` and `eval-rubric.md`, a built live app committed per
+round, and a feedback file per round with scores and the evaluation mode.
+Full run: `references/worked-loop.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

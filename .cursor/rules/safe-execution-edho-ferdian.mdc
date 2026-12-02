@@ -242,7 +242,31 @@ avoid making that call.
 
 ## Worked examples
 
+`references/worked-gates.md` — one unattended "clean up and reset" task through all four gates, with the written statement and the state report.
+
 `references/gate-recipes.md` — blast radius, rollback and safer alternative per destructive command; freeze via permissions, a hook and worktrees. Read it when doing the work, not before routing.
+
+## Usage
+
+| You say | Gate it loads | Parameters |
+|---|---|---|
+| "pastiin dia ngecek dulu sebelum edit `billing.ts`" | Gate 1, fact-forcing | `target file` (required) |
+| "jangan sampai kehapus: bersihin branch lama lalu reset" | Gate 2, destructive commands | `command` (required) |
+| "3 agent jalan paralel, jangan nulis di luar folder masing-masing" | Gate 3, freeze, one per agent | `write scope` (required, a subtree) |
+| "jalankan migrasi di production" | Gate 2 + Gate 3, always | `command`, `write scope` |
+| "sebelum bilang selesai, pastikan memory sudah ditulis" | Gate 4, stop-gate | none |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `gates` | no | 1, 2, 3, 4 (see "Choosing gates") | ordinary interactive work: Gate 4 only |
+| `target file` | Gate 1 | a file to edit or create | none |
+| `command` | Gate 2 | any destructive command | none; the user's instruction is quoted verbatim |
+| `write scope` | Gate 3 | one subtree; reads stay unrestricted | none |
+
+Output: each gate produces a fact, not an opinion: the importers and data
+shape (Gate 1), a written blast radius and rollback (Gate 2), a refusal
+outside the scope (Gate 3), and one state word (Gate 4). Worked example:
+`references/worked-gates.md`.
 
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 

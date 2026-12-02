@@ -35,6 +35,27 @@ latency, and confirming (or refuting) the N+1 with numbers is this skill.
 
 `references/worked-audit.md` — three measured cases (Lighthouse LCP, Postgres EXPLAIN + index, Node event-loop profile) with before/after numbers, plus a leak check. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "halaman checkout lemot banget" | Lighthouse baseline, `references/web-frontend.md` | `target` = page or route |
+| "bundle-nya kegedean" | bundle analyzer on the production build | `target` = the app build |
+| "kayaknya ada memory leak di dashboard" | two heap snapshots, `references/web-frontend.md` §Heap-snapshot diffing | the suspect action |
+| "endpoint /reports lama, p95 berapa?" | `references/backend-latency-and-throughput.md` | `target` = endpoint; serial then concurrent |
+| "query ini lambat" | `EXPLAIN ANALYZE`, `references/database-query-profiling.md` | `target` = the query; a reachable dev database |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `target` | required | a page or route, function, bundle, memory behaviour, query or endpoint | one question if the complaint cannot be narrowed from the repo |
+| tooling | detected | Lighthouse, bundle analyzer, DevTools, profiler, `EXPLAIN ANALYZE` | whatever is runnable; a missing tool lowers confidence and is said so |
+| fix | optional | yes or no | fix the measured bottleneck only, preserving behaviour |
+| variants | optional | try N variants and keep the winner (optimization loop) | single fix |
+
+Output: a baseline number, the diagnosis with tool and number cited, the
+fix, a re-measure with the delta, and a saved report in the format of
+`references/audit-output-format.md`. Full run: `references/worked-audit.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
@@ -207,38 +228,5 @@ produce absolutes, never a regression signal.
 
 ---
 
-## Phase 4 — Re-measure & compute delta
-
-Re-run the **same measurement** from Phase 1 against the same target, same
-methodology (same Lighthouse flags, same profiler, same query, same action
-sequence for a heap-snapshot pair). Compute the delta and check it against
-the budget from Phase 2. A fix that doesn't move the measured number, or
-moves it but still misses the budget, is reported as such — don't round up
-to "fixed" on a partial improvement.
-
-If the environment supports Lighthouse CI gating (a CI step that fails the
-build on a budget regression), note whether one exists and offer to wire the
-measured budget into it — see `references/web-frontend.md` §Lighthouse CI
-gating for the approach.
-
----
-
-## Phase 5 — Report
-
-Fill in **`references/audit-output-format.md`**'s baseline → change → measured
-delta → pass/fail structure and present it. Save it to the repo (e.g.
-`./<target>-performance-audit.md`) and tell the user the path, same pattern
-as `code-review-edho-ferdian`'s saved report.
-
-## Global rules
-
-1. **Measure before diagnosing. Measure after fixing.** No exceptions — a
-   number-free "should be faster now" is not a finding this skill produces.
-2. **Cite the tool and the number** for every diagnosis and every claimed
-   improvement.
-3. **Preserve intent.** Fix the measured characteristic, not the surrounding
-   design, unless asked.
-4. **Say when a tool isn't available** rather than inventing a plausible
-   number; mark confidence accordingly.
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/performance-audit-edho-ferdian/SKILL.md` for complete instructions.
