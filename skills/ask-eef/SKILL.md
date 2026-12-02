@@ -143,6 +143,25 @@ the user changes direction.
 3. If nothing fits, say so and work normally; don't force a skill.
 4. A request already naming a skill skips this: load that skill.
 
+## Usage
+
+| You say | What ask-eef picks | Input it uses |
+|---|---|---|
+| "aku mau bikin landing page buat kursus" | `frontend-engineering` + `design-engineering` | the request, plus a look at the project |
+| "build gagal, ini stack trace-nya" | `build-fix` (then a regression test via `test-authoring`) | the pasted error |
+| "repo ini tidak ada dokumentasi, mulai dari mana?" | `spec-mining` → `dev-kickoff` | `ls` and the manifest files |
+| "cek kode ini sebelum merge" | `code-review` (+ `language-code-review` for a named stack) | the diff or files named |
+| "tolong pakai `security-review` untuk repo ini" | skips ask-eef, loads `security-review` | the named skill (Rule 4) |
+
+| Input | Required | Allowed values | Default |
+|---|---|---|---|
+| The request, in the user's words | yes | free text | none |
+| A skill named in the request | no | any skill in the tables above | none: ask-eef chooses |
+
+Ask-eef asks at most one question, only when two skills would do very
+different work. Output: one line naming the skill or sequence and why, then
+the Skill tool loads the first skill; ask-eef writes no deliverable itself.
+
 ## Language routing (fixed — see skill-authoring-edho-ferdian's canonical contract)
 
 Communication to the user in Bahasa Indonesia; skill names and artifacts in

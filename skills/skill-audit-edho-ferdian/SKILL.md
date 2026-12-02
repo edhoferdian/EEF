@@ -135,7 +135,30 @@ not into an empty row of the findings section — don't pad the report with
 
 ## Worked examples
 
+`references/worked-audit.md` — one audit pass: scope check, mechanical scripts, judgment, report excerpt.
+
 `references/audit-scripts.md` — inventory, description quality, trigger overlap, broken references, reachability and staleness scripts. Read it when doing the work, not before routing.
+
+## Usage
+
+| You say | What runs | Parameters |
+|---|---|---|
+| "audit skill saya" | all four categories over `skills/*/SKILL.md` | none |
+| "ada yang redundan gak?" | Redundancy, plus the trigger-overlap script | `category` |
+| "skill mana yang basi?" | Staleness first, then description quality | `category` |
+| "cek link antar skill, ada yang putus?" | Broken cross-references | `category` |
+| "audit lagi, cuma yang berubah" | quick scan by mtime (`skill-authoring` §5) | `scan` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `category` | no | staleness, redundancy, broken refs, description quality | all four, cheap mechanical ones first |
+| `scan` | no | full, quick (changed files only) | full; quick needs a previous run |
+| `fix` | no | only when you ask, as a follow-up | off: the audit reports, never edits |
+
+Scope is always this repo's `skills/`, never `~/.claude` (that is
+`config-hygiene`). Output: a summary table of skill by category, findings
+per skill with evidence, a Clean list and a prioritized recommendation.
+Worked example: `references/worked-audit.md`.
 
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 

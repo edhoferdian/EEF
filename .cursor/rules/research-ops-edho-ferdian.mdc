@@ -30,7 +30,31 @@ citations: `references/openalex-lookup.md`.
 
 ## Worked examples
 
+`references/worked-research.md` — a quick-factual ask end to end: sort the starting material, pick the path, primary sources, short labelled report.
+
 `references/research-playbook.md` — path choice, query patterns, source tiers, claim labels, a comparison matrix and a worked example. Read it when doing the work, not before routing.
+
+## Usage
+
+| You say | Path it takes | Parameters |
+|---|---|---|
+| "versi terbaru Node LTS apa?" | Quick factual: one or two searches, cite, done | `ask type` (inferred) |
+| "bandingkan Supabase vs Firebase untuk app kasir" | Comparison / decision memo: Phase 2 + 3, 5-15 sources, ends in a recommendation | `starting material` (the app is offline-first, team knows SQL) |
+| "riset: apa yang terbaru soal regulasi PDP?" | Landscape / deep dive: sub-questions, 15-30 sources | `search surface` (say so if none exists) |
+| "cek fakta: apakah library X masih dipelihara?" | Quick factual, or Local if the answer is in the repo | `ask type` |
+| "verifikasi sitasi di draf paper ini" | `references/openalex-lookup.md` | the draft or the DOIs |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `ask type` | no (you infer it, announce it in one line) | Local, Quick factual, Comparison / decision memo, Landscape / deep dive, Recurring | the lightest path that answers |
+| `starting material` | no | sources, measurements or assertions you already have | none; sorted into evidenced / needs verification / open question |
+| `search surface` | no | whatever search tool the harness has | none: output is labelled memory-based |
+
+Output: a report with Question, Starting material, Findings, Contrarian
+evidence, Recommendation, Confidence & gaps and Sources, each claim labelled
+sourced, user-supplied, inference or recommendation. A quick factual ask
+collapses to the answer, the label, the citation and the date.
+Worked example: `references/worked-research.md`.
 
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 

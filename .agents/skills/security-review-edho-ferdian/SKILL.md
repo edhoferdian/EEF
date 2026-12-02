@@ -372,6 +372,28 @@ do not manufacture findings on code that is genuinely fine.
 
 `references/worked-findings.md` — IDOR, SQLi, SSRF, JWT, path traversal, XSS, leaked secret, mass assignment: vulnerable code, proof, fix, test, and sweep commands. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode | Parameters |
+|---|---|---|
+| "cek keamanan kode ini" (a paste or a diff) | A, standalone | `scope` (required: the code or paths) |
+| "is this safe to ship security-wise?" | A | `scope` |
+| "review PR ini" with auth or payment code in it | B, depth layer inside `code-review` | none: the host review's scope is reused |
+| "audit menyeluruh sebelum production" | C, `references/full-audit.md` | `scope` (whole repo), `agent count` (ceiling 5) |
+| "perbaiki temuan F2" | `references/patch-from-finding.md` | `finding id` (required) |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `mode` | no | A, B, C (you state which one you are in) | inferred; asks one question between A and C |
+| `scope` | A, C | files, a diff, or the whole repo | the code you pasted |
+| `agent count` | C | 0 to 5, stated with a reason before launch | the smallest that covers the ledger |
+| `finding id` | patch only | an id from a Mode A report or `findings.json` | none |
+
+Output: Mode A is a security-only report ranked CRITICAL / HIGH / MEDIUM /
+LOW / INFO, with Needs validation and Out of scope kept apart. Mode C writes
+`findings.json`, `REPORT.md`, `FINDINGS-DETAIL.md` and `NEEDS-VALIDATION.md`
+under `project-memory/audit/`. Worked examples: `references/worked-findings.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
