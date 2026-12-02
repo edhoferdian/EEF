@@ -51,6 +51,8 @@ if the conversation started from a review.
 | Redis caching/queue/invalidation strategy, anti-patterns | `references/redis.md` |
 | Cross-ORM migration strategy, expand-contract, reversibility | `references/migrations.md` |
 | JPA/Java persistence — entity design, fetch strategy, transactions, pagination, indexing, HikariCP pooling | `references/jpa.md` |
+| Constraints and invariants a schema should enforce (design time) | `references/schema-invariants.md` |
+| MyBatis mappers, binding, paging — prepared for a future Java/MyBatis project, not yet used | `references/mybatis.md` |
 
 `references/postgres.md` is intentionally thin — most Postgres depth
 already lives in `database-lens.md` as review criteria. Read that file's

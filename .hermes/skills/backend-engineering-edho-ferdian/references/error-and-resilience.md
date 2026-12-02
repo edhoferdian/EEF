@@ -66,3 +66,66 @@ network call, not a fire-and-forget side effect:
 Say what happened, whether it is retryable, and what the user can do. Never
 leak stack traces, SQL, internal hostnames, or provider error strings. Attach
 a correlation id the user can quote and you can grep.
+
+## Stable error codes and the retry-owner layer
+
+Status codes are too coarse for callers to branch on. Give every failure type
+a stable, documented code next to the status. Internal shape, matching the
+public envelope in `api-design-edho-ferdian` → `references/rest-conventions.md`
+§4 (lowercase snake_case codes, `details` as an array):
+
+```json
+{ "error": { "code": "inventory_insufficient",
+             "message": "Item X has 2 in stock, 5 requested",
+             "details": [ { "field": "quantity", "message": "max 2", "code": "too_large" } ] } }
+```
+
+- The `code` is a contract: never reword or reuse it without a deprecation.
+  The `message` is for humans and logs; clients localize on their own.
+  `details` is structured data, not prose to regex.
+- For the public HTTP shape follow §4 of the REST conventions. If the API
+  instead adopts RFC 9457 problem details (`type`, `title`, `status`,
+  `detail`, `instance`, plus extension members such as a `code`), use that
+  consistently; do not mix the two shapes in one API.
+- Classify by **transient vs permanent**, not by status class. Caller-caused
+  permanent failures (bad input, conflict, forbidden) are not retried and do
+  not log at error level. Transient failures are retried within policy, even
+  when they are 4xx: 408, 425 and 429, and any response carrying `Retry-After`
+  (wait at least that long). System faults (5xx, timeouts) are logged, may
+  page, and are retried only if the operation is idempotent.
+
+**Exactly one layer owns retries.** Decide where (the call site with an
+explicit policy, or the queue framework with dead-letter rules) and retry
+only there. Stacked retries multiply: 3 at the call, 3 at the consumer, 3 at
+the cron is 27 attempts per logical operation, which turns a flaky provider
+into a self-inflicted overload. Every outbound call also has a timeout, and a
+parent deadline is divided among its children (a DB call inside a 30 s request
+gets seconds, not the full 30).
+
+## Usage
+
+**When it loads:** designing failure handling for a service, or reviewing
+where retries and error codes live.
+
+**Example invocations**
+
+- "Tentukan kode error yang stabil untuk API pembayaran kita."
+- "Who should own retries: the HTTP client, the job runner, or the cron?"
+- "Kenapa satu provider yang lambat bikin kita kena lonjakan request?"
+
+**Parameters**
+
+| Name | Required | Values | Default |
+|---|---|---|---|
+| surface | required | http-api, queue-consumer, cli, internal-library | - (ask if missing) |
+| retry_owner | optional | call-site, queue-framework, caller | call-site for outbound, queue-framework for consumers |
+| error_shape | optional | problem-json, project-custom | problem-json when public |
+
+**Worked example.** A worker calls a shipping API. Owner of retries: the
+worker's queue framework (3 attempts, exponential backoff with jitter,
+dead-letter after); the HTTP client inside has a 5 s timeout and zero retries.
+Errors map: permanent provider rejections (400, 404, 422) become
+`shipping_request_rejected` (not retried, job dead-lettered with details);
+5xx, timeouts, 429 and 408 become `shipping_unavailable` (retried, honouring
+`Retry-After`). The result: at most 3 provider calls per
+job, instead of 9.
