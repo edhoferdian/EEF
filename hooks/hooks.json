@@ -29,7 +29,7 @@
         ]
       },
       {
-        "matcher": "Write|Edit",
+        "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/safe-execution-edho-ferdian/hooks/write-lint.js\"", "timeout": 5 }
         ]

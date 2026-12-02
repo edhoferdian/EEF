@@ -75,7 +75,7 @@ const HOOKS = {
     file: "write-lint.js",
     src: path.join(SKILLS_DIR, "safe-execution-edho-ferdian", "hooks", "write-lint.js"),
     event: "PreToolUse",
-    matcher: "Write|Edit",
+    matcher: "Write|Edit|MultiEdit",
     timeout: 5,
   },
   // Not a hook event: settings.statusLine is a single slot, so it is only
