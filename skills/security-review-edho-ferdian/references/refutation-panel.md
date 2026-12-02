@@ -1,5 +1,7 @@
 # Refutation Panel — three independent lenses, a counted vote
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this in Mode C Step 7 (or Mode A for a ship/no-ship call) when a
 candidate is CRITICAL or HIGH, when one verifier's call is borderline, or
 when the user asks for the strongest check before a finding is reported. It
@@ -97,11 +99,22 @@ that the finding is false, citing the control. If that voter cannot name a
 located control, the 2-1 stands; if it can, the candidate drops to
 `needs_validation` or `rejected` by the table above after re-counting.
 
+## Precedence over the single-verifier rules
+
+The panel replaces, for the candidates it covers, both the batch verifier and
+the escalated CRITICAL/HIGH verifier in `full-audit.md` Step 7: three lens
+votes plus the count are the final decision, and no further verifier
+overrides it. The Step 7 discard rule still holds per voter: a malformed,
+prose-wrapped or schema-breaking reply is not repaired, it counts as
+`false_positive`. The count's `confirmed`, `needs_validation` and `rejected`
+map one-to-one to Step 7's decisions, so the confirmed record still has to
+meet the Step 7-8 record shape.
+
 ## Wiring
 
 In Mode C: Step 7 sends the same candidate batch to three
-`security-verifier-edho-ferdian` delegates, one lens each, instead of one
-batch verifier; count in the parent; write the result into `findings.json`
+`security-verifier-edho-ferdian` delegates in panel mode (its AGENT.md
+"Panel mode"), one lens each, instead of one batch verifier; count in the parent; write the result into `findings.json`
 as usual. The agent ceiling in Step 4 must be stated with the panel
 included (three verifiers count against it). With no delegation primitive,
 run the three lenses sequentially in one context and say plainly that the

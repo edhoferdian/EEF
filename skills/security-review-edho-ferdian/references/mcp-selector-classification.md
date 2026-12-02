@@ -1,5 +1,7 @@
 # MCP Selector Classification — can this config silently change?
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this when the scope contains MCP server configuration
 (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.windsurf/`,
 `.kiro/settings/mcp.json`, or an equivalent file): does the config pin
@@ -30,7 +32,7 @@ Classify the **direct** reference only.
 | npm `pkg@1.2.3` | SAFE | exact direct selector |
 | npm `pkg` or `@scope/pkg` (no version) | HIGH | resolves to whatever is current |
 | npm `pkg@latest`, `@next`, `@beta`, any dist-tag | HIGH | tags are moved by the publisher |
-| npm `pkg@^1.2.0`, `~1.2.0`, `*`, `>=`, ranges | MEDIUM | more than one version qualifies |
+| npm `pkg@^1.2.0`, `~1.2.0`, `*`, `>=`, ranges, and partial versions `pkg@1` or `pkg@1.2` | MEDIUM | more than one version qualifies (only a full `MAJOR.MINOR.PATCH` is exact) |
 | Docker image with `@sha256:<64 hex>` (tag optional) | SAFE | digest fixes content |
 | Docker image with a tag or no tag, no digest | HIGH | every tag can move, `latest` included |
 | Python `pkg==1.2.3` or `uvx pkg@1.2.3` | SAFE | exact (a `==1.*` wildcard is not exact) |
@@ -89,7 +91,7 @@ an MCP setup can drift or what to approve before merging it.
 
 - "Cek config MCP di repo ini, ada yang pakai @latest?"
 - "Review .mcp.json before I approve this PR."
-- "Add a CI check that fails on unpinned MCP packages."
+- "Draft a CI step that fails on HIGH rows (a script is yours to write; this reference only gives the rules)."
 
 **Parameters**
 
@@ -97,7 +99,6 @@ an MCP setup can drift or what to approve before merging it.
 |---|---|---|---|
 | paths | optional | explicit config paths | common workspace locations, then bounded discovery inside the workspace |
 | scope | optional | `workspace`, `user-level` | `workspace` (user-level only when named) |
-| fail-on | optional (CI mode) | `HIGH`, `MEDIUM`, `REVIEW` | `HIGH` |
 
 **Worked example**
 

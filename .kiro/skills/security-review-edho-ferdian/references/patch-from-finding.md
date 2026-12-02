@@ -1,5 +1,7 @@
 # Patch From Finding — a verified fix delivered as a patch file
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this when the user asks to fix confirmed findings ("perbaiki temuan
 ini", "buatkan patch", "fix F2") after a Mode A report or a Mode C
 `findings.json`. It turns each selected finding into one small, verified
@@ -26,16 +28,20 @@ rotated by the user, never by this flow.
 
 ## Pipeline
 
-1. **Select.** Confirm which findings to fix (ids matching `^F[0-9]{1,9}$`
-   or the run's own ids). Only `confirmed` findings; Needs validation items
-   are not patched. Say how many patches and that tests will run in a scratch
-   copy; wait for a yes.
+1. **Select.** Confirm which findings to fix. Every id becomes part of a file
+   name, so validate it first: `^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$` (the run's
+   `F<n>` ids and fingerprints fit; anything with a slash, dot or space is
+   refused). Only `confirmed` findings; Needs validation items are not
+   patched. Say how many patches will be made, and ask separately about the
+   test run (see "Running the project's tests"). Wait for a yes.
 2. **Pick the base.** Record the exact revision the patches apply to
    (`git rev-parse HEAD`). If the working tree is dirty or the revision has
    moved since the audit, say so; locate flagged code by its snippet and
    symbol, since recorded line numbers drift.
-3. **Scratch workspace.** Create one throwaway copy per finding (a detached
-   `git worktree` or clone under a gitignored run folder). The user's
+3. **Scratch workspace.** Create one throwaway copy per finding with a local
+   clone (`git clone --local --no-hardlinks <repo> <scratch>`, then check out
+   the recorded revision detached) under a gitignored run folder. Do not use
+   `git worktree`: it writes metadata into the user's own `.git`. The user's
    checkout is never written.
 4. **Generate.** In the scratch copy only, fix the root cause with the
    smallest change. If the only honest fix changes behaviour, make the
@@ -47,8 +53,11 @@ rotated by the user, never by this flow.
 6. **Retry once.** On reject, reset the scratch copy and regenerate with the
    verifier's objections (a fresh attempt addresses every one). A second
    reject means the finding is declined, with the blocking claim recorded.
-7. **Write products** into a gitignored `patches/` folder in the audit run
-   directory: `F<n>.patch` (the raw staged diff with a comment header: the
+7. **Write products** into a gitignored `patches/` folder. In Mode C use the
+   run directory; in Mode A, or when `project-memory/audit/` is not set up,
+   first run the Step 0 guard from `full-audit.md`
+   (`git check-ignore -q <folder>/probe` and `git ls-files <folder>`) and
+   stop if the folder is not ignored or has tracked files. Products: `F<n>.patch` (the raw staged diff with a comment header: the
    finding, the claims, tests run, and `git apply F<n>.patch`),
    `F<n>.md` (summary, claims, diffstat, apply instructions or the decline
    reason and original recommendation) and `PATCHES.md` (index). Check each
@@ -73,9 +82,40 @@ rotated by the user, never by this flow.
 6. **Scope**: unrelated edits are objections. Anything that weakens
    security while claiming to fix it (loosened check, removed validation,
    widened allowlist, disabled test) is an automatic reject.
-7. **Run the project's tests** in the scratch copy. A failure the change
+7. **Run the project's tests** in the scratch copy, only as allowed by
+   "Running the project's tests" below. A failure the change
    caused is a reject; a failure that predates it is reported as context.
    If no tests cover the code or none can run, say so in `testsRun`.
+
+## Running the project's tests
+
+A test command comes from the repository, and the repository may not be the
+user's. Running it executes that repository's code with the user's rights.
+So, before the first run:
+
+1. **Say it plainly and get a yes**: "this will execute code from this
+   repository on your machine". If the repository is not the user's own or a
+   trusted project, do not run tests; declare `tests: not run (untrusted
+   repo)` and let the claims rest on review (`untested: true`).
+2. **Prefer a known runner and read the command first**: the project's
+   documented test target (`npm test`, `pytest`, `go test ./...`,
+   `cargo test`, `mvn test`, `dotnet test`) after reading its script or
+   config for anything that downloads, publishes or touches paths outside
+   the scratch copy. An unknown or custom script is read, not run, unless the
+   user approves that exact command.
+3. **Contain it**: no network (offline mode, or run without network access
+   where the harness can), a clean environment with no secrets (no tokens,
+   cloud credentials or `.env` copied in), working directory inside the
+   scratch copy, and a time limit. If none of this can be arranged, say so
+   and ask again before running.
+4. **Where the harness sandbox is read-only** (some Codex profiles), the tests
+   cannot write build or cache files: report `tests: not run (sandbox)`
+   rather than loosening the sandbox.
+
+The verifier edits no tracked source. Running tests may create build or cache
+files, but only inside the disposable scratch copy, which is deleted at the
+end. "Never modify the workspace" means no source edits by the verifier, not
+"no build output".
 
 ## The three claims
 

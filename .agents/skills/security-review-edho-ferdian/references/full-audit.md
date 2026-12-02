@@ -251,6 +251,11 @@ reply is discarded, not repaired; re-run it if the ceiling allows, or leave
 those candidates as unresolved ledger candidates and mark the run
 incomplete. An unvalidated candidate never enters `findings.json`.
 
+**Optional panel.** For CRITICAL/HIGH candidates, or when asked for the
+strongest check, `refutation-panel.md` replaces both the batch verifier and
+the escalated verifier above with three lens votes and a deterministic count;
+that count is then the final decision for those candidates.
+
 ### Confirming without executing (the main adaptation)
 
 Upstream `confirmed` requires an observed local execution result. This mode

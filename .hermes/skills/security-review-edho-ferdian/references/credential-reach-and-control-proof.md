@@ -1,5 +1,7 @@
 # Credential Reach and Control Proof
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this when a change adds or widens authentication, scopes, tokens,
 service credentials, or a restriction ("only admins", "read-only token",
 "tiered access"), and whenever a reviewer is about to say "this control
@@ -111,7 +113,7 @@ reach.
 ```
 Change: POST /sso/callback now mints a session carrying scope `admin:read`.
 Reach today: `admin:read` also allows GET /exports/* and /users?include=email.
-[HIGH] SEC-02 scope widening via new auth path   [Medium confidence]
+[HIGH] SEC-03 scope widening via new auth path   [Medium confidence]
 Gap: SSO users are not admin-vetted; the existing scope grants exports.
 Proof needed: token with only `admin:read` from the SSO path must be denied
 on a neighbouring tenant's export (negative) and allowed on its own (positive).

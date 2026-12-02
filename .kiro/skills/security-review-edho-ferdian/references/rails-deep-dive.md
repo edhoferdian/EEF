@@ -1,5 +1,7 @@
 # Rails Deep Dive — where Rails apps actually get hurt
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this after `language-specific.md` §Ruby / Rails when a Rails 7.1+ or 8.x
 app is in scope and the work is more than a quick pass (an auth change, an
 upload feature, an API, a production-config review). Rails is safe by
@@ -124,7 +126,7 @@ and each fix has a test that fails on the old code.
 ```
 Sweep hit: app/controllers/invoices_controller.rb:12
   @invoice = Invoice.find(params[:id])    (opt-out: unscoped lookup)
-[HIGH] SEC-03 IDOR on invoices#show/update   [High confidence]
+[HIGH] SEC-05 IDOR on invoices#show/update   [High confidence]
 Path: signed-in user A -> GET /invoices/<B's id> -> record returned.
 Fix: current_user.invoices.find(params[:id]); add a test where A requests
 B's invoice and expects 404. Also checked: index is scoped, create sets

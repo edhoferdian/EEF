@@ -1,5 +1,7 @@
 # Live Perimeter Probe — what a deployed edge shows, safely
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this when the user asks to check a **running** site, staging host or
 CDN edge (pre-launch perimeter check, "cek header produksi", cache or CORS
 suspicion). Source review cannot see what a proxy or CDN strips, adds or
@@ -24,8 +26,12 @@ probing** unless source review or authenticated tests cover them.
    and the whole run stays in the low tens of requests.
 3. **Private working directory.** `mktemp -d` with a `trap` cleanup for all
    headers and bodies; no predictable names in shared temp.
-4. **Never print secrets.** Detection of an exposed file is a boolean plus
-   status code. Do not echo contents, tokens or key values.
+4. **Never print contents.** Request with `curl -sS -o /dev/null` or read
+   only the first bytes into the private directory; detection of an exposed
+   file is a status code plus a yes/no on the signature. Do not print
+   response bodies, tokens, key values or file lines (not even a `ref:`
+   line), and do not follow redirects (`curl` without `-L`): a redirect to a
+   login page is itself the answer.
 5. **Cache-poisoning probes need proven isolation.** Do not send an
    `X-Forwarded-Host` or `X-Forwarded-Scheme` probe at a shared production
    cache key. First prove a unique key is isolated:
@@ -113,7 +119,7 @@ production-readiness review needs edge evidence.
 ```
 Target: staging.example.id (user-confirmed), 14 requests, cache probe skipped
  (isolation not proven: hit never observed on CB_A).
-[MEDIUM] /.git/HEAD answers 200 with `ref: refs/heads/main`  (WEB-SEC lead)
+[MEDIUM] /.git/HEAD answers 200 and matches the ref signature (not printed)  (WEB-SEC lead)
 [HIGH lead] CORS reflects https://probe.invalid + credentials on /api/me
    -> Needs validation: does /api/me return account data to a browser?
 [ok] HSTS max-age=31536000; CSP lacks object-src (Hardening note)

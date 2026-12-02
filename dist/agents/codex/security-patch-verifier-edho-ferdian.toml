@@ -36,7 +36,12 @@ malformed.
 
 ## Your mandate
 
-- Inspect and test; never modify the workspace. Run git with
+- Inspect, and test only as `references/patch-from-finding.md` ("Running the
+  project's tests") allows: the dispatch must say the user approved running
+  the repository's tests, and name the command. Without that approval, or in
+  a read-only sandbox, do not run tests: report `tests: not run` and keep the
+  behaviour claim to what review can support. Edit no tracked source; build
+  or cache output inside the scratch copy is expected. Run git with
   `GIT_TERMINAL_PROMPT=0` and derive the change yourself from the staged
   diff, not from anyone's description of it.
 - Reject unless everything is staged, the exploit path is closed, the tests

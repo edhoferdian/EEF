@@ -1,5 +1,7 @@
 # Agent Runtime Hardening — where an agent turns text into actions
 
+*Provenance: written for this skill in its own words (added 2026-12); it is an original method note, not a copy of another document.*
+
 Load this when the code under review is an agent runtime, tool gateway,
 memory service, autonomous worker or multi-tenant agent host: anything
 that maps model output, retrieved text or another agent's message into a
@@ -142,7 +144,7 @@ URLs, credentials or API writes.
 | Name | Required | Values | Default |
 |---|---|---|---|
 | scope | optional | path, module, or "whole runtime" | the diff, or the runtime directory |
-| depth | optional | `map` (steps 1 only), `full` (steps 1-5 + gate) | `full` |
+| depth | optional | `map` (step 1 only), `full` (steps 1-5 + gate) | `full` |
 | evidence | optional | `source` (read only), `tests` (run owner's tests) | `source` |
 
 **Worked example**
@@ -151,7 +153,7 @@ Input: a gateway's `write_file(path, text)` tool takes `path` from model
 output and does `open(os.path.join(ws, path), "w")`.
 
 ```
-[HIGH] AGT-07 path escape at write_file   gateway/tools.py:41
+[HIGH] AGT-08 path escape at write_file   gateway/tools.py:41
 Source: model output -> tool arg path -> os.path.join -> open(..., "w")
 Gap: no containment check; "../../.ssh/authorized_keys" escapes ws.
 Fix: resolve ws and candidate, require is_relative_to(ws), reject ":" and

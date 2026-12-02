@@ -59,8 +59,8 @@ for every hook after it.
 
 | Channel | Meaning |
 |---|---|
-| stdout | the (unmodified) input JSON, passed along |
-| stderr | a message shown to the model — this is how a hook *warns* |
+| stdout | on exit 0, optional JSON: `hookSpecificOutput.additionalContext` reaches the model (a `PreToolUse` hook that only warns uses this, with no `permissionDecision`) |
+| stderr | on exit 0 it is not delivered to the model (at most shown to the user in verbose mode); on exit 2 it is the message fed back to the model |
 | exit 0 | success, continue |
 | exit 2 | **block the tool call** — `PreToolUse` only; ignored elsewhere |
 | other non-zero | error; logged, does not block |
