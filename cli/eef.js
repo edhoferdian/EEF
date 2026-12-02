@@ -69,6 +69,15 @@ const HOOKS = {
     event: "PostToolUse",
     matcher: "Skill",
   },
+  // Warn-only lint of content about to be written (risky migrations, live
+  // keys, SQL by concatenation, TLS off ...). Always exits 0.
+  "write-lint": {
+    file: "write-lint.js",
+    src: path.join(SKILLS_DIR, "safe-execution-edho-ferdian", "hooks", "write-lint.js"),
+    event: "PreToolUse",
+    matcher: "Write|Edit|MultiEdit",
+    timeout: 5,
+  },
   // Not a hook event: settings.statusLine is a single slot, so it is only
   // ever filled when empty — an existing status line is the user's.
   statusline: {
@@ -259,7 +268,7 @@ const TARGETS = {
   },
 
   "claude-hooks": {
-    label: "Claude Code hooks (fs-guard: blocks root-wide searches, asks before destructive commands; telemetry: logs subagent runs; skill-router: names the matching EEF skill for each prompt; skill-guard: names the skill that owns a file before it is edited; skill-telemetry: logs skill loads; statusline: quota/context/agents, only if no statusLine is set) — registered in settings.json, other keys untouched; --only picks one",
+    label: "Claude Code hooks (fs-guard: blocks root-wide searches, asks before destructive commands; telemetry: logs subagent runs; skill-router: names the matching EEF skill for each prompt; skill-guard: names the skill that owns a file before it is edited; skill-telemetry: logs skill loads; write-lint: warns about risky migrations and insecure patterns in content being written (warn-only); statusline: quota/context/agents, only if no statusLine is set) — registered in settings.json, other keys untouched; --only picks one",
     scope: "global (or $CLAUDE_HOOKS_DIR + $CLAUDE_SETTINGS_FILE)",
     install(_skillNames, opts) {
       let names = opts.only ? [opts.only] : Object.keys(HOOKS);

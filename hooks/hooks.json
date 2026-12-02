@@ -1,5 +1,5 @@
 {
-  "description": "EEF plugin hooks: always-on rules, skill routing and handoffs, safety gate, local telemetry. Each script stays silent when the same hook is already installed by eef-install.",
+  "description": "EEF plugin hooks: always-on rules, skill routing and handoffs, safety gate, write lint, local telemetry. Each script stays silent when the same hook is already installed by eef-install.",
   "hooks": {
     "SessionStart": [
       {
@@ -26,6 +26,12 @@
         "matcher": "Edit|Write|MultiEdit|NotebookEdit",
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/config-hygiene-edho-ferdian/hooks/skill-guard.js\"", "timeout": 5 }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/safe-execution-edho-ferdian/hooks/write-lint.js\"", "timeout": 5 }
         ]
       }
     ],

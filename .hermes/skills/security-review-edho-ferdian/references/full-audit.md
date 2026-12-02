@@ -123,6 +123,16 @@ labels as human text, `starting_paths`, `ordinary_attack_class_block`,
   rank in a tie. A diff review is not audit coverage; never mark a unit
   `covered` from it.
 
+**Skipped-directory ledger.** Account for every top-level directory of the
+repository before the hunt: each is either covered by at least one unit or
+listed in `skipped` in the run notes with a one-line reason (`vendored`,
+`generated`, `fixtures only`, `docs`, `out of scope per user`). A directory
+in neither list is **unaccounted**; name it in the report as neither scanned
+nor skipped. Never present a clean result without this ledger: "clean"
+means covered and clean, not "not examined". Reasons are judged, not
+assumed: a directory called `vendor` or `scripts` that holds first-party
+code with an entrypoint is not skippable on its name.
+
 Validate after seeding and after every update:
 
 ```bash
@@ -240,6 +250,11 @@ instead, whose decision is final for them. A malformed or prose-wrapped
 reply is discarded, not repaired; re-run it if the ceiling allows, or leave
 those candidates as unresolved ledger candidates and mark the run
 incomplete. An unvalidated candidate never enters `findings.json`.
+
+**Optional panel.** For CRITICAL/HIGH candidates, or when asked for the
+strongest check, `refutation-panel.md` replaces both the batch verifier and
+the escalated verifier above with three lens votes and a deterministic count;
+that count is then the final decision for those candidates.
 
 ### Confirming without executing (the main adaptation)
 

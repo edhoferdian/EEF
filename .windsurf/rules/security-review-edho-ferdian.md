@@ -146,6 +146,17 @@ Phase 4  Report                             (Mode A only — Mode B reports via 
 1. **Scope.** Single file, module, or `git diff` against base — same
    scoping rule as `code-review-edho-ferdian` Phase 0: default to the change
    set in a repo, whole-file/module only when asked or there's no diff.
+   **Size a diff range before reading it.** Write the range two-sided
+   (`<merge-base>..HEAD`, or `<sha>^..<sha>`; never a bare sha, which git
+   compares against the working tree), then count it:
+   `git diff --numstat <range> -- <scope dirs>`. Lines are files; the sum of
+   the two number columns is changed lines. A `-` row (binary or `-diff`
+   file) has no readable count, and an unknown count is never small, so treat
+   that range as large. No changed files means nothing to review: say so and
+   stop. Roughly 5 files and 300 lines or less is a single focused pass;
+   larger ranges are split by directory and the unread parts are named in
+   the report. State the numbers ("4 files, 90 lines against `main`") before
+   Phase 1 so the promise matches the work.
 2. **Stack detection — reuse, don't reinvent.** Detect language/framework
    using the **same manifest-signal table** `language-code-review-edho-
    ferdian/SKILL.md` already defines (`package.json` + `react`/`react-dom` →
@@ -175,19 +186,5 @@ Phase 4  Report                             (Mode A only — Mode B reports via 
    API keys or mTLS (→ `references/web-protocol-auth.md`); DOM rendering,
    `postMessage`, service workers or browser storage
    (→ `client-side.md`); multi-tenant data, derived copies, export/restore,
-   deletion (→ `data-isolation-lifecycle.md`); dependency resolution, CI
-   handoffs, release signing, updaters, plugins
-   (→ `supply-chain-release.md`); gRPC, GraphQL transport, queues,
-   brokers, webhooks (→ `protocols-messaging.md`); untrusted work against
-   shared capacity or paid spend (→ `resource-exhaustion.md`); a desktop
-   or mobile app, webview bridge, helper or local IPC
-   (→ `desktop-mobile-ipc.md`); C/C++/Rust `unsafe`/FFI, drivers, loaders
-   (→ `memory-safety-native.md`).
-4. State detected stack + active domain sections in one line before Phase 1.
-
-### Phase 1 — Checklist pass
-
-Run the general checklist (`references/general-checklist.md`, SEC-01..13)
-against the full scope always. Layer on `references/language-specific.md`
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/security-review-edho-ferdian/SKILL.md` for complete instructions.

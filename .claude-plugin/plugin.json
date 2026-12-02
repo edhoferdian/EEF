@@ -20,6 +20,7 @@
     "./dist/agents/claude/research-fact-checker-edho-ferdian.md",
     "./dist/agents/claude/research-worker-edho-ferdian.md",
     "./dist/agents/claude/security-hunter-edho-ferdian.md",
+    "./dist/agents/claude/security-patch-verifier-edho-ferdian.md",
     "./dist/agents/claude/security-verifier-edho-ferdian.md",
     "./dist/agents/claude/spec-mining-worker-edho-ferdian.md"
   ]
