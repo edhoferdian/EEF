@@ -1,16 +1,16 @@
 # Language Lens — C++
 
-**FOLD-M.** Content is medium-depth and plausible, drawing on the
-C++ Core Guidelines-derived coding-standards
-material, but **there is no evidence of an active C++ project in Edho's
-workspace yet** — unlike Angular/NestJS (verified against `ghostfolio`) or
-Python/React (already exercised elsewhere in this ecosystem). Treat this
-file as a ready-to-use lens the moment a matching C++ project shows up, not
-as field-validated. Written ahead of its original DEFER trigger ("a real
-C++ project appears") per the backlog-removal decision.
+**FOLD-M, user-active.** Medium-depth and plausible, drawing on the C++ Core
+Guidelines-derived coding-standards material. Edho is building a C++ game
+engine, so this lens is expected to meet real code: confirm findings against
+the project's own conventions and a sanitizer or profiler run, not only by
+reading. For engine and real-time work (ECS, allocators, frame budgets, job
+systems, GPU resource lifetime, hot reload, build time, Unreal, Qt), load
+`cpp-game-engine.md` on top of this file.
 
 **Detect.** A `CMakeLists.txt` at repo root, or any `.cpp`/`.hpp`/`.cc`/
-`.hh`/`.cxx`/`.h` file in review scope.
+`.hh`/`.cxx`/`.h` file in review scope. A real-time main loop, graphics API
+includes, or an ECS library also loads `cpp-game-engine.md`.
 
 **Boundary — read before flagging anything.** Generic injection, generic
 secret handling, generic function-length/nesting/magic-number checks, and
@@ -155,6 +155,45 @@ that verification wasn't run, per the general skill's confidence-floor rule.
   (SL.io.50); a MEDIUM finding, not CRITICAL, since it's a performance nit
   rather than a correctness bug. **CQ-14.**
 
+
+### Modern C++ additions (C++17/20/23)
+
+- **Dangling views**: `std::string_view`/`std::span` bound to a temporary or
+  to a container that is later resized or destroyed (a function returning a
+  `string_view` of a local `std::string`); lifetime is not extended.
+  **HIGH, CQ-14.**
+- **Lambda capture hazards**: `[&]` captured by something that outlives the
+  scope (a stored callback, a `std::thread`, a coroutine), `[this]` captured
+  in an async callback whose object may be destroyed; capture by value or a
+  `shared_from_this`/weak pointer. **HIGH, CQ-14.**
+- **Coroutine lifetime**: reference parameters to a coroutine that suspends
+  (the referent is gone at resume), `co_await` while holding a lock, a task
+  type that is detached with no completion path. **HIGH, CQ-14.**
+- **Move semantics**: `std::move` on a `const` object (silently copies),
+  `return std::move(local)` (blocks copy elision), use after move, a
+  move constructor not marked `noexcept` (containers then copy on growth).
+  **MEDIUM, CQ-14.**
+- **`shared_ptr` overuse**: shared ownership as a default, cycles without
+  `weak_ptr`, `shared_ptr` passed by value into every function, `new` in
+  the `shared_ptr` constructor instead of `make_shared`. **MEDIUM, CQ-14.**
+- **Undefined behaviour classics**: signed overflow, shift counts out of
+  range, out-of-range `at`/`operator[]`, strict-aliasing violations (use
+  `std::bit_cast` or `memcpy`), data-dependent infinite loops without side
+  effects. UBSan confirms. **HIGH, CQ-14.**
+- **Exception safety**: a constructor that acquires two resources without RAII
+  for the first, `noexcept` on a function that can throw (terminates), a
+  destructor that can throw. **HIGH, CQ-14.**
+- **ABI and linkage**: STL types in a DLL/shared-library interface compiled
+  with different runtimes, a header-only change that breaks ODR, inline
+  variables vs `static` in headers. **MEDIUM, CQ-14.**
+- **`[[nodiscard]]` missing** on error-returning functions and factories;
+  `explicit` missing on single-argument constructors and conversion
+  operators; `override`/`final` missing. **MEDIUM, CQ-14.**
+- **Build hygiene**: no warnings-as-errors on a new target, `-Wall -Wextra
+  -Wconversion -Wshadow` absent, sanitizers absent in a debug preset, CMake
+  using global `include_directories`/`add_definitions` instead of
+  `target_*` commands with `PRIVATE`/`PUBLIC`/`INTERFACE`. **MEDIUM, CQ-14.**
+
 ---
 
 ## Testing lens (from `cpp-testing`)
@@ -227,3 +266,48 @@ that verification wasn't run, per the general skill's confidence-floor rule.
 
 The coding-standards material in this lens is derived from the C++ Core
 Guidelines at isocpp.github.io/CppCoreGuidelines.
+
+---
+
+## Usage
+
+**When it loads.** `CMakeLists.txt` or any C++ source/header in scope. It is
+the base for `cpp-game-engine.md` (engine, Unreal, Qt) and sits beside
+`c.md` for mixed C/C++ code.
+
+**Example invocations.**
+
+- ID: "review kode C++ ini, cek ownership dan lifetime"
+- ID: "audit class ini, Rule of Five-nya benar?"
+- EN: "review this C++ module for dangling views and lambda captures"
+- EN: "audit the threading code for races and lock ordering"
+
+**Parameters.**
+
+| Name | Required | Values | Default |
+|---|---|---|---|
+| `standard` | optional | `11`, `14`, `17`, `20`, `23` | read from `CMAKE_CXX_STANDARD`/flags |
+| `sanitizers` | optional | `run`, `skip` (`skip` caps memory and race findings at Medium) | `run` when buildable |
+| `domain` | optional | `general`, `engine` (also loads `cpp-game-engine.md`) | detected |
+| `scope` | optional | `diff`, path, `repo` | `diff` |
+
+**Worked example.**
+
+```cpp
+std::string_view GetName(const Entity& e) {
+    std::string tmp = e.prefix + e.name;
+    return tmp;                                   // view of a local
+}
+
+void Start(Worker& w) {
+    std::thread([&] { w.Run(); }).detach();       // captures a stack reference
+}
+```
+
+- **[CRITICAL, CQ-14]** `GetName` returns a `string_view` into `tmp`, which is
+  destroyed at return: a dangling view. Return `std::string`. ASan
+  (`stack-use-after-return`) confirms.
+- **[HIGH, CQ-14]** The detached thread captures `w` by reference; if `Start`'s
+  caller destroys the worker first, `Run` touches freed memory. Own the thread
+  (`std::jthread` member joined in the destructor) and capture by value or a
+  shared handle.

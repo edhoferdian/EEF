@@ -69,7 +69,13 @@ review lenses since the two skills need different depth per stack.
 - **.NET** — `references/dotnet.md` (async/DI/nullable/EF Core idioms shared
   by C# and F#, with an `## F#` subsection for functional-idiom findings).
 - **C++** — `references/cpp.md` (RAII/ownership, Rule of Five,
-  concurrency-primitive misuse, memory-safety anti-patterns).
+  concurrency-primitive misuse, memory-safety anti-patterns). **User-active:**
+  Edho is building a C++ game engine, so this is one of the two lenses most
+  likely to meet real code. Deepened 2026-11 with modern-C++ items and a
+  companion `references/cpp-game-engine.md` (ECS/data-oriented design,
+  allocators and arenas, frame-time budgets, job systems, GPU resource
+  lifetime, hot reload, build time, plus Unreal and Qt sections). Still
+  FOLD-M: not yet verified against the engine itself.
 - **PyTorch** — `references/pytorch.md` — deliberately narrow: framework
   mechanics only (undocumented tensor shape assumptions, hardcoded device
   placement, inconsistent AMP autocast/GradScaler sequencing, mismatched
@@ -106,6 +112,65 @@ review lenses since the two skills need different depth per stack.
   `security-review-edho-ferdian/references/language-specific.md` §"Ruby /
   Rails".
 
+## Stacks added in the language-lenses wave (FOLD-M, 2026-11)
+
+All FOLD-M: medium-depth, plausible, **no evidence of an active project** in
+the workspace, except where marked user-active. Every lens in this wave, and
+the deepened `cpp.md`, `python.md` and `laravel.md`, ends with a `## Usage`
+section (loads when, example invocations in Indonesian and English, a
+parameters table, one worked review). Finding codes continue the existing
+series: CQ-17 to CQ-29.
+
+Wave 1:
+
+- **TypeScript** — `references/typescript.md` (CQ-17): strictness and
+  `tsconfig`, assertions standing in for validation, floating promises,
+  exhaustiveness. Base layer under the React/Angular/Nest/Vue lenses.
+- **JavaScript / Node.js** — `references/javascript-node.md` (CQ-18): async
+  control flow, event-loop blocking, streams, ESM/CJS, graceful shutdown.
+- **PHP (Symfony, WordPress, plain)** — `references/php.md` (CQ-19):
+  modern-PHP language items plus Symfony and WordPress sections;
+  cross-references `laravel.md` (whose `## Vanilla PHP` section stays for
+  PSR-12 and Composer items). Security stays in
+  `security-review-edho-ferdian`; its WordPress/Symfony coverage is thin, so
+  the lens names that gap.
+- **C** — `references/c.md` (CQ-20): memory safety, UB, integer rules, error
+  paths, embedded items.
+- **Shell (Bash + PowerShell)** — `references/shell.md` (CQ-21): quoting,
+  strict mode, exit codes, destructive-command guards. Edho develops on
+  Windows, so the PowerShell half is exercised often.
+- **SQL** — `references/sql.md` (CQ-22): NULL and join semantics, migration
+  safety, dialect traps. Defers to `database-lens.md` for EXPLAIN-first
+  query review.
+- **Lua** — `references/lua.md` (CQ-23): globals, tables, coroutines, C-API
+  stack discipline, sandboxing.
+- **Luau / Roblox** — `references/luau-roblox.md` (CQ-24). **User-active:**
+  Edho has a Roblox project. Covers Luau typing modes, services, client/server
+  trust and RemoteEvent validation, DataStore safety, the `task` library,
+  Parallel Luau, and Rojo/Wally/Selene/StyLua layout. `security-review-
+  edho-ferdian` has no Roblox section yet; the lens states that gap.
+
+Wave 2:
+
+- **Elixir** — `references/elixir.md` (CQ-25): OTP supervision, GenServer
+  bottlenecks, Ecto and changesets, Phoenix/LiveView.
+- **Scala** — `references/scala.md` (CQ-26): Option/Future handling,
+  blocking in effect pools, collections, Akka/Pekko and Spark notes.
+- **R** — `references/r.md` (CQ-27): reproducibility, vectorization,
+  data-frame idiom, package and Shiny items.
+- **Zig** — `references/zig.md` (CQ-28): allocators, `defer`/`errdefer`,
+  safety modes. Pre-1.0: the lens tells the reviewer to check the toolchain
+  version before judging a std call.
+- **Solidity** — `references/solidity.md` (CQ-29): correctness, gas, storage
+  layout and upgrades. Security criteria stay in
+  `security-review-edho-ferdian/references/language-specific.md`
+  §"Smart contracts (Solidity/EVM)", referenced rather than duplicated.
+
+Deepened in place (no new file): `cpp.md` (+ `cpp-game-engine.md`),
+`python.md` (async, concurrency, typing, packaging, pytest), `laravel.md`
+(transactions and queues, `env()` and config cache, Octane state, Eloquent,
+API resources, Livewire).
+
 ## Provenance
 
 This `SKILL.md` (the lens-layer orchestration itself — detection table,
@@ -113,4 +178,7 @@ relationship contract, confidence/reflection rules) is original scaffolding
 written for this ecosystem, not a direct port of a single external skill or
 agent. `references/go.md`, `references/rust.md`, and `references/vue.md`
 are all FOLD-M — see "Lens status" above for what that means
-here.
+here. The 2026-11 language-lenses wave
+(TypeScript through Solidity, `cpp-game-engine.md`) is original content
+written for this ecosystem from general engineering knowledge and each
+stack's own tooling; no third-party text is copied.
