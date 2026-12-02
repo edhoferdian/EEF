@@ -120,6 +120,26 @@ every line.
   everything is as unreadable as no changelog; it exists to answer "what do
   I need to know", not to be a complete diff.
 
+### Plain-language release notes
+
+The changelog is the record; release notes are the message to people who use
+the product and may not read code. Write them from the changelog, not from
+the commit log.
+
+- Lead with the one or two changes a user will notice, then a short list.
+  Say what they can now do, or what changed for them, not what was refactored.
+- Plain words: "Reports now open in under 2 seconds", not "optimized the
+  aggregation query". Define a term once or skip it.
+- State action required in its own line ("Update before 2026-12-15"), and
+  link the migration guide for anything breaking.
+- Only claim what you verified in this release: numbers come from a
+  measurement you ran, features from the merged PRs. If you have not
+  confirmed it, leave it out or say "expected".
+- No filler openers, no marketing adjectives, no thanks-to lists unless the
+  project does that.
+- Keep one source of truth: generate the notes from the same `[Unreleased]`
+  entries, then edit the wording; do not maintain two parallel lists.
+
 ### Conventional-commits-driven generation
 
 When commits already follow Conventional Commits (`feat:`, `fix:`, `chore:`,
