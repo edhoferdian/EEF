@@ -5,6 +5,12 @@ and the guard you thought was active never runs. This is a read-only audit of
 every hook command in the settings and plugin files. The hook lifecycle and
 authoring rules are in `harness-operation.md`; this file is the path check.
 
+## Overlap
+
+`inventory-scripts.md` lists settings, MCP and plugin inventory; this file
+adds only the hook-command path check. Reuse that file's enumeration of
+settings and plugins rather than listing them again.
+
 ## What to read
 
 User settings, project settings and local settings (`settings.json`,
@@ -36,7 +42,7 @@ Split the command the way a shell would before judging any path:
 | Absolute | itself |
 | `~/...` | the user's home |
 | Relative in a project hook | the project directory |
-| Relative in a plugin hook | the plugin's root |
+| Relative in a plugin hook | the plugin's root (a plugin hook normally names its scripts through the plugin-root variable; a bare relative path there is worth a note; check the current plugin docs before asserting how it resolves) |
 
 Do not accept a relative path because it exists under some *other* root. A
 project-scoped hook that only resolves under the home or a plugin root is

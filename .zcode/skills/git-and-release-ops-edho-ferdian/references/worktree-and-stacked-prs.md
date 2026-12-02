@@ -11,8 +11,10 @@ Everyday commands are in `command-cookbook.md`.
   files; install and copy them deliberately.
 - **Do not rely on the shell's current directory.** Use `git -C <path>` and
   absolute paths for edits and commits; verify the branch before committing.
-- A branch can be checked out in only one worktree. Handing a branch to
-  another session leaves yours detached.
+- A branch can be checked out in only one worktree: git refuses to check it
+  out in a second one. To hand a branch to another session, first switch your
+  worktree off it (to another branch or a detached HEAD); do not try to
+  force it.
 - `git worktree list` shows who else is here. A worktree you did not create is
   occupied: do not move, prune or reset it.
 - Check for a rebase or merge in progress before any git mutation. If another
@@ -45,9 +47,13 @@ Delete only what you can **prove** is merged and unused:
    origin/<default> <branch>` is empty. **In a rebase- or squash-merge repo
    ancestry is not proof**, since SHAs are rewritten; use PR state or the
    content diff. When in doubt, keep it.
-3. Delete with `git branch -d` (refuses unmerged), not `-D`. A forced delete
-   needs the user's yes and the SHA noted so it can be restored
-   (`git branch <name> <sha>`).
+3. Use `git branch -d` when the branch is reachable from the default branch
+   (a normal merge or fast-forward). After a **squash or rebase merge**, `-d`
+   refuses, because the commits are not ancestors; there `-D` is needed, but
+   only once step 2 proved the merge through the PR's merged state or an empty
+   content diff. Write the branch's tip SHA down first so it can be restored
+   (`git branch <name> <sha>`). `-D` on anything not proven merged needs the
+   user's explicit yes.
 4. Remove a worktree only if you created it, `git -C <path> status` is clean,
    and nothing in it is unpushed. Use `git worktree remove <path>` without
    `--force`.
@@ -72,6 +78,7 @@ re-basing a stack, or cleaning up branches after merge.
 
 **Worked example.** Cleanup: 6 local branches. Four have merged PRs (read from
 `gh pr list --state merged`), one has an empty content diff, one has two
-unpushed commits. The first five are deleted with `-d`; the sixth is kept
+unpushed commits. The first five are deleted (`-d` for the one that is an ancestor; `-D` for
+the squash-merged ones, after their tip SHAs were noted); the sixth is kept
 and reported. The clean worktree this session created is removed; another
 session's worktree is listed as occupied and left alone.

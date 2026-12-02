@@ -26,7 +26,9 @@ projects follow their own policy for committing `project-memory/`).
    `code-review-edho-ferdian` (and `security-review-edho-ferdian` when input
    or auth is involved) over the slice. Snapshot test count, lint status and
    the TODO/FIXME inventory. Fix nothing yet: edits corrupt the baseline.
-2. **Reconstruct.** Mine behavior into `reconstructed-spec.md`. Git history on
+2. **Reconstruct.** Mine behavior into `reconstructed-spec.md`; for the
+   WHEN/THEN extraction hand off to `spec-mining-edho-ferdian` (one capability
+   at a time) and file its output here. Git history on
    the perimeter: age, churn hotspots, big or reverted commits. List the
    decisions frozen into the code and check each against existing ADRs.
 3. **Gap register** across four axes: *thinking* (decisions never recorded),

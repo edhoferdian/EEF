@@ -15,12 +15,23 @@ variable that carries the skill's call arguments. Exact list and pattern:
 
 ## What the check does
 
-`check_host_compat` (check 10 in `scripts/validate_skills.py`) scans every
-`.md` file in the exported skill directories. Inside a fenced block tagged
-`bash`, `sh`, `zsh`, `shell`, `powershell`, `pwsh` or `ps1` (backtick or tilde
-fences), a line using one of the tokens fails. The same token in prose or in a
-block with another tag, such as `text`, does not fail. A line carrying the word
-`claude-only-ok` is exempt.
+`check_host_compat` (check 10 in `scripts/validate_skills.py`) scans the
+**generated** copies, not `skills/`: every `.md` and `.mdc` file in the
+exported directories (`.agents`, `.hermes`, `.kiro`, `.zcode`, `.cursor`,
+`.windsurf`, `.devin`). Inside a fenced block tagged `bash`, `sh`, `zsh`,
+`shell`, `shellscript`, `console`, `powershell`, `pwsh`, `ps1`, `bat` or `cmd`,
+or a fence with no tag at all (backtick or tilde), a line using one of the
+tokens fails. Fences follow CommonMark: a fence closes only on a marker of the
+same character and at least the opener's length, and a fence shown inside
+another fence (for example a shell block inside a `text` or `markdown` block)
+is content and is not scanned. The same token in prose or in a block with
+another tag, such as `text`, does not fail. A line carrying the word
+`claude-only-ok` is exempt. `$0` and `$1` are not checked, since they are
+ordinary shell positional parameters.
+
+The check **fails** if an export directory is missing or holds no files, or if
+nothing was scanned: a run that scanned nothing must not pass. Run
+`regen_all.py` first.
 
 ## Authoring rules
 
@@ -49,7 +60,6 @@ use on another host.
 |---|---|---|---|
 | skill | required | skill name | none |
 | fix | optional | `report`, `rewrite` | `report` |
-| exempt | optional | line is Claude-only on purpose | none; add the marker only with a reason |
 
 **Worked example.** A skill's fenced `bash` block runs a helper from its own
 folder through the skill-directory variable. In `.agents/skills/...` the

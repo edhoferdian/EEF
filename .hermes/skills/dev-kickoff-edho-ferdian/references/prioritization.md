@@ -56,4 +56,5 @@ spec has too many must items.
 wins: CSV export (low effort, high value), password reset email. Plan:
 role-based access. Question: custom themes (high effort, low value). Ranked
 list plus a note: "export first, because two stakeholders asked for it twice
-this month" (evidence), cut line below role-based access.
+this month" (evidence). No capacity was given, so there is no cut line; the
+note asks "how many person-weeks do we have?" so a cut can be drawn next.

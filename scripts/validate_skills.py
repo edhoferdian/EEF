@@ -37,8 +37,9 @@ Checks (all must pass):
    re-check against current docs, which CI cannot do. After that re-check,
    bump the date in the same commit as any fix it led to.
 
-10. Host compatibility — in the exported non-Claude copies (.agents, .hermes,
-   .kiro, .zcode) no fenced shell block uses a Claude-only substitution
+10. Host compatibility — in the generated non-Claude copies (.agents, .hermes,
+   .kiro, .zcode, .cursor, .windsurf, .devin; missing or empty directories
+   fail) no fenced shell block uses a Claude-only substitution
    (CLAUDE_SKILL_DIR, CLAUDE_PROJECT_DIR, CLAUDE_PLUGIN_ROOT,
    CLAUDE_SESSION_ID, ARGUMENTS). Other hosts leave the token as literal
    text, so the command silently runs against a path that does not exist.

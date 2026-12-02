@@ -67,9 +67,9 @@ an open-access copy, or a draft's references to be checked.
 
 | Parameter | Required | Values | Default |
 |---|---|---|---|
-| query or id | required | search words, DOI, PMID or OpenAlex ID | none |
+| query_or_id | required | search words, DOI, PMID or OpenAlex ID | none |
 | filters | optional | year range, `is_oa`, type | none |
-| per_page | optional | `1`-`100` | `25` |
+| per_page | optional | `1`-`200` | `25` |
 
 **Worked example.** Draft cites "Smith 2021, Nature, minimum wage". Lookup by
 DOI returns a 2021 *Nature* paper by a different first author. Result:

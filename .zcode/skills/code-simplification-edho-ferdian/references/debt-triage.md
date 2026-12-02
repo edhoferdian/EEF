@@ -64,7 +64,7 @@ code-health audit, or a refactor backlog needs ordering.
 | top | optional | integer | `5` |
 
 **Worked example.** Three items: duplicated price rounding in 4 files
-(impact 4, risk 4, effort 2 -> 32), unpinned dev dependencies (3, 3, 1 -> 25),
+(impact 4, risk 4, effort 2 -> 32), unpinned dev dependencies (3, 3, 1 -> 30),
 a 900-line `Report.tsx` untouched for a year (2, 1, 4 -> 6). Order: rounding
 first (changed 11 times this quarter), then pins; the report stays, noted as
 "not now: no change pressure".

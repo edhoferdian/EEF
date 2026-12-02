@@ -22,8 +22,9 @@ general form.
    load-bearing). Zero = survived: the test is decoration. Capture output and
    the exit code from the same run; `cmd | tail` reports the pipe's status.
 5. **Restore from the backup copy and verify byte equality** (`cmp`). Never
-   `git checkout -- <file>` on uncommitted work: it restores from HEAD and
-   wipes your slice.
+   `git checkout -- <file>` on uncommitted work: it restores from the index
+   (the staged version, or HEAD when nothing is staged) and wipes the rest of
+   your edits to that file.
 6. Fix survivors by strengthening the assertion, then mutate again.
 
 ## Choosing seams

@@ -56,7 +56,7 @@ silently, or the user asks which tests to rerun after touching a module.
 
 | Parameter | Required | Values | Default |
 |---|---|---|---|
-| module | required | name or path | none |
+| module | optional | name or path; omit to create the whole ledger | all modules for `create`; the changed one for `audit-change` |
 | mode | optional | `create`, `audit-change`, `refresh-deps` | `audit-change` if a ledger exists, else `create` |
 | dependency_source | optional | `salak`, `scan-command` | `salak` when on PATH |
 

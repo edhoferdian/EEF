@@ -21,8 +21,14 @@ show, then post only what the user approved.
    (`path`, `line`, `side`, `body`) and no `event` (stays pending), or with
    `event: COMMENT` when the user approves submitting. Never `APPROVE` or
    `REQUEST_CHANGES` unless the user asked for that verdict by name.
-5. **Verify** by listing the review's comments and reporting how many landed
-   and any that were rejected (a line outside the diff fails).
+   One comment whose line is not in the PR's diff makes the **whole** request
+   fail with a validation error (HTTP 422): nothing is posted. Check every
+   anchor against the diff's hunks before sending (`gh pr diff`), and if the
+   request fails, drop or re-anchor the bad comment and send again.
+5. **Verify** by listing the pending review's comments
+   (`gh api repos/<owner>/<repo>/pulls/<n>/reviews/<review_id>/comments`) and
+   reporting the count against what you sent. Do not report success from the
+   POST status alone.
 6. A finding that is not tied to a line goes in the review body, not a made-up
    anchor.
 
@@ -38,7 +44,9 @@ show, then post only what the user approved.
 ## Usage
 
 **Loads when:** a review is complete and the user asks to "post to the PR",
-"komen di PR", or `--comment`.
+"komen di PR". (The built-in `/code-review --comment` flag is a separate
+mechanism of the harness, not this skill; this file is the procedure when
+EEF's own review is being posted.)
 
 **Example invocations**
 - "Posting temuan ini ke PR 57 sebagai komentar inline."
@@ -53,5 +61,6 @@ show, then post only what the user approved.
 
 **Worked example.** PR 57, head `4be1f0c`. Three findings survive critique;
 the user approves two. Both are posted in one pending review with
-`commit_id=4be1f0c`; the listing shows 2 comments, 0 rejected. The third is
+`commit_id=4be1f0c`, after both anchors were checked against `gh pr diff`; the
+listing shows 2 comments. The third is
 left out and noted in the report. Nothing was approved or merged.
