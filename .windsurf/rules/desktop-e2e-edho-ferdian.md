@@ -100,6 +100,30 @@ is cheaper than the flakiness it prevents — say so when the app owner resists.
 
 `references/worked-suite.md` — a WPF invoice app: isolated launch fixture, page objects over UIA, one journey test, failure artifacts, CI job. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "test aplikasi WPF ini pakai pywinauto" | Phase 0′, then `references/pywinauto-harness.md` | `framework` = WPF; `app` = the .exe |
+| "test .exe Qt kita, kontrolnya gak punya ID" | Testability first, `references/qt-and-fallback.md` | `framework` = Qt version |
+| "suite desktop GUI kadang hang di CI" | `references/isolation-and-ci.md` | isolation tier |
+| "tambah test alur invoice" | journey and page objects, `references/worked-suite.md` | `journey` from e2e-testing Phase 1 |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `app` | required | path to the built .exe | none |
+| `framework` | detected | WPF, WinForms, Win32/MFC, UWP/WinUI 3, Qt (5.7+ or 6) | detected from the app; sets AutomationId source and reliability |
+| isolation tier | optional | tmp_path env redirect, Job Object, Windows Sandbox | the three tiers are in `references/isolation-and-ci.md` |
+| step trace | optional | on or off | off; never on a login or payment flow |
+
+Out of scope: web, Electron/CEF/WebView2, mobile. If UIA is unreachable the
+report says `VERIFIED: NO — no usable native automation driver` and no run is
+invented.
+
+Output: pytest tests over page objects with a fresh isolated process each,
+failure artifacts, and a CI job for `windows-latest`. Full run:
+`references/worked-suite.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

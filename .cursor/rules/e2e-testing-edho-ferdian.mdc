@@ -144,6 +144,29 @@ assertions and does not belong in the test suite. See
 
 `references/worked-journey.md` — a checkout journey from map to Playwright: page objects, seeded fixtures, a signed webhook stub, auth reuse, stability fixes, artifacts. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "tes E2E alur checkout" | Phases 0-4, `references/journey-design.md` | `journey` = the flow; `driver` detected |
+| "uji alur login dan reset password" | Phases 1-2 with page objects | `journey` list, ranked HIGH, MEDIUM, LOW |
+| "test ini kadang gagal, kadang lolos" | Phase 3, `references/flake-quarantine.md` | the failing test |
+| "cek deploy staging, aman gak?" | QA sweep, `references/qa-sweep.md` | `url` (staging or preview) |
+| "rekam demo alur onboarding" | demo recording, `references/demo-recording.md` | `journey` or flow; not counted as coverage |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `driver` | detected | Claude's browser tools, Chrome DevTools MCP, the project's `@playwright/test`; native Windows apps go to `desktop-e2e` | first available in that order, stated in one line |
+| `journey` | optional | numbered user-observable steps with an end state | mapped by you from the app, critical flows only |
+| `url` | required for a sweep | a staging or preview URL | none; a sweep is read-only by default |
+| mutating sweep | optional | explicit opt-in on a staging or preview URL | off, and never on production |
+| credentials | required if login is needed | seeded test credentials | never a real user's production login |
+
+Output: committed Playwright (or driver-equivalent) tests with page objects,
+repeat-run results, quarantine notes for flaky ones and failure artifacts.
+A sweep ends in a verdict (SHIP, SHIP WITH FIXES, DO NOT SHIP or
+INCONCLUSIVE) instead of a test file. Full run: `references/worked-journey.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

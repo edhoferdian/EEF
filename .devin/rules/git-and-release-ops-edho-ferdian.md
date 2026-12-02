@@ -47,6 +47,31 @@ the native replacement.
 
 `references/command-cookbook.md` — exact non-interactive commands for commits, rebases, conflicts, undo, bisect, PRs, CI triage and releases. Read it when doing the work, not before routing.
 
+`references/worked-pr-release.md` — one PR from readiness check and a red CI to a tag and a changelog, with the commands and what stays your call.
+
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "commit message-nya apa?" | `references/commit-message-review.md` | `source` = staged, working tree or message text |
+| "rebase atau merge ke main?" | `references/command-cookbook.md`, "Update a branch with main" | whether the branch is shared |
+| "PR #31 siap merge belum?" | `references/pr-and-triage.md`, pre-review readiness | PR number |
+| "CI merah" | CI failure triage in `references/pr-and-triage.md` | PR or branch |
+| "bikin release 1.5.0" | `references/release-and-changelog.md` | `version` or bump level; library or application |
+| "bersihin branch yang sudah merge" | `references/worktree-and-stacked-prs.md` | `action` = cleanup |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `source` | optional | staged, working tree, message text | staged, then working tree |
+| PR or issue | required for readiness and triage | number, URL or `owner/repo#n` | none |
+| `version` | optional | an explicit version, or major, minor, patch | derived from the commits since the last tag |
+| project kind | detected | library (consumers pin to a version) or application | decides whether strict SemVer applies |
+| commit, push, merge, tag push, publish | gated | only on your explicit ask | not done; a draft or a command is shown instead |
+
+Output: the exact commands or message text, or a short readiness verdict
+with the failing check named. Commit messages follow the house format and
+carry no attribution trailers. Worked file: `references/worked-pr-release.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

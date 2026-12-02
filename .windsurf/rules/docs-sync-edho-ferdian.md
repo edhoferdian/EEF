@@ -116,6 +116,30 @@ without re-reading every file you touched.
 
 `references/automated-checks.md` — scripts that check paths, links, compiling snippets and CLI-help drift; a README skeleton. Read it when doing the work, not before routing.
 
+`references/worked-docs-sync.md` — a README and codemap refresh after a feature ships: detect, validate, report rows, and the commands that prove it.
+
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "sinkronkan README, fitur baru sudah rilis" | Steps 1, 3, 5 | `docs` = README; `changed` = the feature or paths |
+| "generate codemap" (no `docs/CODEMAPS/`) | Step 2 first generation, `references/codemap-generation.md` | `area` = whole repo or module |
+| "codemap sudah basi" | Step 2 refresh against current structure | `area` optional |
+| "cek link dan path di docs" | Step 3, `references/doc-freshness-checklist.md` and `references/automated-checks.md` | `docs` = files or folder |
+| "tambahin dependensi di codemap" | Step 4, only if Salak is installed and fresh | `area` = module |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `docs` | optional | README, `docs/`, API docs, codemaps | the docs that mention the touched code |
+| `changed` | optional | a feature, a path set, or a git range | recent `git log` on the affected paths |
+| `area` | optional | repo or module for a codemap | per module or feature found in the repo |
+| dependency section | automatic | populated from Salak, or marked "Deferred" | deferred when Salak is absent; never grep-derived |
+| language | automatic | the existing doc's language | English for a brand-new codemap, stated in one line |
+
+Output: a sync report of what was generated, refreshed or flagged stale (a
+row per finding with evidence and fix), each doc carrying a "Last Updated"
+date. `/project-memory/*` is never touched.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

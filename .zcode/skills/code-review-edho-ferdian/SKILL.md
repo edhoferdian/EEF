@@ -41,6 +41,28 @@ pending review, nothing posted without approval.
 
 `references/worked-review.md` — one refund-endpoint diff through all five phases: scope commands, draft findings, ground-truth checks, the Critic dropping a finding, the saved report. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "cek kode ini sebelum merge" (in a repo) | Phase 0 default: review of the change set | `scope` = diff vs base branch |
+| "review PR #42" | `[PR MODE]`, verdict first | `scope` = PR number or URL |
+| "review `src/billing/refund.ts`" | `[SINGLE FILE MODE]` | `scope` = one file; `blueprint` optional |
+| "review modul auth, ini SRS-nya" | `[MODULE MODE]` plus spec check | `scope` = module path; `blueprint` = the SRS |
+| "posting temuan ke PR" | `references/pr-posting.md` | PR number; explicit approval per draft |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `scope` | optional | file, module path, diff, PR number or URL | the diff against the base branch; whole files only if asked or no diff exists |
+| `blueprint` | optional | PRD, SRS or design doc path | none: reviews against best practice and internal consistency |
+| fix mode | automatic | `[FULL REWRITE]` under 100 lines, `[PATCH]` from 100 | chosen per file, not by you |
+| lenses | automatic | database, accessibility, RAG, MLE, healthcare, agent stack | detected from what the scope touches |
+| apply fixes | optional | yes or no | no: the report is written, files are changed only after you confirm |
+
+Output: a severity-ranked report with a Top-5 block and confidence labels,
+saved as `./<file-or-module>-code-review.md`; in PR mode it opens with a
+verdict. A full run is in `references/worked-review.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
