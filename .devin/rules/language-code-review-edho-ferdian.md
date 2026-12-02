@@ -78,15 +78,31 @@ you whether it's plain Python, Django, or FastAPI, but `manage.py` does.
 | `build.gradle.kts` has `org.jetbrains.compose` | `references/compose-multiplatform.md` | `android.md` |
 | any `.csproj`/`.fsproj`/`.sln` file | `references/dotnet.md` | — |
 | `CMakeLists.txt`, or any `.cpp`/`.hpp`/`.cc` file in scope | `references/cpp.md` | — |
+| C++ in scope that looks like engine or real-time code (a main loop, `vulkan/`/`d3d12.h`/`SDL`/`entt` includes, `engine/`/`renderer/`/`ecs/` folders), a `.uproject`/`UCLASS`, or `Q_OBJECT`/`find_package(Qt6)` | `references/cpp-game-engine.md` | `cpp.md` |
 | `torch` import or dependency in scope | `references/pytorch.md` | `code-review-edho-ferdian/references/mle-lens.md` |
 | any `.pl`/`.pm`/`.t` file, or `cpanfile`/`Makefile.PL`/`.perlcriticrc` at repo root | `references/perl.md` | — |
 | `oh-package.json5`/`module.json5` at repo root, or `.ets` files in scope | `references/arkts.md` | — |
 | `Gemfile` at repo root, `config/routes.rb`, or `.rb`/`.rake`/`.erb` files in scope | `references/ruby.md` | — |
+| `tsconfig.json` at the repo root or in a workspace package, or any `.ts`/`.tsx` file in scope (base layer under the React/Angular/Nest/Vue/React Native rows) | `references/typescript.md` | — |
+| `package.json` with no TypeScript, or any `.js`/`.mjs`/`.cjs` file in scope | `references/javascript-node.md` | — |
+| `composer.json` without `laravel/framework`, any `.php` file with no `artisan`, `config/bundles.php` (Symfony), or `wp-config.php`/a plugin header (WordPress) | `references/php.md` | — |
+| any `.c` file (or a `.h` with no C++ siblings), or a C `Makefile`/`meson.build` | `references/c.md` | — |
+| any `.sh`/`.bash`/`.zsh`/`.ps1`/`.psm1` file, or non-trivial shell in CI/Makefile/Dockerfile | `references/shell.md` | — |
+| any `.sql` file, a SQL migrations folder, a dbt project, or substantial SQL in code strings | `references/sql.md` | — |
+| any `.lua` file with no Roblox markers (`.luacheckrc`, `.rockspec`, LÖVE/Neovim/embedded host) | `references/lua.md` | — |
+| `default.project.json`, `wally.toml`, `selene.toml`, `.rbxl`/`.rbxm`, `--!strict` headers, or Roblox service calls in `.lua`/`.luau` files | `references/luau-roblox.md` | `lua.md` |
+| `mix.exs` at the repo root, or any `.ex`/`.exs` file in scope | `references/elixir.md` | — |
+| `build.sbt`/`build.sc`, or any `.scala`/`.sc` file in scope | `references/scala.md` | — |
+| `DESCRIPTION`/`renv.lock`, or any `.R`/`.Rmd`/`.qmd` file in scope | `references/r.md` | — |
+| `build.zig`/`build.zig.zon`, or any `.zig` file in scope | `references/zig.md` | — |
+| any `.sol` file, `foundry.toml`, or a Hardhat config (security depth: `security-review-edho-ferdian`'s smart-contract section) | `references/solidity.md` | — |
 | Any `.py` file in scope and no Python framework row above matched | `references/python.md` alone | — |
 
 Multiple signals can be true at once — load every reference that matches
 (e.g. a Django project with a React frontend in the same repo loads
-`react.md` + `python.md` + `python-django.md`; a Django project that also
+`react.md` + `python.md` + `python-django.md`; a Roblox project loads
+`luau-roblox.md` + `lua.md`; a C++ game engine loads `cpp.md` +
+`cpp-game-engine.md`; a Django project that also
 uses Celery loads `python.md` + `python-django.md` + `python-django-
 celery.md`). State which lens file(s) you loaded in the Phase 0 summary,
 same as the other conditional lenses. If no signal matches (a stack without
@@ -137,45 +153,5 @@ convention already endorse this pattern?** Check, in order:
 1. `CLAUDE.md` / `AGENTS.md` / `.cursorrules` at the repo root for an explicit
    statement that accepts the pattern (e.g. "we intentionally use `fields =
    '__all__'` on internal-only admin serializers").
-2. The stack's own linter/formatter config (`.eslintrc*`, `ruff.toml` /
-   `pyproject.toml [tool.ruff]`, `.flake8`) — a rule explicitly disabled with
-   a comment explaining why is a documented exception, not a miss.
-3. A code comment at the exact site explaining the deliberate choice.
-
-If any of these explicitly endorse the pattern, do not flag it — or flag it
-at INFO with "project convention, not re-litigating" rather than as a defect.
-This is the same false-positive discipline the general skill's
-`false-positive-catalogue.md` already applies; this is its stack-specific
-extension.
-
-## Lens maturity
-
-Angular, NestJS, Python, and React lenses are field-proven; every other
-stack's lens is **FOLD-M** — medium-depth and plausible, but not yet
-verified against a real project, so its findings get the same confidence
-discipline as the Ground-truth rule above, not field-proven trust. Kotlin
-and the four mobile stacks (React Native, Flutter, Android, Compose
-Multiplatform) have no stack-specific section in
-`security-review-edho-ferdian` yet — route their security findings to the
-general SEC-01/02/10 codes and name the gap rather than inventing
-stack-specific criteria. Per-stack history, status, and provenance live in
-`references/lens-status.md` — open it when adding a stack or auditing where
-a lens came from, not on a normal review.
-
-## Worked examples
-
-`references/worked-lens-review.md` — Django, FastAPI, React and Go snippets showing what each stack lens finds that a general review misses. Read it when doing the work, not before routing.
-
-## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
-
-When the work reaches one of these, load that skill with the Skill tool
-and follow it — don't write its part from memory.
-
-- The general review pipeline → `code-review-edho-ferdian`
-- Security findings in that stack → `security-review-edho-ferdian`
-- A build or type error → `build-fix-edho-ferdian`
-
-## Language routing (inherited — see code-review-edho-ferdian, which points to skill-authoring-edho-ferdian's canonical contract)
-
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/language-code-review-edho-ferdian/SKILL.md` for complete instructions.
