@@ -2,6 +2,33 @@
 
 Generated from conventional commits by `scripts/generate_changelog.py` — do not edit by hand.
 
+## [v1.25.0](https://github.com/edhoferdian/EEF/releases/tag/v1.25.0) — 2026-12-02
+
+### Features
+
+- **skills:** i18n, product-tracking and ux-discovery skills, runtime debugging method, tighter descriptions (#26) ([7529660](https://github.com/edhoferdian/EEF/commit/7529660))
+- **language-lenses:** 13 new language lenses, C++ game-engine lens, deeper Python and PHP (#25) ([01fb57a](https://github.com/edhoferdian/EEF/commit/01fb57a))
+- **skills:** backend, data, deploy, performance and system-design references (#27) ([6a77b36](https://github.com/edhoferdian/EEF/commit/6a77b36))
+- **skills:** dev-kickoff, git, test, research, config references and host-compat check (#29) ([426ae41](https://github.com/edhoferdian/EEF/commit/426ae41))
+- **skills:** design, frontend, marketing, seo and video references (#28) ([37c4d30](https://github.com/edhoferdian/EEF/commit/37c4d30))
+- **security-review:** method folds, patch verifier agent, write-lint hook (#30) ([16c3b82](https://github.com/edhoferdian/EEF/commit/16c3b82))
+
+### Documentation
+
+- regenerate CHANGELOG.md for v1.24.0 ([3902f5b](https://github.com/edhoferdian/EEF/commit/3902f5b))
+- **skills:** usage, parameters and worked examples (#31) ([a1eaea9](https://github.com/edhoferdian/EEF/commit/a1eaea9))
+- **skills:** usage, parameters and worked examples (#32) ([95dce7a](https://github.com/edhoferdian/EEF/commit/95dce7a))
+- **skills:** usage, parameters and worked examples (#33) ([b172e3e](https://github.com/edhoferdian/EEF/commit/b172e3e))
+- **skills:** usage, parameters and worked examples (#34) ([e425c6e](https://github.com/edhoferdian/EEF/commit/e425c6e))
+
+### Tests and evals
+
+- **evals:** drop over-strict grader on deploy-with-rollback (#35) ([f902458](https://github.com/edhoferdian/EEF/commit/f902458))
+
+### Maintenance
+
+- bump version to 1.25.0 (Language lenses (TypeScript, JavaScript, PHP, C, C++, Python, shell, SQL, Lua, Luau, Elixir, Scala, R, Zig, Solidity); new skills i18n, product-tracking and ux-discovery; method references across backend, frontend, security, design, marketing and video; security patch verifier agent and write-lint hook; Usage sections with parameters and worked examples on all 43 skills.) ([04e232a](https://github.com/edhoferdian/EEF/commit/04e232a))
+
 ## [v1.24.0](https://github.com/edhoferdian/EEF/releases/tag/v1.24.0) — 2026-11-19
 
 ### Features
