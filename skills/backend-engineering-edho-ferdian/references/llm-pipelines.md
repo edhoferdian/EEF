@@ -178,7 +178,9 @@ def call_with_retry(func, *, max_retries: int = _MAX_RETRIES):
 
 Cache the long, stable part of a prompt (system instructions, schema
 definitions) and keep only the variable part outside the cached block —
-worthwhile once the cached portion exceeds roughly 1024 tokens:
+worthwhile once the cached portion clears the provider's minimum (it varies
+by model; see `references/prompt-caching-economics.md` for the arithmetic and
+hit-rate measurement):
 
 ```python
 messages = [
@@ -216,4 +218,4 @@ def process(text: str, config: Config, tracker: CostTracker) -> tuple[Result, Co
 | Using the most expensive model for every request regardless of complexity | Pays premium pricing for work a cheaper model handles fine | Route by an explicit complexity threshold (text length, item count) |
 | Retrying on every error type, including auth and validation failures | Burns budget and retry time on failures that will never succeed | Retry only transient errors (network, rate limit, 5xx); fail fast otherwise |
 | Mutating cost-tracker or parsed-item state in place | Makes spend auditing and debugging unreliable | Return new immutable instances from every update |
-| Ignoring prompt caching on a large, repeated system prompt | Pays full input-token cost on the same static content every call | Cache the stable portion once it exceeds ~1024 tokens |
+| Ignoring prompt caching on a large, repeated system prompt | Pays full input-token cost on the same static content every call | Cache the stable portion once it clears the model's minimum (see `references/prompt-caching-economics.md`) |
