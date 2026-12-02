@@ -1,83 +1,92 @@
-# Onboarding and retention — from signup to first real value
+# Onboarding and retention — get people to their first win quickly
 
-How a new user gets from "I signed up" to "this works for me" in as few
-steps as possible, and how they try the product before paying. Use it for
-"they signed up but did not stick". Measurement questions go to the
-project's analytics; price and upgrade shape go to `pricing-and-offers.md`.
+For the situation "they signed up and then vanished", and for designing the
+first session, the trial and the early nudges. Billing shape and upgrade
+timing belong to `pricing-and-offers.md`; how to measure results belongs
+to the project's analytics.
 
-## Minimum path to value
+## Shorten the road to value
 
-The shortest route to a moment convincing enough to decide "this is for me".
-Not the fastest path to any value, not the full tour.
+The goal is the earliest moment where a newcomer thinks "yes, this fits me"
+— not the quickest trivial success and not a complete tour.
 
-1. Name the **value moment** (the first real result: first invoice sent,
-   first project created and shared).
-2. List every step between signup and that moment: screens, fields, clicks,
-   confirmations, permission prompts, empty pages. Count honestly.
-3. For each step ask: must they do this now to reach value? If not, cut,
-   defer, pre-fill or make it skippable. Profile fields, settings, invites
-   and "how it works" screens rarely belong before first value.
-4. Rebuild the path from what survived, value first. Watch where people
-   still stop and cut again.
+1. Decide what that moment is (a first invoice sent, a first project shared).
+2. Walk the real journey from signup to that moment and write down every
+   screen, field, tap, confirmation, permission request and blank page.
+   The honest count is usually higher than the team believes.
+3. Challenge each item: does the person need it before the first win? If
+   not, drop it, postpone it, pre-fill it or allow skipping. Profile
+   details, preferences, invitations and explainer screens seldom belong
+   in front of the first win.
+4. Reassemble the journey from what is left, value first, then watch where
+   people still stall and trim again.
 
-Also: one goal for the first session; doing beats watching (let them make
-the real thing); no dead ends (an empty page says what goes there and offers
-the one action that fills it, or shows clearly labelled example data).
+Related habits: give the first session one purpose, let people do the real
+thing rather than watch a demo, and leave no dead ends. A blank screen
+should say what will live there and offer the single action that fills it,
+or show data clearly marked as an example.
 
-## Choosing how people try it
+## How people get to try it
 
-Choose the model before designing the flow.
+Choose the trial model before drawing the flow, since it shapes everything
+after. Options and their cautions:
 
-| Model | Fits when | Watch for |
-|---|---|---|
-| Free plan | Useful alone; growth naturally needs more | Paid plans add value, not withheld basics |
-| Trial, no card | Value shows inside the window | Say what happens when it ends |
-| Trial, card first | Serious buyers, fast setup | Remind before the first charge; one-step cancel |
-| Paid with refund | Value is quick, refunds are honoured | Plain refund terms |
-| Done with you | High price or complex setup, local services | Does not scale; use where it pays |
+- **A free plan** is right if it is useful by itself and growth naturally
+  needs more. Paid tiers should add value, not hold back the basics.
+- **A trial without a card** suits products whose value appears inside the
+  window. Say plainly what happens at the end.
+- **A trial that takes a card** suits serious buyers and quick setup. Warn
+  before the first charge and allow cancelling in one step.
+- **Pay first with a refund promise** suits quick value and a refund
+  policy you honour without friction.
+- **Hands-on setup** suits expensive, complex or local services; it does
+  not scale, so use it where it earns its cost.
 
-Judge a card-first trial on **visitor to paid**, not trial to paid: asking
-for a card cuts starts, so trial-to-paid flatters it. Compare visitor to
-trial times trial to paid over the same traffic and period, including
-refunds. A free plan must not be built to be deliberately unsatisfying, and
-a trial must never end with the user's own data held back.
+Evaluate a card-first trial by how many visitors end up paying, not by how
+many trial users convert: requiring a card reduces starts, which makes the
+trial-to-paid figure look better than it is. Multiply visitor-to-trial by
+trial-to-paid for each option over the same traffic and period, refunds and
+early cancellations included. A free plan must not be crippled on purpose,
+and a trial must never end by locking away the user's own data.
 
-## Finding the value moment
+## Locating the value moment with data
 
-It is an early action that predicts people stay. Find it by comparing
-cohorts: measure the early action in a window that ends before the retention
-window, include only signups old enough to count, and treat the result as a
+It is an early action that predicts who stays. Compare cohorts: count the
+action inside a window that finishes before the retention window opens,
+include only signups old enough to be judged, and treat the finding as a
 hypothesis until a change confirms it.
 
-## Checklists, tours, signup
+## Checklists, tours and signup
 
-- Checklist: three to seven items, value first, always dismissible and
-  staying dismissed. Mark a step done only if it was done.
-- Tours: few steps, skippable at any point, not repeated for returning users.
-- Signup: show value before asking for an account where you can; ask only
-  what is needed to start; say what happens next; let people explore while
-  email verification is pending, requiring it only for the action that needs
-  it (sending, paying, inviting).
-- Reminder emails for stalled users repeat the next in-app step, one idea
-  each, with an easy way out.
+- A checklist stays between three and seven items, ordered by value with a
+  quick win first, can be dismissed for good, and ticks an item only when
+  it really happened.
+- A tour is short, skippable at any step and never replayed to returning
+  users.
+- At signup, show value before demanding an account where possible, ask only
+  what is needed to begin, say what happens next, and let people look around
+  while email verification is pending, requiring it only for sending, paying
+  or inviting.
+- Nudge emails for stalled users repeat the next in-app step, one idea each,
+  with an easy exit.
 
-## Retention after the first win
+## Staying power after the first win
 
-People stay when the product keeps delivering the value they came for.
-Look at where active users drop off after week one, ask the ones who left
-(a short, optional, honest question), fix the first cause that repeats, and
-resurface unused value in context rather than nagging.
+People remain when the product keeps delivering what they came for. Look at
+where active users fade after the first week, ask people who left with one
+short optional question, fix the first cause that repeats, and surface
+unused value in context instead of nagging.
 
-## Left out on purpose
+## Deliberately excluded
 
-Streaks, leaderboards and similar pressure mechanics (they bring people back
-for the streak, not the value); benchmark numbers from other products (use
-your own measurements); upgrade prompts before the first real value.
+Streaks, leaderboards and other pressure devices (they bring people back for
+the streak, not the benefit); other products' benchmark numbers (use your own
+measurements); and payment prompts before real value has been delivered.
 
 ## Usage
 
-**Loads when:** the user says people sign up but do not return, asks for an
-onboarding flow, a trial design, a welcome checklist or an activation plan.
+**Loads when:** the user says people sign up but do not return, or asks for
+an onboarding flow, trial design, welcome checklist or activation plan.
 
 **Example invocations**
 
@@ -92,9 +101,10 @@ onboarding flow, a trial design, a welcome checklist or an activation plan.
 | value moment | optional | the action that signals first value | derive with the user |
 | funnel numbers | optional | visits, signups, activations | ask; never invent |
 
-**Worked example.** Product: an invoicing app. Value moment: first invoice
-sent. Current path: seven steps (profile, logo, tax settings, invite team,
-tour, create client, create invoice). Cut to three: sign up with email,
-create client, send invoice; logo and tax become later prompts. Model:
-free plan up to five invoices a month. Checklist of four items, dismissible.
-Success is read from the share of signups sending an invoice in week one.
+**Worked example.** An invoicing app currently asks seven things before first
+use (profile, logo, tax settings, team invites, tour, create client, create
+invoice). The first win is "invoice sent", so the path becomes three steps:
+sign up with email, add a client, send the invoice, with logo and tax
+setup offered later. Model: a free plan capped at five invoices a month.
+A four-item dismissible checklist is added, and success is read as the share
+of signups who send an invoice in week one.

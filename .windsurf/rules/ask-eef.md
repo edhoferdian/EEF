@@ -40,6 +40,7 @@ different work (e.g. "review the design" = motion review or code review?).
 |---|---|
 | Page, screen, component, landing page, dashboard | `frontend-engineering-edho-ferdian` + `design-engineering-edho-ferdian` |
 | Animation, gestures, polish, mobile feel, design options, Swift/Expo motion | `design-engineering-edho-ferdian` |
+| Critique a design, manual accessibility pass, interface text, design handoff | `design-engineering-edho-ferdian` |
 | Endpoints / API contract | `api-design-edho-ferdian` |
 | Services, jobs, queues, integrations | `backend-engineering-edho-ferdian` |
 | Schema, migrations, Prisma, Redis | `data-layer-patterns-edho-ferdian` |
@@ -85,6 +86,9 @@ different work (e.g. "review the design" = motion review or code review?).
 | Situation | Load |
 |---|---|
 | Positioning, landing copy, launch plan | `marketing-edho-ferdian` |
+| Pricing and plans, first customers, reviews, onboarding, app store listing (ASO) | `marketing-edho-ferdian` |
+| Moving or restructuring a site, keeping rankings | `seo-audit-edho-ferdian` |
+| Promo film from product screens, cut to music | `video-style-edho-ferdian` |
 | Inbox / messages to triage, draft replies | `communications-triage-edho-ferdian` |
 | An agent or reply facing customers/suppliers | `counterparty-comms-edho-ferdian` |
 | Agreements from a template, e-sign drafts | `legal-ops-edho-ferdian` |

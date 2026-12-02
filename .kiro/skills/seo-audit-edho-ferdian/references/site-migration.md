@@ -1,91 +1,99 @@
-# Site migration — keep the traffic when URLs change
+# Site migration — protect search traffic when addresses change
 
-Most traffic lost in a migration comes from URLs that changed with no
-redirect, metadata that did not come across, and internal links still
-pointing at old addresses; the new platform itself is rarely the cause. The
-safest migration changes the platform and nothing else: every URL you keep
-is one you do not have to redirect. Fix recipes for the redirects
-themselves are in `fix-recipes.md`; page structure in
-`information-architecture.md`.
+Search losses after a move nearly always trace back to three things:
+addresses that changed without a redirect, titles and descriptions that did
+not travel, and internal links still aimed at the old locations. The new
+platform is seldom to blame. The lowest-risk move changes the platform and
+keeps everything else identical, since each unchanged address is one fewer
+redirect to get right. The redirect-testing loop is in `fix-recipes.md`;
+page structure questions go to `information-architecture.md`.
 
-## Before: inventory every live URL
+## 1. Know what exists today
 
-1. **Export every URL the old site serves** by combining a crawl, the CMS
-   export, the current sitemap and, if available, server logs. A crawl alone
-   misses pages that only other sites link to.
-2. **Record per URL**: status code, title, meta description, canonical, H1,
-   whether it is in the sitemap.
-3. **Add weight** where you can: search impressions and clicks, visits and
-   conversions, inbound links. Heavy pages get the most care and the first
-   spot-checks.
-4. **Decide each URL's fate** in one table; it becomes the redirect map.
+Gather the complete list of addresses the old site answers on, from several
+sources at once: a crawl, the CMS export, the live sitemap, and server logs
+if you can get them. A crawl alone misses pages only outside sites link to.
 
-| Old URL | Decision | New URL | Why |
+For each address note the response code, title, description, canonical, H1
+and whether the sitemap lists it. Where data exists, add weight: search
+clicks and impressions, visits, conversions and inbound links. Heavily
+weighted pages deserve the most care and get checked first.
+
+Then give every address a fate and keep the decisions in one table that
+becomes the redirect map:
+
+| Old address | Fate | New address | Reason |
 |---|---|---|---|
-| `/our-services/decks.html` | Keep (moves as is) | `/services/decks` | Top page by clicks |
-| `/deck-staining` | Merge | `/services/decks` | Thin, same reader and job |
-| `/2019-holiday-hours` | Drop | none | Out of date, no inbound links |
+| `/our-services/decks.html` | Carry over | `/services/decks` | Best performer in search |
+| `/deck-staining` | Fold into another page | `/services/decks` | Thin page, same audience and purpose |
+| `/2019-holiday-hours` | Retire | none | Stale, nobody links to it |
 
-5. **Check what the import carries.** Many imports move body content but not
-   URLs, metadata, redirects, structured data or image alt text. List what
-   must be rebuilt by hand.
-6. **Collect the old site's existing redirects** and fold them into the new
-   map so nothing chains.
+Also record what an automated import will not bring along (often addresses,
+metadata, redirects, structured data, image descriptions) and plan to
+rebuild those by hand. Collect any redirects the old site already has so they
+can be merged into the new map instead of stacking.
 
-## The redirect map
+## 2. Build the redirect map
 
-- **One-to-one permanent redirects** from each old URL to its closest
-  equivalent. A merged page goes to the page that absorbed it.
-- **Never send everything to the home page.** Search engines may treat that
-  as a missing page and the visitor is lost. A dropped page with no
-  equivalent returns 404 or 410, with a useful 404 page that links to the
-  main sections. Confirm current behaviour in the search engine's docs.
-- **No chains**: old A goes to final C directly. Re-point older redirects.
-- **Query strings**: tracking tags pass through untouched; parameters that
-  select content (`?id=`, `?page=`) need their own rule. Test on the real
-  host, platforms differ.
-- **Variants**: uppercase, trailing slash, `www`/bare and `http` forms reach
-  the final URL in one hop.
-- **Test with a script** before launch and again right after: for every old
-  URL, one hop, a permanent redirect whose target returns 200. Write it as
-  a short `curl` loop over an `old,new` list (see `fix-recipes.md`).
+- Send each old address to its closest equivalent with a permanent
+  redirect. A folded page goes to the page that took over its content.
+- Do not point everything at the home page; search engines may read that as
+  a missing page and the visitor leaves. If no equivalent exists, answer
+  404 or 410 and give the error page links to the main sections. Check the
+  search engine's current guidance on this.
+- Avoid chains: the old address goes straight to the final one. Re-aim old
+  redirects left by earlier migrations.
+- Decide how query strings behave. Tracking parameters should pass through;
+  parameters that choose content (`?id=`, `?page=`) need explicit rules.
+  Hosts treat these differently, so test on the real one.
+- Variants (uppercase, trailing slash, `www` or not, `http`) should each
+  reach the final address in one step.
+- Test the whole map by script before launch and again right after the
+  switch: for every redirected address expect one hop, a permanent
+  redirect, and a target that answers 200.
 
-## URL rules for the new scheme
+## 3. Address rules for the new site
 
-Lowercase; hyphens between words; short and readable in the visitor's words;
-stable (name the thing, not its date or database id); path mirrors the
-hierarchy; one trailing-slash policy enforced by redirect.
+Lowercase; words separated by hyphens; short, in the visitor's vocabulary;
+stable (describe the thing, not its date or database number); a path that
+mirrors the hierarchy; one trailing-slash convention enforced by redirect.
 
-## Launch
+## 4. Launch day
 
-- Freeze content changes during the switch window.
-- Switch, then immediately run the redirect test and spot-check the heaviest
-  pages: status, canonical, title, structured data, `robots.txt` (a leftover
-  staging block is the classic launch failure), sitemap submitted.
-- Keep the old host's redirects alive; never let a domain or certificate
-  lapse.
-- Update internal links to the new URLs instead of relying on redirects.
+- Freeze content edits for the switch window.
+- After switching, run the redirect test and inspect the most valuable
+  pages for status, canonical, title and structured data. Check
+  `robots.txt` first: a block left over from staging is the classic launch
+  failure. Submit the new sitemap.
+- Moving to a new domain? Use the search console's change-of-address
+  tool for the old property once redirects are live, and verify both
+  properties beforehand.
+- Keep the old host's redirects running; never let the old domain or its
+  certificate lapse.
+- Update internal links to point at the new addresses rather than leaning on
+  redirects.
 
-## After: watch for two weeks at least
+## 5. The weeks after
 
-Compare impressions, clicks, indexed pages and crawl errors to the baseline
-you saved before. Review new 404s daily at first and add redirects for real
-demand. Expect a dip while pages are re-crawled; escalate when heavy pages
-do not recover or a section vanishes from the index.
+Save a baseline before the move, then compare impressions, clicks, indexed
+page counts and crawl errors against it for at least two weeks. Read new
+404s daily at first and add redirects where real demand shows up. A dip
+while pages get re-crawled is normal; escalate if valuable pages do not
+recover or an entire section drops out of the index.
 
-## A section on another host
+## When one path lives on another system
 
-When one path (such as `/blog`) is served by a different system through a
-reverse proxy, check that canonical, sitemap entries and internal links use
-the one public host, and that cookies, `robots.txt` and redirects behave
+If a path such as `/blog` is served by a different application behind a
+reverse proxy, make sure canonicals, sitemap entries and internal links use
+the single public host, and that robots rules, cookies and redirects behave
 the same on both sides.
 
-## Done means
+## Finished when
 
-- [ ] Every old URL has a decision and a tested redirect or a deliberate 404/410
-- [ ] Metadata, structured data and alt text carried over
+- [ ] Every address has a fate, and each redirected one has a passing test
+- [ ] Metadata, structured data and image text carried over
 - [ ] `robots.txt`, sitemap and canonicals correct on production
-- [ ] Baseline saved, two-week watch scheduled with an owner
+- [ ] Baseline saved and a two-week review owned by someone
 
 ## Usage
 
@@ -106,9 +114,9 @@ Next.js", "takut ranking turun".
 | phase | optional | plan, map, launch check, post-launch watch | plan |
 | data | optional | crawl export, analytics, search console | crawl what is reachable; state the gap |
 
-**Worked example.** Old site: 40 pages on a CMS; new site: a static build.
-The crawl plus sitemap lists 43 URLs (three only in logs). The table keeps
-31, merges 7 into 3 pages, drops 5. The script finds two chains and one
-redirect to a 404; fixed before launch. After launch, `robots.txt` still
-blocks all, a leftover from staging, and is corrected within the hour; the
-two-week watch confirms impressions recovered.
+**Worked example.** A 40-page CMS site moves to a static build. Crawl plus
+sitemap show 43 addresses (three only appear in logs). The table carries over
+31, folds 7 into 3 pages, and retires 5. The script finds two chains and one
+redirect that lands on a 404; both are fixed before launch. After the switch
+`robots.txt` still blocks everything (a staging leftover) and is corrected
+within the hour; the two-week review shows impressions back to baseline.

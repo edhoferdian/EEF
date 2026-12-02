@@ -1,68 +1,66 @@
-# Information architecture — one job per page, a findable home per message
+# Information architecture — pages with a purpose, messages with a home
 
-Structure decides whether a message is found and whether crawlers and people
-reach it. Audit it when pages overlap, key messages sit in a paragraph
-nobody reads, or a site grew without a plan. Technical checks live in
-`technical-seo-checklist.md`; the words on a page in `marketing-edho-ferdian`.
-Decide placement and hierarchy in prose first, then let the frontend skill
-build it.
+How a site is organised decides whether its main messages get noticed and
+whether crawlers and visitors can reach them. Review it when pages overlap,
+the key point is buried in body text, or the site simply accreted. Crawl and
+markup checks live in `technical-seo-checklist.md`; wording lives in
+`marketing-edho-ferdian`. Settle placement in plain prose before anyone
+touches markup, then pass the build to the frontend skill.
 
-## Before structure: audience, then thesis
+## Two questions before any structure
 
-1. **Who is the audience and what do they need?** Not who you want to talk
-   about, who is on the other end. Beginner, informed and expert visitors need
-   different structures; decide whether to pitch to the middle or give
-   advanced readers their own wing, and whether that wing is part of this
-   site or separate.
-2. **What is the thesis?** The whole project in one sentence, one level above
-   per-page jobs. It points at what is coming without the detail.
+1. **Who arrives, and what do they want?** Newcomers, informed readers and
+   experts need different layouts. If one site must serve several, decide
+   explicitly: aim at the middle, or give advanced material its own section
+   (or its own site), and write that decision down.
+2. **What is the whole site saying in one sentence?** That thesis sits above
+   the individual pages, hints at what follows and keeps detail back.
 
-## Principles
+## Working principles
 
-1. **People scan headings, not paragraphs.** A message that exists only
-   inside a paragraph is not placed. Anything important (a differentiator, an
-   offer, proof) needs its own section, heading, list item or card.
-2. **Every page has one job**, stated in one sentence ("Home: turn a cold
-   visitor into someone who explores Services"). Content that does not serve
-   the job moves to another page, linked, not copied.
-3. **Key messages follow the visitor's path.** What does a first-time
-   visitor see in the first 30 seconds, in order? The most differentiating
-   message appears on entry pages, not only on the deep page.
-4. **Summary then detail, linked.** The full story lives on exactly one
-   page; others carry a short teaser with an explicit link. Duplicated full
-   explanations drift apart and compete in search; orphaned detail pages are
-   never found.
-5. **Funnels are explicit.** Each page names its next step. A page you
-   cannot say where it sends people is a dead end.
-6. **Navigation mirrors the visitor's mental model**, in their words, not
-   internal jargon or code folders. Keep the main menu short; depth reachable
-   within a few clicks of home.
-7. **Opening and closing carry the weight.** The entry page is the
-   introduction: after it, a first-time visitor knows what this is and can go
-   deeper or stop satisfied.
-8. **Consistent vocabulary.** Fix the handful of terms the site owns and use
-   them from the entry page down, so pages read as one argument and match
-   how people search.
+- Visitors skim headings and rarely read paragraphs, so a point stated only
+  inside a paragraph is effectively missing. Anything strategic (a
+  differentiator, an offer, evidence) needs its own heading, section, list
+  item or card.
+- Give each page a single purpose that fits in one sentence, for instance
+  "Home: move a stranger toward Services." Material that does not serve it
+  belongs elsewhere, linked rather than duplicated.
+- Order content by what a first-time visitor meets in their first half
+  minute. The sharpest differentiator must show on entry pages, not only on
+  the deep page that proves it.
+- Keep the complete explanation on one page. Elsewhere, use a short teaser
+  with a clear link. Copied full explanations drift apart and compete for the
+  same search queries, while unlinked detail pages go unseen.
+- Every page points onward to something. If you cannot say where a page
+  sends people next, it is a dead end.
+- Name navigation items in the visitor's words and group them the way
+  visitors think about the problem, not by how the code is arranged. Keep
+  the main menu short and the important pages within a few clicks of home.
+- Entry pages double as introductions: afterwards a newcomer should know what
+  this is and be able to go deeper or stop content.
+- Pick the handful of terms the site owns and repeat them consistently from
+  the entry page downward; this makes the site read as one argument and
+  matches how people search.
 
-## Audit procedure
+## Running an audit
 
-1. List every page with its URL, its one-sentence job, and its next step.
-2. Mark pages with no job, two jobs, or the same job as another page
-   (merge or differentiate: overlap makes pages compete for the same query).
-3. List every key message and where it is first-class. Missing home means a
-   finding.
-4. Check internal links: every page reachable from navigation or in-content
-   links; no orphans; important pages linked from important pages.
-5. Check URL structure: paths mirror the hierarchy, one parent per page type,
-   lowercase and hyphenated, readable in the visitor's words.
-6. Report findings with a proposed structure (a tree or table), ranked by
-   impact: lost message, competing pages, orphan, naming.
+1. Make an inventory: address, one-sentence purpose, next step, per page.
+2. Flag pages with no purpose, two purposes, or the same purpose as another
+   page. Merge or differentiate them, because overlap makes pages compete.
+3. List the key messages and check that each has a prominent home. A message
+   with none is a finding.
+4. Verify internal links: every page reachable from navigation or from
+   content, no orphans, important pages linked from other important pages.
+5. Review address structure: paths echo the hierarchy, one parent per page
+   type, lowercase, hyphenated, in the visitor's language.
+6. Write the report with a proposed structure (tree or table), sorted by
+   impact: lost message, competing pages, orphans, naming.
 
 ## Usage
 
-**Loads when:** the user asks to plan or fix site structure, navigation, page
-purposes or internal linking: "struktur situs", "menu bingung", "halaman
-saling bersaing", "sitemap konten".
+**Loads when:** the user asks to plan or fix site structure, navigation,
+page purposes or internal linking: "struktur situs", "menu bingung",
+"halaman saling bersaing", "sitemap konten".
 
 **Example invocations**
 
@@ -77,9 +75,9 @@ saling bersaing", "sitemap konten".
 | mode | optional | audit, plan new | audit if a site exists |
 | key messages | optional | what must be findable | derive and confirm |
 
-**Worked example.** A plumbing business site has Home, About, Services and a
-Blog; "24-hour emergency service" appears only in the About paragraph. The
-audit: Home has two jobs (brand story and enquiries); the emergency message
-has no first-class home. Proposal: Home gets a heading and call link for the
-emergency service, Services splits into one page per service with one job
-each, About keeps the story only. Two overlapping blog posts merge into one.
+**Worked example.** A plumbing firm's site has Home, About, Services and a
+Blog, and "24-hour emergency service" appears only in a paragraph on About.
+Findings: Home does two jobs (brand story and enquiries) and the emergency
+message has no prominent place. Proposal: Home gets a heading and call link
+for emergencies, Services becomes one page per service with one purpose
+each, About keeps only the story, and two overlapping blog posts merge.

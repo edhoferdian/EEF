@@ -1,65 +1,66 @@
-# Design system tokens — roles, DESIGN.md, one decision at a time
+# Design system tokens — named roles, a DESIGN.md, and a reuse test
 
-Generic-looking sites usually have no decisions behind them. A small design
-system makes each decision once, with a reason, and writes it where every
-page can read it. This reference covers token roles and the `DESIGN.md`
-convention. The rules log skeleton (motion, surfaces, avoid list) is in
-`design-engineering-edho-ferdian` `learn-taste.md`; this file defines the
-token part and the same-or-different rule. Direction and mood come from
-`design-direction.md`.
+Sites that look generated usually lack design decisions. A small system
+fixes each decision once, with its reason, in a place every page can read.
+This file covers token roles and the `DESIGN.md` convention. Mood and
+direction come from `design-direction.md`.
 
-## Start from what exists
+**Which skeleton applies.** There are two `DESIGN.md` outlines in the repo and
+they serve different jobs. The one below is the token baseline (colour,
+type, space, shape, components, imagery). The one in
+`design-engineering-edho-ferdian`'s `learn-taste.md` is a rules log (Motion,
+Surfaces, Avoid) built from corrections during a session. Use both in one
+file when a project needs both: start with this structure, and add the
+Motion and Surfaces sections from the log when taste rules appear.
 
-Read the project first: Tailwind config or CSS variables, fonts, logo and
-brand colours, pages already built. If the brand already has colours or a
-font, keep them and build around them. Ask only what is missing and matters:
-who the site is for, the feeling it should give, sites the owner likes.
+## Begin with what the project has
 
-## Roles, not swatches
+Read existing styles first: the Tailwind setup or stylesheet variables,
+fonts, the logo with its brand colours, pages already shipped. Keep established brand colours and fonts and
+design around them. Ask only about gaps that matter: the audience, the
+feeling wanted, and sites the owner admires.
 
-Give each value a role so people choose by purpose.
+## Name by purpose, not by appearance
 
-| Group | Roles |
+| Group | Roles to define |
 |---|---|
-| Colour | Neutral scale (text, surface, border); one primary (actions, links); at most one accent; success, warning, error; dark-mode value per role |
-| Type | One or two families, a scale of 6-8 sizes with line heights, the weights actually used |
-| Space | One scale (4- or 8-based), section spacing, content width |
-| Shape | One radius scale, one or two shadows or none |
-| Components | Button (primary, secondary, quiet) with hover/focus/disabled; link; input; card; nav; footer |
-| Imagery | One icon set; rules for photos, screenshots, illustration |
+| Colour | A neutral ramp for text, surfaces and borders; a primary used for actions and links; no more than one accent; status colours for success, warning, error; a dark-mode value for each |
+| Type | One or two families, a 6-8 step scale with line heights, the weights in use |
+| Space | A single 4- or 8-based scale, section spacing, content width |
+| Shape | One scale of corner radii, plus a shadow or two if any |
+| Components | Button (primary, secondary, quiet) with hover, focus and disabled; link; input; card; navigation; footer |
+| Imagery | One icon set; rules for photos, screenshots and illustration |
 
-Targets: body text at least 16 px, lines 60-75 characters, text contrast at
-least 4.5:1 (3:1 for large text). Define the tokens in one place (CSS custom
-properties or the framework theme) and name them by role (`--color-primary`,
-`--space-4`), never by hue (`--blue-500`) at the usage layer. A raw value in
-a component is a defect or a missing token.
+Aim for body text of 16 px or more, lines of 60-75 characters, and text
+contrast of 4.5:1 (3:1 for large text). Define tokens in one place (CSS
+custom properties or the framework theme) and name them for their role
+(`--color-primary`, `--space-4`), not their hue, wherever components consume
+them. A raw value inside a component is either a mistake or a missing token.
 
 ## Two layers
 
-- **Primitives** — the raw palette and scales.
-- **Semantic tokens** — roles that point at primitives (`--color-action`
-  to `--blue-600`). Components use only semantic tokens, so dark mode and
-  rebrands change one mapping.
+Primitives hold the raw palette and scales. Semantic tokens map a role onto a
+primitive (`--color-action` pointing at `--blue-600`). Components read only
+semantic tokens, so dark mode or a rebrand edits one mapping.
 
-## The same-or-different rule
+## Is it the same job or a different one?
 
-Before adding a style, ask: is this the same job as something that exists?
-If yes, reuse the existing token or component, even if it is slightly
-different from what you pictured. If the job is truly different, add a
-new token or variant, name it by role, and record why in `DESIGN.md`.
-Two buttons that do the same thing must look the same; two things that look
-the same must do the same thing. Drift is the failure to ask this.
+Before introducing a style, ask whether an existing token or component
+already does that job. If so, reuse it even when it differs a little from
+what you imagined. If the job is truly new, add a token or variant named by
+role and write the reason in `DESIGN.md`. Two controls doing the same thing
+should look the same, and two things that look the same should do the same
+thing; drift is what happens when nobody asks.
 
-## DESIGN.md convention
+## The DESIGN.md file
 
-Keep `DESIGN.md` at the project root, short, one section per group above
-plus Motion and Avoid. Each rule carries its reason so it can be changed by
-changing the reason first:
+Keep it at the project root, brief, one section per group above. Every rule
+carries its reason so that changing a rule means first changing its reason:
 
 ```markdown
 # Design — <project>
 ## Color
-- primary: buttons and links, `--color-primary`. Reason: single action colour.
+- primary: buttons and links, `--color-primary`. Reason: one action colour.
 ## Typography
 ## Space
 ## Shape
@@ -69,9 +70,9 @@ changing the reason first:
 - Gradient text on headings. Reason: reads as template output.
 ```
 
-Pages and reviews (`page-review.md`) check against it. Update it in the same
-change that adds a token. If the project has i18n, tokens do not change per
-language, but allow for text growth in components.
+Reviews such as `page-review.md` check pages against it. Update it in the
+same change that adds a token. Tokens do not change per language, but leave
+room in components for longer text.
 
 ## Usage
 
@@ -92,9 +93,9 @@ system", "token warna", "konsistensi style".
 | dark mode | optional | yes, no | follow the site |
 | output | optional | DESIGN.md, theme file, both | both |
 
-**Worked example.** Mode: extend. Request: "add an orange badge colour."
-Existing set has a warning colour for status. Same job? The badge marks
-"new" items, not status, so it is a different job; add `--color-highlight`
-with a dark-mode value, record the reason in `DESIGN.md`, and use it only
-in the badge component. A second request for an orange link colour is the
-same job as the primary link: reuse `--color-primary`.
+**Worked example.** Mode: extend; the request is "add an orange badge
+colour". The set already has a warning colour for status. The badge marks
+"new" items rather than status, so it is a different job: add
+`--color-highlight` with a dark-mode value, record the reason in
+`DESIGN.md`, and use it only in the badge. A later request for an orange
+link colour matches the primary link's job, so reuse `--color-primary`.

@@ -1,170 +1,182 @@
-# Promo from product — a 30-60 s product film, engine-agnostic
+# Promo from product — a short film built from real screens
 
-For a short promotional film built from a real product's screens. The method
-is independent of the engine: a code-driven renderer, a motion tool or an
-editor all work. Colour and rhythm measurement from reference footage is
-`distillation.md` / `application.md`; reusable shot recipes are the user's own
-library (`shot-cards.md`). Provider and library APIs are resolved live, never
-from memory.
+Guidance for a half-minute to one-minute promotional film assembled from a
+real product's interface. It does not depend on a rendering engine: a
+code-driven renderer, a motion tool or an editor all fit. Colour and rhythm
+measured from reference footage is covered in `distillation.md` and
+`application.md`; reusable shot recipes are the user's own library
+(`shot-cards.md`). Resolve any tool or provider API from its live docs.
 
-## 0. Brief first
+## Start from a written brief
 
-Before any shot: the product's job in one sentence, the audience, the
-features that must appear (a list, each of which earns at least one shot),
-the runtime, the delivery formats, and what must not be claimed. Capture
-real screens or faithful recreations; do not show features that do not exist
-or data presented as real results. Record decisions in one spec file so a
-later change has an audit trail.
+Settle these before the first shot: what the product does in one sentence,
+who watches, the features that must appear (each earns at least one shot of
+its own), the target length, the delivery formats and any claim that must
+not be made. Use real screens, or faithful rebuilds of them. Never show a
+feature that does not exist or sample data dressed up as real results.
+Keep the decisions in one spec file so later edits have a trail.
 
-## 1. Rhythm rules
+## Pacing
 
-- **Let information land.** After a key element settles, hold still before
-  the next cut. Give the brand mark at the start and end at least a full
-  second.
-- **Speed is acceleration.** Use eased, staggered motion, never constant
-  speed. For many similar elements, speed up as they arrive and end with a
-  half-second stop.
-- **Slower than first instinct.** Default one notch slower. The main action
-  of the opening shot is a full arc of about three seconds; simulated
-  interaction (typing, filtering, clicking) runs at human speed so a viewer
-  could follow along.
-- **Only one hero at the start.** One subject with a complete move beats a
-  crowd.
-- **One technique, one starring role.** A given animation trick is the hero
-  of one shot in the whole film; repeated shots and repeated taglines go.
-- **Whole-frame impacts are rationed.** Anything that moves the entire
-  frame or camera (scale pump, shake, flash) appears at most three times in
-  the film; by default only the elements move.
+**Give information time to register.** Once a key element has settled, let it
+sit still before cutting. The brand mark deserves a hold of at least a
+second both when it opens and when it signs off.
 
-## 2. Craft rules
+**Speed comes from acceleration.** Motion eased in and out, staggered, reads
+as quality; steady-speed motion reads as cheap. When many similar items
+arrive, let them accelerate and finish with a short pause of about half a
+second.
 
-- Real screenshots for existing pages; hand-built UI only for new ones.
-- Keep the camera steady; no hand-held shake on a product film.
-- Highlights and shine effects are rare: at most once per shot, on the
-  hero, clipped inside its rounded edges.
-- Dense-information shots face the camera straight on; text close-ups may
-  tilt, verified shot by shot.
-- A fly-in ends in a real slot in the layout, never floating above it.
-- Mock documents look published: real typography, filled text, the full
-  layout in frame.
-- Text meant to be read has a minimum height measured in final pixels
-  (about 5% of frame height for captions, 3% for secondary text).
+**Err on the slow side.** Begin one notch slower than feels natural. The
+opening move should be one complete arc lasting around three seconds, and
+simulated interaction (typing, filtering, clicking) should run at a pace a
+person could follow.
 
-## 3. Sound rules
+**Open with a single subject.** One element with a full move outshines a
+crowd.
 
-- Choose music and effects by film type, not by event: a firm electronic
-  beat and cinematic effect vocabulary (whoosh, impact, riser, sparkle),
-  not game-style bleeps.
-- Pin every effect to a frame in one table with a note on the action it
-  matches. When several repeat, alternate two samples, step the volume
-  down and tighten the gaps.
-- Foley beats decoration: typing gets a keyboard sound, items dropping in
-  get pops, trimmed to the exact length of the action.
-- Do sound after the picture is locked; any change to timing means
-  re-pinning the whole table.
-- Measure two offsets: the output track's start offset in your render
-  pipeline, and the lag between a sample's file start and its peak.
-- Music and effects must be licensed for your use; keep the source and
-  licence next to the file.
+**Spend each technique once.** An animation device should star in one shot
+only; duplicated shots and repeated taglines get cut.
 
-## 4. Copy rules
+**Ration whole-frame impacts.** Anything that jolts the entire picture or
+camera (a scale pump, a shake, a flash) should be rare, a handful across the
+film at most. By default, move elements rather than the frame.
 
-Write the lines after the picture is locked, for the final shots. Tagline
-form: team or product, feature name, concrete benefit; replace abstract
-metaphor with a specific noun. Notes inside 3D shots live in the same 3D
-space and perspective as the shot. No second tagline in a caption card.
+## Picture craft
 
-## 5. Brand-to-motion presets
+- Use genuine screenshots for existing pages; build UI by hand only for what
+  does not exist yet.
+- Keep the camera steady.
+- Use highlights and sheen sparingly: once per shot, on the hero, clipped to
+  its rounded edge.
+- Face dense screens head-on; text close-ups may tilt, checked shot by shot.
+- A flying element must come to rest in a real slot in the layout.
+- Mock documents should look published: real typography, filled text, the
+  whole layout in view.
+- Measure the readable size of text in final pixels, not in design units:
+  roughly one twentieth of the frame height for captions and about a
+  thirtieth for secondary text.
 
-Pick one row from the brand's own character, then adjust; never apply a
-fixed audience-to-style table.
+## Sound
 
-| Brand character | Easing and speed | Overshoot | Hold | Palette and surface |
-|---|---|---|---|---|
-| Calm, trustworthy | Long ease-out, slow | None | Long | Light, soft shadows |
-| Technical, precise | Short, snappy, linear micro-moves | None | Medium | Dark or neutral, thin lines |
-| Playful, friendly | Springy, mid speed | Visible | Short | Saturated, rounded |
-| Premium, editorial | Slow, deliberate, large type | Slight | Long | Restrained, high contrast |
-| Bold, energetic | Fast in, hard stop | Small | Short but exact | High-chroma accent |
+- Choose music and effects for the kind of film, not event by event: a firm
+  electronic pulse and a cinematic vocabulary (whoosh, impact, riser,
+  sparkle), not game-style blips.
+- Keep one table pinning each effect to a frame with a note on the action it
+  matches. For repeating effects, alternate two samples, lower the level
+  step by step and tighten the gaps.
+- Realistic sound beats decoration: typing gets keyboard sound, items
+  dropping in get pops, each trimmed to the exact length of the action.
+- Do sound after the picture is locked; any timing change means re-pinning
+  the table.
+- Measure two offsets: where your render pipeline starts the audio, and how
+  far each sample's peak lies from its file start.
+- Check licences for music and effects and keep the source and terms next to
+  each file.
 
-Write the chosen row and the brand tokens (colours, type, radius) in the spec.
+## Words
 
-## 6. Energy-arc skeleton
+Write lines after the picture is final, against the final shots. A tagline
+should combine who, the feature's name and a concrete benefit; swap abstract
+metaphors for plain nouns. Notes placed inside 3D shots live in that shot's
+own space and perspective. A caption card must not repeat the closing tagline.
 
-A default curve for a 30-60 s multi-feature film. It is a starting point;
-deviating on purpose is fine if the spec says why. For a 15 s clip or a
-single-feature product, merge segments but keep the held opening and the
-peak close.
+## Matching motion to the brand
 
-| Segment | Share of runtime | Energy | Job |
-|---|---|---|---|
-| 1. Brand open | 8-12% | Low | Mark appears, holds, hands over to the product |
-| 2. One hero | 12-15% | Medium, slowest and richest | One subject, one full move, introduces the product's basic unit |
-| 3. Feature climb | 55-65% | Alternating medium-high and low | One feature per shot; breathing caption cards between shots |
-| 4. Close | 13-16% | Peak of the film | Representative pieces of shown features gather around the mark; hold on the sign-off |
+Choose the character from the brand itself, not from a stock
+audience-to-style rule, then tune.
 
-Procedure: count features N; budget frames for segments 1, 2, 4 and the
-caption cards first; split the remainder over segment 3; **reserve the hold
-frames of every shot before animating**, not after. Alternate high-energy
-shots with steadier ones; put the densest, document-like shot just before the
-close. Choose a transition style for each seam and take its frames from the
-neighbouring shots' budgets.
+- **Calm and trustworthy:** long eased moves, slow, no overshoot, long
+  holds, light surfaces with soft shadows.
+- **Technical and precise:** short snappy eased moves, no overshoot,
+  medium holds, dark or neutral palettes, thin lines.
+- **Playful and friendly:** springy, mid speed, visible overshoot, short
+  holds, saturated rounded forms.
+- **Premium and editorial:** slow and deliberate, large type, slight
+  overshoot at most, long holds, restrained high contrast.
+- **Bold and energetic:** fast entry, hard stop, small overshoot, brief
+  but exact holds, one high-chroma accent.
 
-## 7. Beat-sync loop (when music is chosen up front)
+Record the chosen character and the brand tokens (colours, type, radius) in
+the spec.
 
-Music first: until the beat grid is validated, do not storyboard. If the
-timing does not fit, change durations, never the user's words.
+## Shaping the energy over time
 
-1. **Fit a grid.** Detect beats, then fit an evenly spaced line to the whole
-   beat sequence for true tempo and phase; the single tempo number from a
-   detector can be off by percent. Keep all times in float seconds; round to
-   frames only at the last step.
-2. **Resolve half and double time.** Score 0.5x, 1x and 2x candidates;
-   the right grid puts most kicks on whole beats.
-3. **Separate drums when the mix is thick**, and detect on the drum track.
-4. **Classify hits** by band: low for impacts, mid for swaps and cuts, high
-   for micro-motion density. The hit list is a pool of candidates, not a
-   trigger list.
-5. **Accept the grid with numbers**: share of beats that land on a real
-   transient (aim for 98% or more), mean absolute error (under about 10 ms),
-   drift over the track (under about 5 ms), and a valid first beat. Save
-   all candidates and the reason for the winner.
-6. **Write the timeline in beats**, converted by one helper, so a change of
-   track edits two constants. Dense regular cuts use the grid; sparse
-   accents and final holds pin to real transients; effects align by their
-   internal peak, not their file start.
-7. **Measure the cut error after rendering.** Detect each cut and impact in
-   the output and compare to the target beat. Aim for every cut within about
-   three frames (the visible threshold); two frames or better is good. Fix
-   systematic offsets in the offset constant, not by nudging single cuts.
+A multi-feature film usually benefits from four phases: a quiet brand
+opening (roughly a tenth of the runtime), a single hero shot that is the
+slowest and richest (somewhat more than a tenth), a long climb through the
+features (the bulk of the film, alternating busier and calmer shots, with
+short caption cards between them), and a finale where the energy peaks
+(about a seventh), pieces of the features gathering around the mark before
+a final hold. Treat these as proportions you may adjust. For a very short
+clip or a one-feature product, merge phases, but keep the held opening and
+the peak ending.
 
-Music sets timing, not amplitude: kicks are on nearly every beat of a strong
-track, so move elements on the beat but keep whole-frame hits to the three
-strongest accents.
+To plan frames: count the features; set aside budgets for the opening, the
+hero, the finale and the caption cards; divide what remains across the
+feature shots; and **reserve each shot's hold frames before animating**, not
+afterwards. Alternate energetic shots with steadier ones and put the densest,
+document-like shot shortly before the finale. Choose the transition for each
+seam and take its frames from neighbouring shots.
 
-## 8. Independent final-review gate
+## Cutting to music
 
-Before delivery, a reviewer who did **not** make the film checks it from a
-clean context. Do not give the reviewer your reasoning, history or the
-outcome you expect. Inputs: the rendered file and a key frame per shot, the
-brief and must-show features, the decision table, the feature-to-shot map,
-the visual direction and brand tokens, the shot list, captions and sound
-plan. A missing input is "cannot verify", never guessed.
+If a track is fixed up front, validate its beat grid before storyboarding;
+if durations do not fit, change durations, not the user's wording.
 
-Check four groups: **product** (positioning clear, no claim the product
-cannot support), **features** (each must-show feature has a clear shot, each
-shot adds new information), **visual direction** (type, palette, motion
-character match the spec, nothing forbidden appears), **craft** (the rules
-above: holds, readable text sizes, no excessive whole-frame hits, sound pinned
-to frames). Report per item pass, fail or cannot verify, with the frame or
-timestamp. Render and look at frames yourself before asking anyone else.
+1. **Fit a grid to the whole beat sequence.** A beat tracker's single tempo
+   figure can be off by a few percent; a straight-line fit through every
+   detected beat gives the real tempo and phase. Keep times in seconds and
+   round to frames only at the very end.
+2. **Settle half or double time.** Test half, equal and double
+   candidates; the right grid puts most kicks on whole beats.
+3. **Isolate the drums** when the mix is dense, and detect on that track.
+4. **Sort hits by frequency band**: low for impacts, middle for swaps and
+   cuts, high for how dense small motion may be. The list is a pool of
+   candidates, not a trigger list.
+5. **Accept a grid on measured criteria**: the share of grid beats that
+   coincide with real transients (about 98% or better), the mean absolute
+   error (roughly 10 ms or under), drift across the track (a few ms), and a
+   first beat that lands on a genuine onset. Keep every candidate and the
+   reason the winner won.
+6. **Author the timeline in beats** through one helper, so a new track means
+   changing two constants. Steady, regular cuts follow the grid; isolated
+   accents and the final hold pin to real transients; sound effects align
+   by their internal peak, not their file start.
+7. **Measure cut error after rendering.** Detect cuts and impacts in the
+   output and compare with the target beats. Visible error starts around
+   100 ms, which is 3 frames at 30 fps and 6 frames at 60 fps; aim to stay
+   inside it and treat about 70 ms as good. Correct a systematic offset in
+   the offset constant rather than nudging single cuts.
 
-## 9. Delivery
+Music dictates timing, not size: a strong track has a kick on nearly every
+beat, so moving elements on the beat is fine while whole-frame hits stay with
+the few strongest accents.
 
-Deliver a pair: **with music** and **without music** (effects and voice
-only), plus the caption text and the shot list. The version without music
-lets the user lay their own track or edit elsewhere. Keep the spec, the
-sound table and the beat data with the project.
+## Independent final review
+
+Before delivery, someone who did not make the film reviews it in a clean
+context. Withhold your reasoning, history and expected outcome. Provide the
+rendered file with a key frame per shot, the brief and must-show list, the
+decision table, the feature-to-shot map, the visual direction and brand
+tokens, and the shot list, captions and sound plan. Anything missing is
+reported as "cannot verify", never guessed.
+
+The reviewer covers four areas. **Product:** is the positioning clear and
+every claim supportable? **Features:** does each must-show feature have a
+clear shot, and does every shot add something new? **Direction:** do type,
+palette and motion character match the spec, with nothing forbidden
+present? **Craft:** holds, readable text size, restrained whole-frame
+impacts, sound pinned to frames. Each item comes back pass, fail or cannot
+verify, with a timestamp or frame. Do your own frame-by-frame look at the
+render first.
+
+## Handing it over
+
+Deliver two versions: one with music, one with only effects and voice, plus
+the caption text and the shot list. The music-free cut lets the user add a
+track or finish elsewhere. Keep the spec, sound table and beat data with the
+project.
 
 ## Usage
 
@@ -175,7 +187,7 @@ product's screens: "video promo produk", "buat video demo 45 detik",
 **Example invocations**
 
 - "Bikin video promo 40 detik untuk aplikasi kasir ini dari screenshot-nya."
-- "Plan a 30 s product film with an energy arc and cut it to this track."
+- "Plan a 30 s product film with an energy plan and cut it to this track."
 - "Review final video ini secara independen sebelum aku kirim."
 
 | Parameter | Required | Values | Default |
@@ -183,15 +195,16 @@ product's screens: "video promo produk", "buat video demo 45 detik",
 | product brief | required | job, audience, must-show features | none (ask) |
 | runtime | optional | seconds | 45 |
 | music | optional | track path, none yet | none yet (no beat sync) |
-| brand character | optional | one preset row or custom | derive from brand tokens |
+| brand character | optional | one of the characters above or custom | derive from brand tokens |
 | engine | optional | any renderer or editor | the project's existing one |
 | outputs | optional | with music, without music, both | both |
 
-**Worked example.** Product: a bookkeeping app, 45 s, six features. Open on
-the mark, hold one second. One hero shot: a single invoice card fills in over
-three seconds. Four feature shots with two caption cards between them. Close
-with pieces of five features gathering around the mark, holding at the end.
-Track supplied: a grid fit gives 124.0 BPM, 99% of beats on transients,
-drift 3 ms. After rendering, cuts measure within two frames. A separate
-reviewer flags a feature shot with no new information; it is merged. Delivered
-with and without music.
+**Worked example.** A bookkeeping app, 45 s, four must-show features
+(invoicing, reminders, reports, bank import). Plan: the mark opens and
+holds a second; a hero shot of one invoice filling in over about three
+seconds; four feature shots, one per feature, with two caption cards between
+them; a finale where pieces of all four features gather around the mark and
+hold. A supplied track fits at 124 BPM with 99% of beats on transients and
+3 ms drift. After rendering, the worst cut sits 2 frames off at 30 fps
+(about 67 ms). An independent reviewer flags that the reminders shot repeats
+the invoicing motion; it is reworked. Delivered with and without music.

@@ -280,12 +280,23 @@ or the competitor profile with evidence.
 5. **Do not overfit.** One loud loss is an anecdote. Act on a reason when it
    appears in several decisions or is cheap to test.
 
-**Usage.** Loads when the user has real deal or trial outcomes to learn from
-("kenapa kita kalah", "win loss", "analisis calon klien yang batal"). Example
-invocations: "Kenapa 5 dari 8 calon klien memilih kompetitor?" / "Run a
-win/loss review on these six lost trials." Parameters: `decisions`
-(required: list with outcome and source), `rival` (optional, default: all
-named), `sample note` (optional, default: state the count). Worked example:
-eight decisions, three lost to a spreadsheet, each citing setup effort; the
-profile card gains "main substitute: spreadsheet", and the onboarding path
-(`onboarding-and-retention.md`) is cut before touching price.
+## Usage
+
+**Loads when:** the user has real deal or trial outcomes to learn from
+("kenapa kita kalah", "win loss", "analisis calon klien yang batal").
+
+**Example invocations**
+
+- "Kenapa 5 dari 8 calon klien memilih kompetitor?"
+- "Run a win/loss review on these six lost trials."
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| decisions | required | list of deals with outcome and source | none (ask) |
+| rival | optional | a named competitor to focus on | all named |
+| sample note | optional | free text on how the sample was chosen | state the count |
+
+**Worked example.** Eight decisions, three lost to a spreadsheet, each citing
+setup effort. The profile card gains "main substitute: spreadsheet", and
+the onboarding path (`onboarding-and-retention.md`) is cut before price is
+touched.

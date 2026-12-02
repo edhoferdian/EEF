@@ -1,74 +1,75 @@
-# Landing page recipe — plan sections, then build
+# Landing page recipe — decide each section's purpose, then build
 
-A landing page fails when sections exist because pages "usually have" them.
-Plan the page as a list of sections, each with one job, and cut any section
-without a job. Words and positioning come from `marketing-edho-ferdian`;
-structure across pages from `seo-audit-edho-ferdian` `information-architecture.md`;
-visual direction from `design-direction.md`; tokens from
-`design-system-tokens.md`.
+Pages go wrong when sections appear because pages "normally have them".
+Draw the page as a list of sections, give each a single purpose, and drop
+any that lack one. Words and positioning come from `marketing-edho-ferdian`;
+site-wide structure from `seo-audit-edho-ferdian`'s
+`information-architecture.md`; look and mood from `design-direction.md`; the
+values themselves from `design-system-tokens.md`.
 
-## 1. Gather facts before layout
+## Facts first
 
-Collect what the page must say: what the product does, for whom, the one
-action the page leads to, prices, real quotes, real numbers, logos the
-owner may show. Ask for what is missing.
+Collect what the page must communicate: what the product does and for whom,
+the single action it should lead to, prices, genuine quotes, genuine
+figures, and logos the owner may display. Ask about anything missing.
 
-**Never invent** testimonials, customer logos, user counts, ratings,
-awards or press mentions. Where proof belongs but is not provided, leave a
-visibly marked placeholder in the code and in the report, for example
-`[PLACEHOLDER: customer quote, needs permission and source]`, so it cannot
-ship unnoticed. A placeholder with a build-time check (a grep for the
-marker in CI) is better than a memory.
+Do not fabricate testimonials, customer logos, user counts, ratings, awards
+or press mentions. Where proof belongs but was not supplied, leave a loud
+placeholder in both the code and the report, for example
+`[PLACEHOLDER: customer quote, needs permission and source]`. A CI grep for
+that marker keeps one from slipping through unnoticed.
 
-## 2. Plan the sections
+## Section plan
 
-Write the plan before code and show it to the user when the page is new or
-the brief is open. One line per section: name, job, content source.
+Write one line per section: its name, its purpose and where its content
+comes from. Share the plan with the user if the page is brand new or the brief is
+loose. A usual sequence, to adapt:
 
-| Section | Its one job | Notes |
-|---|---|---|
-| Hero | Say what it is and for whom; offer one primary action | Plain headline, one supporting line, a real view of the product |
-| Proof | Make the claim believable | Only real material; otherwise omit or placeholder |
-| How it works / what you get | Show the product doing the job | Screens, short demos or examples beat icon cards |
-| Pricing (if any) | Let people choose without a call | Plans, prices, periods, limits as text |
-| Objections | Answer why not | Real questions from sales or support, not invented ones |
-| Closing call to action | Repeat the primary action | Same wording as the hero |
+- **Hero** — states what the product is and who it serves in plain words,
+  adds one supporting line, offers one primary action, and shows the real
+  product.
+- **Proof** — makes the claim credible, using only real material; skip it or
+  placeholder it otherwise.
+- **How it works or what you get** — demonstrates the product doing its
+  job with screens, short clips or worked examples rather than icon cards.
+- **Pricing**, if relevant — plan names, prices, periods, limits, as text.
+- **Objections** — real questions from sales or support, not invented ones.
+- **Closing action** — the hero's action, worded the same way.
 
-Small products often need only hero, how it works and the closing action.
-The order is a default; reorder when the audience's first doubt is price or
-trust.
+Simple products may need just the hero, the demonstration and the closing
+action. Move sections around if the audience's first doubt is cost or trust.
 
-## 3. Copy rules
+## Writing
 
-Specific over impressive; the reader's own words; one idea per heading;
-buttons say what happens ("Start free trial", "Book a demo"). Skip filler
-adjectives. Keep the main action unique per page: a second action is
-secondary in weight.
+Prefer the specific to the impressive, use the reader's vocabulary, and keep
+one idea per heading. Buttons state what happens next ("Start free trial",
+"Book a demo"). Skip filler adjectives. A second action on the page ranks
+below the first.
 
-## 4. Build rules
+## Building
 
-- Use the project's tokens and components; no raw colours or one-off sizes.
-- Mobile first: one column on phones, text readable without zoom, tap
-  targets at least 44 px, no sideways scroll.
-- Vary layout so it reads as designed (not every block centred, not every
-  block a card), with generous section spacing.
-- Images sized and lazy-loaded below the fold; hero image or video does not
-  shift layout.
-- Page title, meta description, social preview image, favicon and a heading
-  outline present before launch.
+- Use the project's tokens and components; no loose colours or one-off sizes.
+- Start from the phone: one column, text legible without zooming, touch
+  targets of at least 44 px, no horizontal scroll.
+- Vary the composition so it looks designed (not every block centred or boxed)
+  and give sections ample space.
+- Size images, lazy-load those below the fold, and stop the hero media from
+  shifting the layout.
+- Before launch ensure a page title, description, social preview image,
+  favicon and a sensible heading outline.
 
-## 5. Render check
+## Render check
 
-Never call the page done from code alone. Render it and look at:
+Never call it finished from code alone. Look at it:
 
-1. 375 px (phone), 768 px (tablet), 1440 px (desktop).
-2. Light and dark mode when both exist.
-3. Keyboard only: reach every link and button, see the focus ring, close
-   any overlay with `Escape`.
-4. Slow connection: no blank hero while fonts or images load.
+1. at 375, 768 and 1440 px;
+2. in light and dark mode when both exist;
+3. using only the keyboard: reach every link and button, see the focus ring,
+   dismiss overlays with `Escape`;
+4. on a slow connection: no empty hero while fonts or images load.
 
-Then run `page-review.md` as the final gate. If nothing can be rendered
-in this session, say so plainly and mark the result as unseen.
+Finish with `page-review.md`. If rendering is impossible in this session,
+say so and mark the result as unseen.
 
 ## Usage
 
@@ -85,14 +86,14 @@ product page, or a "halaman depan" for a product or service.
 |---|---|---|---|
 | product | required | what it is, for whom | none (ask) |
 | primary action | required | signup, book demo, install, contact | none (ask) |
-| sections | optional | custom list | the six-row default, trimmed |
+| sections | optional | custom list | the usual sequence, trimmed |
 | proof available | optional | quotes, logos, numbers, none | none (use placeholders) |
 | language | optional | id, en | the product's existing language |
 
-**Worked example.** Product: a bookkeeping app for small shops, action:
-"Coba gratis 14 hari". No testimonials supplied. Plan: Hero (what and for
-whom, screenshot), How it works (three real screens), Pricing (two plans as
-text), Objections (four questions the owner supplied), Closing action.
-Proof section becomes `[PLACEHOLDER: shop owner quote + permission]`. After
-building, render at 375/768/1440, both themes, keyboard only; report that
-the placeholder remains.
+**Worked example.** A bookkeeping app for small shops, action "Coba gratis
+14 hari", no testimonials supplied. Plan: hero (what and for whom, with a
+screenshot), how it works (three real screens), pricing (two plans as text),
+objections (four questions from the owner), closing action. Proof becomes
+`[PLACEHOLDER: shop owner quote + permission]`. After building, render at
+375/768/1440, both themes and keyboard only, and report that the placeholder
+is still open.

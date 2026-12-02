@@ -13,8 +13,9 @@ cite criteria by name when unsure.
 
 ## Order of work
 
-Do the cheap, high-yield passes first. Stop a pass when it fails badly and
-report; fixing comes before the next pass.
+Do the cheap, high-yield passes first. When a pass fails badly, record it and
+say so in the report; fix only what the user picks (the default is
+report-only), then continue with the remaining passes.
 
 ### 1. Automated scan (5-10 min)
 

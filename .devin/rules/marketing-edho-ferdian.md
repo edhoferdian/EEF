@@ -33,7 +33,7 @@ More references, loaded when the work names them:
 - `references/reviews-and-reputation.md` — asking for reviews honestly, replying, reusing quotes with permission.
 - `references/first-customers.md` — demand signals and local prospects, outreach drafts a person sends, 7-day plan.
 - `references/app-store-listing.md` — store listing method; limits come from the stores' live docs.
-- `references/market-and-competitor-research.md` — now ends with a win/loss review appendix.
+- `references/market-and-competitor-research.md` — its appendix covers a win/loss review of real deal outcomes.
 
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 

@@ -20,8 +20,8 @@ If it is not written down, the developer will guess. Cover:
    flagged as a gap.
 4. **Components and variants** — which existing component, which variant,
    which props; anything new named and justified.
-5. **States for every interactive element** — default, hover, focus,
-   active, disabled, loading, error, empty, success.
+5. **States for every interactive element** — resting, hover, focus,
+   pressed, disabled, loading, failed, empty, succeeded.
 6. **Content rules** — character limits, truncation, longest and shortest
    realistic data, localisation growth.
 7. **Motion** — trigger, duration, easing token, reduced-motion fallback

@@ -1,52 +1,64 @@
-# Page review — a rubric for a rendered page
+# Page review — one pass over a rendered page, ranked by cost
 
-A page-level review of a live or rendered page, as a final gate after
-building (`landing-page-recipe.md`) or as a standalone audit. It looks at
-what visitors see, not only the code. Line-by-line code review is
-`code-review-edho-ferdian`; a search-visibility audit is
-`seo-audit-edho-ferdian`; deep accessibility is `a11y-manual-pass.md` in
-`design-engineering-edho-ferdian`. This reference sits above them: one pass
-over the whole page, ranked by what costs visitors the most.
+A whole-page check for something already built or live, useful as the last
+gate after `landing-page-recipe.md` or as a stand-alone audit. It judges what
+a visitor experiences, so it works from a rendered page rather than source
+alone. Line-level code review belongs to `code-review-edho-ferdian`, search
+visibility to `seo-audit-edho-ferdian`, and thorough accessibility testing to
+`a11y-manual-pass.md` in `design-engineering-edho-ferdian`.
 
-## 1. See it for real
+## Look at the real thing
 
-Open the page in a browser or from screenshots the user gives. Check at 375,
-768 and 1440 px, in light and dark if both exist, and with the keyboard
-alone. If nothing can be rendered, say so and review the source, stating
-that the result was not seen. Never describe something as checked from
-reading code alone.
+Load the page in a browser, or use screenshots the user provides. View it
+phone-sized (375 px), tablet-sized (768 px) and desktop-sized (1440 px), in
+both colour themes if the site has them, and finally with the keyboard
+alone. If nothing can be rendered here, say that, review the source, and
+label the result as unseen. Never present something as verified from reading
+code.
 
-## 2. Rubric
+## What to inspect
 
-| Area | Look for |
-|---|---|
-| Message | Hero does not say what it is and for whom; two competing main actions; the action sits below the fold on a phone |
-| Generic look | Default gradients, glass effects everywhere, everything centred, identical feature cards, emoji as icons, empty stock imagery |
-| Consistency | Colours, fonts, spacing or radius off the tokens or `DESIGN.md`; several button styles for one job |
-| Copy | Vague claims, filler, invented testimonials or numbers, buttons that do not say what happens |
-| Layout | Sideways scroll, cramped or uneven spacing, lines over about 75 characters, broken phone navigation |
-| Accessibility | Contrast under 4.5:1 for body text, missing alt text, heading order, no visible focus, unlabeled fields, colour-only meaning |
-| Speed | Oversized images, layout shift on load, invisible text while fonts load, heavy scripts for small effects |
-| States | Forms without error and success states, empty sections, dead links |
-| Basics | Title, meta description, social preview, favicon, language attribute |
+- **Message.** Can a stranger tell what this is and who it is for? Is there
+  exactly one main action, visible without scrolling on a phone?
+- **Generic feel.** Stock gradients, glassy panels everywhere, centred
+  everything, identical feature cards, emoji standing in for icons, filler
+  illustrations.
+- **Consistency.** Colour, type, spacing and corner radius should follow the
+  tokens or `DESIGN.md`; one job should not have several button styles.
+- **Copy.** Vague boasts, filler adjectives, invented quotes or figures,
+  buttons that do not say what they do.
+- **Layout.** Sideways scrolling, uneven or cramped spacing, text lines longer
+  than about 75 characters, navigation that breaks on a phone.
+- **Accessibility.** Body-text contrast below 4.5:1, missing image
+  descriptions, jumbled heading order, invisible focus, unlabeled fields,
+  meaning carried by colour alone.
+- **Speed.** Oversized images, content jumping while loading, text hidden
+  until fonts arrive, heavy scripts for minor effects.
+- **States.** Forms lacking error or success feedback, empty or broken
+  sections, dead links.
+- **Basics.** Page title, description, social preview image, favicon,
+  language attribute.
 
-## 3. Rank findings
+## Sorting what you found
 
-- **Must fix** — blocks people, breaks accessibility, or hides what the page
-  is (no readable main action, unusable on a phone, invented proof).
-- **Should fix** — makes the page generic, inconsistent or unfinished.
-- **Nice to have** — polish.
+Three tiers, by what the problem costs visitors:
 
-Keep real problems apart from taste and label taste as taste. Each finding
-gives: where, why it matters, a concrete fix in the site's existing style.
+1. **Must fix:** people are blocked, accessibility is broken, or the page's
+   purpose is hidden (unreadable main action, unusable on a phone, made-up
+   proof).
+2. **Should fix:** the page looks generic, inconsistent or unfinished.
+3. **Nice to have:** polish.
 
-## 4. Close
+Separate genuine defects from taste and say which is which. For each item
+state its location, why it matters and a specific fix in the site's own
+style.
 
-Ask which findings to fix before changing anything. Fix the picked ones
-using the project's tokens and components; if the root cause is the system
-itself (no tokens, mixed styles), take it to `design-system-tokens.md`
-instead of patching page by page. Re-render after fixes and re-check only
-the affected rows.
+## Afterwards
+
+Ask which items to address before touching anything. Apply the chosen ones
+with the project's tokens and components. If the underlying cause is the
+system (no tokens, mixed styles), move to `design-system-tokens.md` rather
+than patching page by page. Re-render and recheck only the affected items.
 
 ## Usage
 
@@ -66,9 +78,9 @@ landing page before launch, or after a page build as its final check.
 | themes | optional | light, dark, both | both if the page has both |
 | apply | optional | report-only, fix-picked | report-only |
 
-**Worked example.** Target: a staging landing page. Rendered at three
-widths. Must fix: at 375 px the hero action is below the fold and the nav
-overflows. Should fix: three button styles for the same job; feature cards
-are identical with emoji icons. Nice: missing social preview image. User
-picks the must-fix pair; both are fixed with existing tokens, then 375 px
-is re-checked.
+**Worked example.** A staging landing page is rendered at three widths.
+Must fix: at 375 px the main action sits below the fold and the menu
+overflows. Should fix: three button styles do the same job, and the feature
+cards are identical with emoji icons. Nice to have: no social preview image.
+The user picks the first pair; both are fixed with existing tokens and 375 px
+is rechecked.
