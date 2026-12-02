@@ -125,6 +125,25 @@ If `/project-memory/` does not exist yet in this repo, create just the
 
 `references/worked-mining.md` — one capability mined into anchored WHEN/THEN requirements, invariants and uncertainties, plus a characterisation test. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it does | Parameters |
+|---|---|---|
+| "repo ini tidak ada dokumentasi, ekstrak spec-nya" | Phase 1 lists capabilities, asks which to mine | `capabilities` (required, you choose) |
+| "buat spec dari modul pembayaran saja" | mines only `payments` | `capabilities` = payments |
+| "reverse-engineer the spec for orders and user-auth" | one worker per capability, in parallel if the harness can | `capabilities` = two |
+| "BEHAVIOR_SPEC belum ada" (from `dev-kickoff`) | mines before a provisional plan | `capabilities` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `capabilities` | yes | kebab-case names from the Phase 1 list, or "all" said explicitly | none: it asks, never mines everything unasked |
+
+Reading is bounded per capability: stop at an external boundary, 3 barren
+files in a row, or 15 files; the rest is marked `deferred`. Output: one
+`project-memory/mined-specs/<capability>.md` per capability, flat
+Requirement / Invariant blocks each anchored to code, with a `Last verified`
+commit line. Worked example: `references/worked-mining.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

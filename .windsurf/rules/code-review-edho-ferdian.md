@@ -34,6 +34,28 @@ pending review, nothing posted without approval.
 
 `references/worked-review.md` — one refund-endpoint diff through all five phases: scope commands, draft findings, ground-truth checks, the Critic dropping a finding, the saved report. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "cek kode ini sebelum merge" (in a repo) | Phase 0 default: review of the change set | `scope` = diff vs base branch |
+| "review PR #42" | `[PR MODE]`, verdict first | `scope` = PR number or URL |
+| "review `src/billing/refund.ts`" | `[SINGLE FILE MODE]` | `scope` = one file; `blueprint` optional |
+| "review modul auth, ini SRS-nya" | `[MODULE MODE]` plus spec check | `scope` = module path; `blueprint` = the SRS |
+| "posting temuan ke PR" | `references/pr-posting.md` | PR number; explicit approval per draft |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `scope` | optional | file, module path, diff, PR number or URL | the diff against the base branch; whole files only if asked or no diff exists |
+| `blueprint` | optional | PRD, SRS or design doc path | none: reviews against best practice and internal consistency |
+| fix mode | automatic | `[FULL REWRITE]` under 100 lines, `[PATCH]` from 100 | chosen per file, not by you |
+| lenses | automatic | database, accessibility, RAG, MLE, healthcare, agent stack | detected from what the scope touches |
+| apply fixes | optional | yes or no | no: the report is written, files are changed only after you confirm |
+
+Output: a severity-ranked report with a Top-5 block and confidence labels,
+saved as `./<file-or-module>-code-review.md`; in PR mode it opens with a
+verdict. A full run is in `references/worked-review.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
@@ -180,32 +202,5 @@ rather than duplicated) rather than opening a sixth top-level domain.
 for deletion in Phase 3, not a finding.
 
 **Merge across domains before Phase 2, not after.** Independent domains
-routinely flag the same line for different reasons. Key the merge on the
-**normalized evidence snippet** — the offending code — not on the finding's
-title or line number, which drift between domains. A merged finding keeps the
-*strictest* severity reported for it and records every domain that raised it;
-that multi-domain agreement is itself signal, and it is lost if the duplicates
-are simply deleted. Merging here also stops Phase 2 and Phase 4 from paying to
-verify the same defect several times over.
-
-**A domain that did not run is not a domain that passed.** If a domain or an
-activated lens fails to complete — a tool missing, a file unreadable, a probe
-inconclusive — name it explicitly in the report as *not run*, and never emit a
-clean verdict while one is outstanding. The same rule applies one level down:
-a CRITICAL or HIGH finding that Phase 4 could not adjudicate stays blocking,
-tagged "could not be verified", rather than being demoted to advisory. Fail
-closed at every stage; an unexamined security domain must not read as an
-approval.
-
----
-
-## Phase 2 — Ground-truth verification
-
-This is the main reason a skill beats a paste-in prompt: **don't guess what a
-tool would say — run it.** Using whatever exists in the repo (see Phase 0 probe):
-
-- Linter / formatter (e.g. eslint, ruff, gofmt) — confirm style/quality findings.
-- Type-checker (e.g. tsc, mypy) — confirm typing findings.
-- Test suite — confirm nothing you flag is already covered or already failing.
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/code-review-edho-ferdian/SKILL.md` for complete instructions.

@@ -215,6 +215,29 @@ script path resolves).
 
 `references/inventory-scripts.md` — read-only scripts for skills, duplicates, settings, MCP, memory and disk, plus the change log and before/after proof. Read it when doing the work, not before routing.
 
+`references/worked-config-gc.md` — one scan of a cluttered `~/.claude`: ranked candidates, per-item confirmation, soft-delete, log entry and before/after.
+
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "audit setup gue" | Workflow over all nine channels | `channels` = all |
+| "kebanyakan skill, sesi lambat mulai" | Channels 1 and 9 (context cost, DAILY vs LIBRARY) | `channels` = 1, 9 |
+| "bersihin permission yang numpuk" | Channel 4, backup then verbatim log | `channels` = 4 |
+| "hook-nya kayaknya gak jalan" | `references/hook-path-audit.md`, read-only | none |
+| "lepas ECC sepenuhnya" | ECC decommissioning track, only on explicit request | `track` = ecc |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `channels` | optional | the nine in Scan channels: skills, memory, hooks, permissions, MCP, automations, project history, caches, context cost | all nine |
+| candidate cap | fixed | about 20 per run | not adjustable per item |
+| decision per item | required | `y`, `n`, `skip` | none: there is no "yes to all" |
+| `track` | optional | `ecc` decommissioning | off: only on explicit request |
+
+Output: a numbered table ranked by confidence (broken before merely old),
+one confirmation per item, soft-deleted items with an undo path, an entry in
+`~/.claude/gc_log.md`, and a closing report with a next review date.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

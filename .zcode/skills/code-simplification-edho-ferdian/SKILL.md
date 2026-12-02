@@ -69,6 +69,28 @@ in revertable steps).
 
 `references/before-after.md` — every Phase 2 pattern as before/after code in TypeScript, Python and Go, and a report row. Read it when doing the work, not before routing.
 
+`references/worked-simplify.md` — one nested function from the gate through the report, with the test command after each step.
+
+## Usage
+
+| You say | Mode or reference it loads | Parameters |
+|---|---|---|
+| "sederhanakan fungsi `applyDiscount`" | Phases 0-3 on one function | `target` = function or file |
+| "nesting-nya kebanyakan di `orders.py`" | Phase 2 guard clause / early return | `target` = file; `pattern` optional |
+| "ini over-engineered, interface-nya cuma satu implementasi" | Phase 1 over-factored direction, collapse indirection | `target` = the abstraction |
+| "mana yang dirapikan duluan?" | `references/debt-triage.md` | `target` = module or the unordered list |
+| "refactor ini, belum ada test-nya" | Phase 0 stops and asks: characterization tests, or trivial-only | `risk` decision |
+
+| Parameter | Required | Values | Default |
+|---|---|---|---|
+| `target` | required | function, file, module, or a hotspot list | none: ask if unclear |
+| `pattern` | optional | extract, guard clause, merge duplicate branches, loop to higher-order call, collapse indirection, conditional to strategy | chosen per hotspot, one at a time |
+| safety net | gate | existing tests, new characterization tests, or accepted-risk trivial changes only | existing tests; without any, the skill stops and asks |
+
+Output: the code changed one pattern at a time, with test status after each
+step, then a report of what changed, what was left alone and why, and what
+the safety net did not cover. A full run is in `references/worked-simplify.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
