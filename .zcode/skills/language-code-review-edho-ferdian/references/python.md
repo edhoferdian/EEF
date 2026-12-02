@@ -135,6 +135,86 @@ references/language-specific.md` §Python (base) — not duplicated here.
   large enough for the per-instance dict overhead to matter — not a blanket
   suggestion for every class.
 
+### HIGH — async, concurrency and resources (deepening)
+
+- **Blocking call inside `async def`**: `time.sleep`, `requests.*`, a sync
+  DB driver, `open().read()` on a large file, CPU-heavy loops. The event loop
+  stalls for every other task. Use the async equivalent, `await
+  asyncio.to_thread(...)`, or a process pool. Confirm with asyncio debug mode
+  (`PYTHONASYNCIODEBUG=1`, slow-callback warnings). **CQ-10.**
+- **Un-awaited coroutine or lost task**: calling `coro()` without `await`
+  (RuntimeWarning "never awaited"), `asyncio.create_task(...)` with no stored
+  reference (the task can be garbage-collected mid-flight) or no exception
+  handling. Prefer `asyncio.TaskGroup` (3.11+) or keep a set of tasks and add
+  a done-callback. **CQ-10.**
+- **Swallowed cancellation**: a bare `except:` or `except BaseException`
+  around an `await` also catches `asyncio.CancelledError`, so shutdown and
+  timeouts hang. Re-raise it. **CQ-10.**
+- **Threads for CPU-bound work**: `threading` or `ThreadPoolExecutor` for
+  pure-Python computation (the GIL serializes it on standard builds); use
+  `multiprocessing`/`ProcessPoolExecutor` or native code. Shared mutable state
+  across threads without a `Lock`/`queue.Queue`. **CQ-10.**
+- **`subprocess` misuse**: `shell=True` with interpolated strings, no
+  `check=True` or return-code handling, no `timeout`, reading `stdout`/
+  `stderr` from `PIPE` after `wait()` (deadlock on a full pipe; use
+  `communicate()` or `run`). **CQ-10.**
+- **`lru_cache`/`cache` on instance methods** (keeps `self` alive forever, a
+  memory leak) or on functions with unhashable or mutable arguments. Cache a
+  module-level function or use `cached_property`. **CQ-10.**
+- **Naive `datetime`**: `datetime.now()`/`utcnow()` (deprecated in 3.12) mixed
+  with aware datetimes; store and compare in UTC with
+  `datetime.now(timezone.utc)` and `zoneinfo`. **CQ-10.**
+- **Text/IO encoding assumptions**: `open()` without `encoding="utf-8"` (the
+  default is locale-dependent, which differs between Windows and Linux), CSV
+  `newline` handling. **CQ-10.**
+
+### MEDIUM — typing, data modelling and packaging (deepening)
+
+- **Dicts as records** passed through many layers; use `dataclass(slots=True,
+  frozen=True)`, `NamedTuple`, `TypedDict` for external JSON shapes, or a
+  validated model (Pydantic) at the boundary. **CQ-10.**
+- **Dataclass pitfalls**: `field(default=[])` (a `ValueError`; use
+  `default_factory`), mutating a frozen-by-convention instance, generated
+  `__eq__` while instances are also used as dict keys (needs `frozen=True`).
+  **CQ-10.**
+- **Typing gaps**: `Optional[X]` without handling `None`, `# type: ignore`
+  with no code or reason, `cast()` standing in for a check, decorators that
+  erase the wrapped signature (use `functools.wraps` and `ParamSpec`).
+  **CQ-10.**
+- **Import-time side effects**: network, DB, file or thread creation at module
+  import; circular imports patched with function-local imports and no note.
+  **CQ-10.**
+- **Generators and iterators**: returning a list where callers expect a lazy
+  iterator, consuming a generator twice (the second pass is empty), `yield`
+  inside `try/finally` relied on for cleanup without `with`/`closing`.
+  **CQ-10.**
+- **`pathlib` and `os.path` mixed**, string path joins with `+` or hard-coded
+  separators; `os.system`/`os.popen` instead of `subprocess`. **CQ-10.**
+- **Logging misuse**: f-strings inside `logger.debug(f"...")` (evaluated even
+  when disabled; use `%s` arguments), `logging.basicConfig` in library code,
+  `logger.error(e)` without `exc_info`/`logger.exception`. **CQ-10.**
+- **Packaging and environment**: no `pyproject.toml`, unpinned or unlocked
+  dependencies in an application, dev dependencies in the runtime group,
+  Python version not declared (`requires-python`), no `py.typed` for a typed
+  library. **CQ-10.**
+- **Comparison and numeric traps**: float `==` (use `math.isclose`),
+  `Decimal(float)` instead of `Decimal(str)`, banker's rounding in `round()`
+  assumed to round half up, `/` vs `//`. **CQ-10.**
+
+### Testing lens (pytest)
+
+- Fixtures with the narrowest scope that works; no test-order dependence
+  through module-level state; `monkeypatch`/`tmp_path` instead of editing real
+  env or files; `pytest.mark.parametrize` instead of a loop inside one test (a
+  loop stops at the first failure).
+- Assert exceptions with `pytest.raises(..., match=...)`; avoid `assert True`
+  tests and `try/except` that hides the assertion.
+- Mock where a name is **used**, not where it is defined; patching that
+  mirrors the implementation makes refactors fail tests.
+- Async tests carry the `pytest-asyncio`/`anyio` marker explicitly; a missing
+  marker can leave a coroutine that is never run and "passes".
+- Property tests (`hypothesis`) for parsers, serializers and invariants.
+
 ---
 
 ## False-positive traps
@@ -176,3 +256,52 @@ references/language-specific.md` §Python (base) — not duplicated here.
 - The file is actually Django or FastAPI code — apply this file's findings
   first, then layer `python-django.md` / `python-fastapi.md` on top; don't
   try to cover framework-specific ORM/DI/routing concerns from this file.
+
+
+---
+
+## Usage
+
+**When it loads.** Any `.py` file in scope. It is the base for
+`python-django.md`, `python-fastapi.md` and `python-django-celery.md`, and it
+sits beside `pytorch.md` for ML code.
+
+**Example invocations.**
+
+- ID: "review kode Python ini, cek async dan penanganan error"
+- ID: "audit script ini, kenapa memorinya naik terus?"
+- EN: "review this Python module for asyncio mistakes"
+- EN: "audit the packaging and typing setup of this library"
+
+**Parameters.**
+
+| Name | Required | Values | Default |
+|---|---|---|---|
+| `python_version` | optional | e.g. `3.9`, `3.11`, `3.12`, `3.13` (gates TaskGroup, `utcnow` and typing findings) | read from `pyproject.toml`/`.python-version` |
+| `runtime` | optional | `sync`, `asyncio`, `mixed` | detected from `async def` |
+| `scope` | optional | `diff`, path, `repo` | `diff` |
+
+**Worked example.**
+
+```python
+import requests, asyncio
+from functools import lru_cache
+
+class Fetcher:
+    @lru_cache(maxsize=None)
+    def get(self, url):
+        return requests.get(url).json()
+
+async def run(urls):
+    f = Fetcher()
+    for u in urls:
+        asyncio.create_task(handle(f.get(u)))
+```
+
+- **[HIGH, CQ-10]** `requests.get` is blocking inside an `async` flow: each
+  call freezes the event loop; use `httpx.AsyncClient` or `asyncio.to_thread`.
+- **[HIGH, CQ-10]** `create_task` results are dropped, so failures vanish and
+  tasks may be collected early; use `asyncio.TaskGroup` (3.11+).
+- **[MEDIUM, CQ-10]** `lru_cache(maxsize=None)` on a method caches `self`
+  forever and the cache is unbounded; cache a module function with a bound.
+  `ruff` (`B019`, `ASYNC210`) confirms the first and last.

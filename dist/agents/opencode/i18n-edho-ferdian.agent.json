@@ -1,0 +1,20 @@
+{
+  "agent": {
+    "i18n-edho-ferdian": {
+      "description": "Agent form of the i18n-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Multi-language apps: add a language or key, translate locale JSON, plurals, RTL, fallback, a completeness gate in CI.",
+      "mode": "subagent",
+      "prompt": "{file:prompts/agents/i18n-edho-ferdian.txt}",
+      "tools": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": true
+      },
+      "permission": {
+        "task": {
+          "*": "deny"
+        }
+      }
+    }
+  }
+}
