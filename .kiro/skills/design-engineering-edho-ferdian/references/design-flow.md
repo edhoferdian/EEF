@@ -24,6 +24,14 @@ sentence, and name what comes next. Don't recite the whole map.
 4. **Keep what you learned.** `learn-taste.md` (manual) at the end of the
    session turns design corrections into rules.
 
+## Before or around the build: judgement, behaviour, words, handoff
+
+- Is the design itself good? → `ux-critique.md` (before polishing).
+- How should a control behave: triggers, states, undo? → `interaction-model.md`.
+- Interface text: buttons, errors, empty states → `ux-writing.md`.
+- Hand a design to engineering, or compare a build to it → `design-handoff-and-qa.md`.
+- Accessibility tested by hand (keyboard, screen reader, zoom) → `a11y-manual-pass.md`.
+
 ## Upkeep on an existing codebase
 
 `motion-audit.md`, three modes:
@@ -54,3 +62,8 @@ sentence, and name what comes next. Don't recite the whole map.
 | "Coba data terburuk" | `break-ui.md` |
 | "Efek ini namanya apa?" | `motion-vocabulary.md` |
 | "Jangan ulangi kesalahan itu" | `learn-taste.md` |
+| "Kritik desain ini" / "critique this" | `ux-critique.md` |
+| "Tes aksesibilitas manual" | `a11y-manual-pass.md` |
+| "Gimana seharusnya interaksinya?" | `interaction-model.md` |
+| "Tulis teks error / empty state" | `ux-writing.md` |
+| "Handoff ke developer" / "cek sesuai desain" | `design-handoff-and-qa.md` |

@@ -62,6 +62,9 @@ skill is written for.
 | `references/vite.md` | Vite plugin ecosystem, `hotUpdate` plugin API, library-mode peer-dependency externalization, `server.warmup`, `vite --profile`, stale-chunk mitigation, monorepo `server.fs.allow`, `server.host` for containers, plus a short Turbopack (Next.js) configuration note |
 | `references/heroui.md` | HeroUI component library — when to pick it over `shadcn/ui`, provider/Tailwind setup, slot-based `classNames` composition, Server/Client Component boundary for its interactive components |
 | `references/impeccable-bridge.md` | Routing to the external `pbakaus/impeccable` design-craft tool when it's installed in the target project — detection, when to defer to it vs. this skill's own craft references, boundary with the installed `ui-ux-pro-max` skill |
+| `references/landing-page-recipe.md` | Planning a landing page as sections with one job each, no invented proof (marked placeholders), render check at 375/768/1440, both themes, keyboard |
+| `references/page-review.md` | Page-level rubric on a rendered page, findings ranked must / should / nice |
+| `references/design-system-tokens.md` | Token roles, primitives versus semantic tokens, `DESIGN.md` convention, the same-or-different rule |
 
 Load the file(s) matching what the user is building. Several can apply at
 once (e.g. a new Vite+React modal needs `motion-system.md` for its
