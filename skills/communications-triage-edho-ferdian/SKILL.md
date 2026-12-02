@@ -111,6 +111,29 @@ For every `action_required` message:
 
 `references/triage-examples.md` — real-shaped messages per tier, the triage summary, a draft and the promise tracker. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it does or loads | Parameters it uses |
+|---|---|---|
+| "triase 40 email ini" (pasted) | four-tier classifier, summary per tier | `messages` (required), `calendar source` (optional) |
+| "balas pesan ini, aku setuju tapi minta mundur sehari" | draft for an `action_required` message, never sent | `message` (required), `intent` (required), `tone context` (optional) |
+| "ada bentrok jadwal dari undangan ini?" | `meeting_info`: reconcile against the calendar, no free-text reply | `invite` (required), `calendar source` |
+| "cek inbox Gmail saya" | `references/channel-operations.md` once a real mail surface is named | `account or thread` (required) |
+| "rapikan folder Drive proyek" / "cek bentrok kalender" | `references/workspace-ops.md` | `file or calendar` (required) |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `messages` / `message` | yes | text pasted in chat, or a named mail or DM surface | none; nothing is fetched on its own |
+| `intent` | for a draft | what you want the reply to say or decide | ask |
+| `tone context` | no | your notes on the person, earlier messages | neutral and professional, and it says so |
+| `calendar source` | no | a connected calendar, or your own statement of your schedule | none; raw scheduling info is shown, availability is not guessed |
+
+Tiers are fixed: `skip`, `info_only`, `meeting_info`, `action_required`;
+a doubtful message goes to the tier that needs more attention. Output is a
+triage summary with counts per tier, then drafts with `[VERIFY: ...]`
+markers, each waiting for your yes. Nothing is sent. A worked run is in
+`references/triage-examples.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

@@ -82,6 +82,32 @@ after you route. For a vague "the motion feels off", ask whether it is
 - **Extend the project's tokens** (curves, durations, spacing). A second,
   parallel set is a defect.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "animasikan dropdown ini" | `motion-foundations.md` (+ `motion-recipes.md`) | `target` (required), `frequency tier` (inferred) |
+| "animasinya patah-patah di HP" | `animation-performance.md` | `target` (required), `device` (optional) |
+| "kasih beberapa versi kartu harga" | `prototype-variants.md` (manual) | `target` (required), `count` (default 3, 2–5) |
+| "coba data terburuk di tabel ini" | `break-ui.md` | `target` (required), `widths` (default ≈320 px and wide, light and dark) |
+| "review animasinya" / "kebanyakan animasi" | `motion-review.md` / `motion-audit.md` (Improve, Find, Remove) | `scope` (diff or files), `mode` (asked when unclear) |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `target` | yes | one component, screen or surface | none |
+| `count` | no | 2–5 variants | 3 |
+| `mode` (motion audit) | asked if unclear | `improve` / `find` / `remove` | none; the skill asks bad, missing or too much |
+| `plan output` (improve) | no | a path the user names | `plans/motion-audit.md` |
+
+Manual references (variants, review, learn-taste, ux-critique, handoff) run
+only when you ask for them by name or pick one after routing. Output is
+code or a ranked list of findings with `file:line` and the exact value to
+use.
+
+## Worked examples
+
+`references/worked-motion-fix.md` — a janky dropdown on a phone: route, decide, fix with the project's tokens, verify, report. Read it when doing the work, not before routing.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

@@ -19,9 +19,33 @@ rusak. Skill ini mengaudit itu secara sistematis, bukan menebak-nebak.
 
 ## Worked examples
 
+`references/worked-seo-audit.md` — a Next.js site that vanished from Google after a release: scope, evidence, ranked findings, fix, re-check. Read it when doing the work, not before routing.
+
 `references/fix-recipes.md` — curl checks that prove a finding, and Next.js/HTML fixes for metadata, sitemap, robots, JSON-LD, hreflang, redirects. Read it when doing the work, not before routing.
 
 `references/information-architecture.md` — one job per page, findable key messages, internal linking and URL structure audit. `references/site-migration.md` — URL inventory, redirect map, launch checks and a two-week watch when a site moves.
+
+## Usage
+
+| You say | What it loads | Parameters it uses |
+|---|---|---|
+| "kenapa situs saya tidak muncul di Google?" | Phases 0–4 with `technical-seo-checklist.md` | `target` (repo or live URL), `scope` |
+| "audit SEO halaman produk ini" | single-page audit | `target` (one page), `scope` = page |
+| "Audit the whole site's indexing, sample page types" | full-site audit, sampled | `target`, `scope` = site |
+| "rencanakan migrasi domain tanpa turun ranking" | `references/site-migration.md` | see its own `## Usage` |
+| "struktur menu bingung, halaman saling bersaing" | `references/information-architecture.md` | see its own `## Usage` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `target` | yes | repo path (preferred), live URL, or both | none; with neither, the skill says so and does not simulate an audit |
+| `scope` | no | one page, or the whole site | whole site, sampled by page type (home, listing, detail, article) |
+| `exhaustive` | no | ask for every URL to be covered | off |
+| data you have | no | Search Console or a rank tracker | none; findings that need it are marked low confidence |
+
+Output is a report saved as `./seo-audit-<scope>.md`: findings ranked
+Critical, High, Medium, Low, each with location, fix and a confidence
+label, then the fix-priority list, reflection notes and what was not
+checked. A worked run is in `references/worked-seo-audit.md`.
 
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
@@ -201,27 +225,5 @@ Then:
 2. **Reflection Notes** block (Phase 3 output).
 3. **What wasn't checked** — from the Phase 0 scope note (e.g. "Search
    Console data not available — cannibalization findings are inference-only,
-   confirm with query-level data before acting").
-4. Save the report to the repo, e.g. `./seo-audit-<scope>.md`, and tell the
-   user the path — same convention as `code-review-edho-ferdian`.
 
----
-
-## Global rules
-
-1. **Detect, then check.** Read real files/responses before writing any
-   finding.
-2. **Evidence or it's not a finding.** Exact file, URL, or response excerpt,
-   every time.
-3. **Use the indexing-impact ladder**, not a generic severity scale.
-4. **Don't duplicate performance-audit-edho-ferdian.** Cite Core Web Vitals
-   as a signal; hand off deep performance work.
-5. **No folklore, no manipulative patterns.** Every recommendation ties to
-   this site's actual structure.
-6. **Reflection gate is mandatory** before the report is finalized.
-7. **Language routing** as defined above.
-8. **Save the report file** at the end.
-
-This skill keeps SKILL.md focused on the workflow and pushes the full
-checklist into `references/technical-seo-checklist.md` — read that file at
-Phase 1 rather than trying to hold it all in the workflow doc.
+> **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/seo-audit-edho-ferdian/SKILL.md` for complete instructions.

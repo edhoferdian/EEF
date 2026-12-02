@@ -106,6 +106,31 @@ apply regardless of which reference file is active:
 
 `references/worked-troubleshoot.md` — "internet lambat" diagnosed layer by layer (link, loss, bufferbloat, DNS) with commands, then one change with rollback. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Mode it loads | Parameters it uses |
+|---|---|---|
+| "cek config router ini sebelum aku push" (pasted) | Config review: `config-review.md` | `config` (required), `device vendor` (optional) |
+| "rancang VLAN untuk kantor 2 lantai" | Design: `design-principles.md` | `site type`, `devices`, `requirements` |
+| "internet lambat, DNS sering gagal" | Troubleshooting: `troubleshooting-methodology.md` | `symptom` (required), `read-only access` (optional) |
+| "push perubahan ini ke 40 switch lewat SSH" | Device operations: `device-command-and-change-window.md` + `automation-and-preflight.md` | `devices`, `change`, `change window`, `config-change flag` |
+| "mau bikin homelab, WireGuard dan Pi-hole" | Homelab build: `homelab-planning.md` + `remote-access-and-local-dns.md` | `hardware`, `goals` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `symptom` | for troubleshooting | what fails, since when, for whom | ask |
+| `config` | for review | pasted config or proposed change | none |
+| `devices` | for device operations | the target list | none |
+| config-changing path | for device operations | an explicit operator flag, a backup and a rollback plan | off; collection is read-only and needs no flag |
+| `persist to startup` | no | a separate, later, approved step | never part of the first push |
+
+The mode is stated before the reference loads. Cisco IOS and IOS-XE get
+concrete syntax; other vendors get concepts only. Output is a verdict
+(PASS, WARNING or BLOCK) for a review, a layered diagnosis for a symptom,
+or a change plan with window, backup and rollback. Review, design and
+troubleshooting never apply configuration. A worked run is in
+`references/worked-troubleshoot.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

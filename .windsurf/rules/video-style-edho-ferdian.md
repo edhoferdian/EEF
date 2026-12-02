@@ -84,7 +84,32 @@ effect. Full contract: `skill-authoring-edho-ferdian` §10.
 
 ## Worked examples
 
+`references/worked-style-pack.md` — a 10 s clip from a pack: dry run first, takes not shots, grade, cut, numeric check, handoff. Read it when doing the work, not before routing.
+
 `references/code-recipes.md` — PySceneDetect, OpenCV Lab statistics, baking a .cube LUT, ffmpeg grading/cutting/overlays, numeric verification, OTIO handoff. Read it when doing the work, not before routing.
+
+## Usage
+
+| You say | What it loads | Parameters it uses |
+|---|---|---|
+| "ukur gaya warna dari footage referensi ini" | `distillation.md` | `references` (required), `genre` (required) |
+| "bikin video 10 detik dengan look dari pack tadi" | `application.md` | `brief` (required), `pack` (required), `run` (dry or live) |
+| "color grade klip ini sesuai pack, tanpa generate baru" | `application.md` §3–6, no provider calls | `takes` (required), `pack` |
+| "video promo 40 detik dari screenshot aplikasi" | `promo-from-product.md` | see its own `## Usage` |
+| "buat shot card dari karya saya" | `shot-cards.md` | see its own `## Usage` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `references` | yes (distill) | reference footage the user may use | none; rights are confirmed first |
+| `genre` | yes | one name per look | none; one genre, one pack |
+| `brief` | yes (apply) | what happens, how long | none; ask |
+| `pack` | yes (apply) | a `stylepacks/<genre>/` folder | none |
+| `run` | yes | `dry` or `live` | `dry`; live needs your explicit go-ahead |
+| `takes` | no | already generated clips | generated only on a live run |
+
+Output is a style pack, or a graded cut with an editable timeline beside
+the MP4 and a numeric check against the pack's targets. A worked run is
+in `references/worked-style-pack.md`.
 
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 

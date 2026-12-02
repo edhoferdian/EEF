@@ -84,6 +84,29 @@ effect — a cosmetic diff in legal text still needs review. Full contract:
 
 `references/worked-agreement.md` — JSON spec per counterparty, a renderer that refuses missing values, Schedule A amendments, and an e-sign envelope kept as a draft. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it loads | Parameters it uses |
+|---|---|---|
+| "bikin NDA dari template untuk 5 partner" | `agreement-drafting.md`, `scripts/build-agreement.js` | `template`, one `spec.json` per counterparty, `out-dir` |
+| "tambah deal baru di Schedule A untuk Acme" | `agreement-drafting.md` Schedule A procedure | `counterparty`, `schedule row`, authority confirmation |
+| "siapkan envelope e-sign, jangan dikirim" | `esign-field-placement.md` | `document`, `recipients` (in signing order), `composer session` |
+| "Build the master agreement as Markdown only" | build step with `--markdown-only` | `template`, `spec`, `out-dir` |
+| "jadwal tanda tangan jadi satu draft gabungan" | consolidated internal draft view | `executed agreement`, `schedule rows` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `template` | yes | counsel-approved Markdown template with bracketed placeholders | none; the skill does not write clauses |
+| `spec` | yes, one per counterparty | JSON as in `references/spec.example.json` (legal name, role, signer, schedule) | a missing value stops the build |
+| `out-dir` | yes | a folder for generated output, kept out of version control | none |
+| `--markdown-only` | no | skip the `.docx` conversion | off; `.docx` needs pandoc, and a failed conversion exits 1 |
+| `recipients` | for e-sign | name, email and signing order per signer | none; asked |
+
+Output is a `<file> MASTER.md` with a DRAFT banner (and a `.docx` unless
+skipped) or an e-sign envelope saved as a draft with an evidence
+screenshot. Not legal advice, and nothing is signed or sent without your
+bound instruction. A worked run is in `references/worked-agreement.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
