@@ -35,6 +35,29 @@ More references, loaded when the work names them:
 - `references/app-store-listing.md` — store listing method; limits come from the stores' live docs.
 - `references/market-and-competitor-research.md` — its appendix covers a win/loss review of real deal outcomes.
 
+## Usage
+
+| You say | Path or reference it loads | Parameters it uses |
+|---|---|---|
+| "bantu launch tool CLI saya minggu depan" | full campaign: Steps 1–4, `worked-launch.md` as the model | `product` (required), `audience`, `languages` |
+| "tulis copy landing page untuk app ini" | single deliverable: Step 1 only if no positioning yet, then Steps 3–4 | `deliverable` (required), `product`, `audience` |
+| "cek copy email ini sebelum aku kirim" | copy review only: Step 4 | `copy` (required) |
+| "bikin brand voice dari README dan postingan lama" | voice only: Step 2 | `source material` (required; interview only if none exists) |
+| "berapa harga yang pas?" / "optimasi listing Play Store" | `pricing-and-offers.md` / `app-store-listing.md` | see each file's own `## Usage` where it has one |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `path` | no | full campaign, single deliverable, copy review only, voice only | decided in Step 0 and stated in one line |
+| `product` | yes, unless positioning already exists in the repo or chat | what it does and for whom | ask |
+| `audience` | no | who it is for, in their own words | derived from user feedback or issues if you have them |
+| `deliverable` | for the single path | landing page, email, social posts, long-form, ad variants | none |
+| `source material` | for voice | README, past posts, docs, messages | none; with no source at all, `positioning-interview.md` runs |
+| `copy language` | no | the audience's language | strategy and explanation in Indonesian, copy in the audience's language |
+
+Output is a one-line path statement, the positioning statement, a voice
+profile and the copy itself, then Reflection Notes from the review gate if
+anything was rewritten. It never invents social proof or numbers.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
@@ -198,24 +221,5 @@ Before delivering any copy, check it against this table:
 - copy that would work unchanged for any other product in the category
 
 Emit a short **Reflection Notes** line if you dropped or rewrote anything
-during this gate, mirroring the reflection habit `code-review-edho-ferdian`
-and `seo-audit-edho-ferdian` use — it makes the review auditable instead of
-a silent pass/fail.
 
----
-
-## Global rules
-
-1. **Scope to a solo developer's execution capacity.** No agency-scale
-   deliverables unless explicitly asked.
-2. **Positioning before copy.** Never write copy for a product with no
-   locked positioning statement.
-3. **Real source material for voice**, not invented adjectives.
-4. **Honesty over hype.** No fabricated social proof, no overpromising a
-   solo project can't back up.
-5. **Copy review gate is mandatory** before delivering any copy.
-6. **Language routing** as defined above — strategy in Indonesian, copy in
-   the audience's language.
-7. This skill deliberately keeps SKILL.md focused on workflow; the
-   reusable templates and the full voice-extraction method live in
-   `references/`.
+> **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/marketing-edho-ferdian/SKILL.md` for complete instructions.

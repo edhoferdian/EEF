@@ -110,6 +110,29 @@ effect. Full contract: `skill-authoring-edho-ferdian` §10.
 
 `references/worked-exchange.md` — a supplier price thread: classify, acknowledge, escalate with internal context, leak-checked draft, hashed approval in the ledger. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | What it loads | Parameters it uses |
+|---|---|---|
+| "bot kita ada di grup supplier, jawab apa yang boleh?" | `channel-discipline.md`, `channel-policy.example.yaml` | `channel` (required), `counterparty` (required), `policy` |
+| "supplier minta konfirmasi harga baru, gimana balasnya?" | `approval-loop.md`: file the draft, wait for approval | `draft` (required), `destination` (required), `approver` |
+| "pasang gerbang approval di bot WhatsApp ini" | `approval-ledger.sql`, `approval-loop.md` | `runtime` (required), `ledger store` |
+| "Audit this bot for leaks to customers" | `channel-discipline.md` leakage checks, `strict-prompt.md` | `bot code or config` (required) |
+| "pastikan pesan duplikat nggak terkirim kalau timeout" | `approval-loop.md` claim state machine | `delivery path` (required) |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `channel` and `counterparty` | yes | an authenticated adapter identity, not a label or display name | unknown or malformed identity is treated as external |
+| `participation` | per message | explicit mention, direct reply, recognised command, one-to-one human DM | no answer; the message is muted before any model call |
+| `output class` | per message | routine non-commitment, or draft-only (prices, legal language, public posts, unverified claims, specs) | draft-only when in doubt |
+| `approver` | for filed drafts | named operators in the policy file | none; nobody approves by implication |
+| `ledger` | optional | the SQLite schema in `approval-ledger.sql`, or the runtime's own equivalent | the reference schema |
+
+Output is a decision per message (responded, muted, deferred, filed,
+delivered or unknown) plus, for filed drafts, the exact text, its hash and
+destination waiting for an operator. Silence is a valid result. A worked
+run is in `references/worked-exchange.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

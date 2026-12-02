@@ -22,6 +22,30 @@ run Mode C on the source, then this pipeline on the fork.
 
 `references/worked-release.md` — a private repo made public: secret sweeps and history purge, the independent audit verdict, and the packaged community files. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Phase it runs | Parameters it uses |
+|---|---|---|
+| "siapkan repo ini untuk dibuka ke publik" | Phase 1 → 2 → 3, in that order | `source path`, `target dir`, `license`, `existing GitHub repo` |
+| "pastikan tidak ada secret atau nama internal yang bocor" | Phase 1 (`fork-prep.md`), then Phase 2 | `source path`, `target dir` |
+| "audit sanitasi independen untuk staging copy ini" | Phase 2 only (`sanitize-audit.md`) | `target dir` (required) |
+| "bikin README, LICENSE, dan CONTRIBUTING" | Phase 3 only, and only after a PASS | `target dir`, `license` |
+| "audit sebelum production" | not this skill: `security-review-edho-ferdian` Mode C | none |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `source path` | yes | the private project | none; confirmed in step 1 |
+| `target dir` | yes | a separate staging folder; it never sanitizes in place | none |
+| `license` | yes | the license you choose | none; never defaulted silently |
+| `existing GitHub repo` | no | yes or no | asked; it decides whether issue templates are created |
+| warning decision | on PASS-WITH-WARNINGS | `lanjut dengan status ini` or `perbaiki dulu` | none; Phase 3 waits for it |
+
+The verdict is PASS, FAIL or PASS-WITH-WARNINGS. FAIL stops before
+Phase 3 and goes back to Phase 1, then Phase 2 runs again in full. Output
+is `FORK_REPORT.md`, `SANITIZATION_REPORT.md` and the packaged files, with
+a summary in Bahasa Indonesia. A worked run is in
+`references/worked-release.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool

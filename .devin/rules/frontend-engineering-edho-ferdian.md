@@ -116,6 +116,27 @@ effect of adding a feature. Full contract: `skill-authoring-edho-ferdian`
 
 `references/feature-walkthrough.md` — an orders page in Next.js App Router: server data, URL filters, Suspense, server action with optimistic UI, error/empty states, tests. Read it when doing the work, not before routing.
 
+## Usage
+
+| You say | Reference it loads | Parameters it uses |
+|---|---|---|
+| "bikin halaman daftar order dengan filter" | `react.md` (state location, data fetching, Server/Client split) | `target` (required), `stack` (detected) |
+| "bikin modal dengan animasi dan focus trap" | `motion-system.md` + `composition-and-ux.md` + `accessible-authoring.md` | `target` (required) |
+| "Build a landing page for our CLI" | `landing-page-recipe.md` | see its own `## Usage` |
+| "setup vite.config untuk monorepo" | `vite.md` | `project` (required) |
+| "cek halaman ini sebelum rilis" | `page-review.md` | see its own `## Usage` |
+
+| Parameter | Required | Allowed values | Default |
+|---|---|---|---|
+| `target` | yes | a component, page or feature that does not exist yet | none; a review of existing code goes to `code-review-edho-ferdian` |
+| `stack` | no | React, Next.js App Router, Vite, HeroUI | read from the repo, not asked |
+| `design direction` | no | a brief, an existing `DESIGN.md`, or none | `design-direction.md` proposes one |
+
+Several references can apply at once and are loaded together. Output is
+code that follows the references, with no findings list or severities
+(this skill authors; it does not review). A worked run is in
+`references/feature-walkthrough.md`.
+
 ## Hands off to (fixed — see skill-authoring-edho-ferdian §11)
 
 When the work reaches one of these, load that skill with the Skill tool
