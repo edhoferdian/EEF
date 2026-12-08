@@ -1,6 +1,6 @@
 ---
 name: product-tracking-edho-ferdian
-description: Agent form of the product-tracking-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Product analytics tracking: model the product, audit existing events, design a tracking plan, implement it.
+description: "Agent form of the product-tracking-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Product analytics tracking: model the product, audit existing events, design a tracking plan, implement it."
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - product-tracking-edho-ferdian

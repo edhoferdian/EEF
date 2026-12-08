@@ -1,6 +1,6 @@
 ---
 name: security-patch-verifier-edho-ferdian
-description: Independent verifier for one staged security patch from security-review-edho-ferdian's patch-from-finding flow: reviews the staged diff against the finding, runs the project's tests in the scratch copy, and states the three confidence claims. Default is reject.
+description: "Independent verifier for one staged security patch from security-review-edho-ferdian's patch-from-finding flow: reviews the staged diff against the finding, runs the project's tests in the scratch copy, and states the three confidence claims. Default is reject."
 tools: Read, Grep, Glob, Bash, Skill
 skills:
   - security-review-edho-ferdian

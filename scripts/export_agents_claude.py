@@ -18,6 +18,7 @@ Usage:
     python scripts/export_agents_claude.py --check     # exit 1 if stale
 """
 import argparse
+import json
 import sys
 
 from lib_agents import REPO_ROOT, Agent, load_agents, load_profiles, resolve_model
@@ -66,7 +67,8 @@ def agent_md_content(agent: Agent, profiles: dict) -> str:
     frontmatter = (
         "---\n"
         f"name: {agent.name}\n"
-        f"description: {agent.description}\n"
+        # Quoted: a bare ": " is invalid YAML and claude.ai rejects the plugin.
+        f"description: {json.dumps(agent.description, ensure_ascii=False)}\n"
         f"tools: {claude_tools(agent)}\n"
         + (f"skills:\n{skills_yaml}" if agent.skills else "")
         + f"model: {model}\n"

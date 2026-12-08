@@ -1,6 +1,6 @@
 ---
 name: ux-discovery-edho-ferdian
-description: Agent form of the ux-discovery-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. UX research and discovery: pick a method, plan interviews and usability tests, synthesize findings, map journeys, frame opportunities.
+description: "Agent form of the ux-discovery-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. UX research and discovery: pick a method, plan interviews and usability tests, synthesize findings, map journeys, frame opportunities."
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - ux-discovery-edho-ferdian

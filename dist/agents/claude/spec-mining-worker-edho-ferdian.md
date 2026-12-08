@@ -1,6 +1,6 @@
 ---
 name: spec-mining-worker-edho-ferdian
-description: Phases 2-3 (mine, then emit) of spec-mining-edho-ferdian for a single capability, split out as a parallel delegate — one worker per capability the user selected in Phase 1, since each capability reads different modules and writes its own independent output file. Delegate one of these per selected capability (in parallel, not sequentially) once Phase 1 has grouped the codebase and the user has picked which capabilities to mine. On a harness without sub-agent delegation, mine each capability inline instead, per spec-mining-edho-ferdian's own instructions.
+description: "Phases 2-3 (mine, then emit) of spec-mining-edho-ferdian for a single capability, split out as a parallel delegate — one worker per capability the user selected in Phase 1, since each capability reads different modules and writes its own independent output file. Delegate one of these per selected capability (in parallel, not sequentially) once Phase 1 has grouped the codebase and the user has picked which capabilities to mine. On a harness without sub-agent delegation, mine each capability inline instead, per spec-mining-edho-ferdian's own instructions."
 tools: Read, Grep, Glob, Bash, Write, Skill
 skills:
   - spec-mining-edho-ferdian

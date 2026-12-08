@@ -6,6 +6,7 @@ input; these pin the behaviour that produces it.
 Run: python -m unittest discover -s tests -p "test_*.py"
 """
 import datetime
+import json
 import re
 import sys
 import tempfile
@@ -16,7 +17,9 @@ from unittest import mock
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+import export_agents_claude  # noqa: E402
 import generate_changelog  # noqa: E402
+import lib_agents  # noqa: E402
 import lib_skills  # noqa: E402
 import regen_all  # noqa: E402
 import sync_metadata  # noqa: E402
@@ -228,6 +231,19 @@ class HostCompat(unittest.TestCase):
         errors = []
         validate_skills.check_host_compat(errors)
         self.assertEqual(errors, [])
+
+
+class ClaudeAgentFrontmatter(unittest.TestCase):
+    def test_description_is_a_quoted_yaml_string(self):
+        # Unquoted, a ": " inside a description is invalid YAML: Claude Code
+        # tolerates it, claude.ai rejects the whole plugin. A JSON string is
+        # also a YAML double-quoted scalar.
+        profiles = lib_agents.load_profiles()
+        for agent in lib_agents.load_agents():
+            text = export_agents_claude.agent_md_content(agent, profiles)
+            value = re.search(r"^description: (.*)$", text, re.MULTILINE).group(1)
+            self.assertTrue(value.startswith('"'), agent.name)
+            self.assertEqual(json.loads(value), agent.description, agent.name)
 
 
 class RegenAllList(unittest.TestCase):

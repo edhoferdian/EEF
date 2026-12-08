@@ -1,6 +1,6 @@
 ---
 name: gan-generator-edho-ferdian
-description: The Generate phase of gan-harness-edho-ferdian's Plan → Generate → Evaluate loop, split out as its own delegate. Delegate here once Plan has produced a spec/rubric — this agent builds or iterates the live app for one round, then hands off to gan-evaluator-edho-ferdian. On a harness without sub-agent delegation, run this phase inline instead per gan-harness-edho-ferdian's own instructions.
+description: "The Generate phase of gan-harness-edho-ferdian's Plan → Generate → Evaluate loop, split out as its own delegate. Delegate here once Plan has produced a spec/rubric — this agent builds or iterates the live app for one round, then hands off to gan-evaluator-edho-ferdian. On a harness without sub-agent delegation, run this phase inline instead per gan-harness-edho-ferdian's own instructions."
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - gan-harness-edho-ferdian

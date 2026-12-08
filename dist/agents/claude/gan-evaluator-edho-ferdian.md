@@ -1,6 +1,6 @@
 ---
 name: gan-evaluator-edho-ferdian
-description: The Evaluate phase of gan-harness-edho-ferdian's Plan → Generate → Evaluate loop, split out as its own delegate specifically so it never inherits the Generator's reasoning about its own work. Delegate here after each Generate round to drive the live app, score it against the rubric, and write honest feedback. On a harness without sub-agent delegation, run this phase inline instead per gan-harness-edho-ferdian's own instructions — note in the feedback file that isolation wasn't available, same honesty rule as the evaluation-mode field.
+description: "The Evaluate phase of gan-harness-edho-ferdian's Plan → Generate → Evaluate loop, split out as its own delegate specifically so it never inherits the Generator's reasoning about its own work. Delegate here after each Generate round to drive the live app, score it against the rubric, and write honest feedback. On a harness without sub-agent delegation, run this phase inline instead per gan-harness-edho-ferdian's own instructions — note in the feedback file that isolation wasn't available, same honesty rule as the evaluation-mode field."
 tools: Read, Grep, Glob, Bash, Write, Skill
 skills:
   - gan-harness-edho-ferdian
