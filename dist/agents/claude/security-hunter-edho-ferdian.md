@@ -1,6 +1,6 @@
 ---
 name: security-hunter-edho-ferdian
-description: Hunts only its assigned Mode C coverage-ledger units (one high-risk subsystem group of security-review-edho-ferdian's full audit) and returns one JSON result per unit; never judges its own candidates. Delegate only when Mode C's agent plan calls for hunters.
+description: "Hunts only its assigned Mode C coverage-ledger units (one high-risk subsystem group of security-review-edho-ferdian's full audit) and returns one JSON result per unit; never judges its own candidates. Delegate only when Mode C's agent plan calls for hunters."
 tools: Read, Grep, Glob, Bash, Skill
 skills:
   - security-review-edho-ferdian

@@ -1,6 +1,6 @@
 ---
 name: i18n-edho-ferdian
-description: Agent form of the i18n-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Multi-language apps: add a language or key, translate locale JSON, plurals, RTL, fallback, a completeness gate in CI.
+description: "Agent form of the i18n-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Multi-language apps: add a language or key, translate locale JSON, plurals, RTL, fallback, a completeness gate in CI."
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - i18n-edho-ferdian

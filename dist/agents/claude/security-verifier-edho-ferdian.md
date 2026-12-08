@@ -1,6 +1,6 @@
 ---
 name: security-verifier-edho-ferdian
-description: Independent verifier for security-review-edho-ferdian's Mode C full audit: gets candidate records and the source, never the hunter's reasoning, tries to refute each one, and returns confirmed, needs_validation or rejected as schema-shaped JSON. Also runs the post-fix re-check.
+description: "Independent verifier for security-review-edho-ferdian's Mode C full audit: gets candidate records and the source, never the hunter's reasoning, tries to refute each one, and returns confirmed, needs_validation or rejected as schema-shaped JSON. Also runs the post-fix re-check."
 tools: Read, Grep, Glob, Bash, Skill
 skills:
   - security-review-edho-ferdian

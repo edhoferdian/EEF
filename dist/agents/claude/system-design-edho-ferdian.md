@@ -1,6 +1,6 @@
 ---
 name: system-design-edho-ferdian
-description: Agent form of the system-design-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Mid-project architectural decision-making — Architecture Decision Records (ADRs), structured trade-off analysis, non-functional-requirements review, and scaling-tier planning for an existing system.
+description: "Agent form of the system-design-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Mid-project architectural decision-making — Architecture Decision Records (ADRs), structured trade-off analysis, non-functional-requirements review, and scaling-tier planning for an existing system."
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - system-design-edho-ferdian

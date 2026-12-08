@@ -1,6 +1,6 @@
 ---
 name: seo-audit-edho-ferdian
-description: Agent form of the seo-audit-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Technical + on-page SEO audit workflow — crawl/gather site signals, check them against a real technical-SEO checklist (crawlability, indexability, structured data, meta tags, sitemap/robots.txt….
+description: "Agent form of the seo-audit-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Technical + on-page SEO audit workflow — crawl/gather site signals, check them against a real technical-SEO checklist (crawlability, indexability, structured data, meta tags, sitemap/robots.txt…."
 tools: Read, Grep, Glob, Bash, WebFetch, Write, Edit, Agent, Skill
 skills:
   - seo-audit-edho-ferdian

@@ -1,6 +1,6 @@
 ---
 name: design-engineering-edho-ferdian
-description: Agent form of the design-engineering-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Make UI feel right: animation and transitions, gestures and sheets, Expo motion, interaction polish, mobile-web feel, worst-case data tests, design variants, library picks, Swift.
+description: "Agent form of the design-engineering-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Make UI feel right: animation and transitions, gestures and sheets, Expo motion, interaction polish, mobile-web feel, worst-case data tests, design variants, library picks, Swift."
 tools: Read, Grep, Glob, Bash, Write, Edit, Skill
 skills:
   - design-engineering-edho-ferdian

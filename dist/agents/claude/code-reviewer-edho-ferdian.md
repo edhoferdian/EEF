@@ -1,6 +1,6 @@
 ---
 name: code-reviewer-edho-ferdian
-description: Senior-engineer code review specialist — Code Quality, Security, Performance, Blueprint/Spec Consistency, and Test Quality. Delegate to this agent whenever code was just written or modified and needs review before merge, or when the user explicitly asks for a review/audit.
+description: "Senior-engineer code review specialist — Code Quality, Security, Performance, Blueprint/Spec Consistency, and Test Quality. Delegate to this agent whenever code was just written or modified and needs review before merge, or when the user explicitly asks for a review/audit."
 tools: Read, Grep, Glob, Bash, Agent, Skill
 skills:
   - code-review-edho-ferdian
