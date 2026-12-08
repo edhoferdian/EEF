@@ -246,6 +246,15 @@ class ClaudeAgentFrontmatter(unittest.TestCase):
             self.assertEqual(json.loads(value), agent.description, agent.name)
 
 
+class MarketplaceSource(unittest.TestCase):
+    def test_relative_sources_start_with_dot_slash(self):
+        # Claude Code accepts "."; claude.ai reads it as an external source
+        # and rejects the plugin.
+        path = SCRIPTS.parent / ".claude-plugin" / "marketplace.json"
+        for plugin in json.loads(path.read_text(encoding="utf-8"))["plugins"]:
+            self.assertTrue(plugin["source"].startswith("./"), plugin["name"])
+
+
 class RegenAllList(unittest.TestCase):
     def test_every_listed_generator_exists_and_has_check(self):
         for name in regen_all.GENERATORS:
