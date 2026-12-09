@@ -42,7 +42,7 @@ existing files is a plan written as if the codebase were imaginary.
 ## Step 2 — Task breakdown
 
 Break the work into tasks small enough to run through one PLAN → TEST →
-IMPLEMENT → REVIEW → VERIFY → REMEMBER cycle each. For each task:
+IMPLEMENT → REVIEW → VERIFY → REMEMBER → IMPROVE cycle each. For each task:
 
 - A clear, specific action (not "build the auth system" — "add POST
   `/api/login` route with email+password validation").

@@ -32,7 +32,7 @@ Never "continue the project".
 
 ## F. WORKING RULES FOR THE EXECUTING AI
 - One task at a time, in plan order, through PLAN → TEST → IMPLEMENT →
-  REVIEW → VERIFY → REMEMBER.
+  REVIEW → VERIFY → REMEMBER → IMPROVE.
 - Test before implementation, or a stated reason why not.
 - Verification means real tool output. No tool output, no "done".
 - Follow conventions in §B.3 exactly.
