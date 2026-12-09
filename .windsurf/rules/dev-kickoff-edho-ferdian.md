@@ -69,6 +69,13 @@ PLAN → TEST → IMPLEMENT → REVIEW → VERIFY → REMEMBER → IMPROVE
 
   The `skill-guard` hook names the owner skill on the first edit of such
   a file when it isn't loaded yet; treat that note as this rule firing.
+
+  **Last step, SIMPLIFY:** once GREEN is committed, check the task's own
+  diff for an over-long function, deep nesting, duplication or a
+  single-caller abstraction. Mandatory check, conditional change: a trigger
+  loads `code-simplification-edho-ferdian`; none → "checked, nothing
+  applied" in the Reflection block. Details and limits:
+  `references/execution-loop.md`.
 - **REVIEW** — the reviewer must not reuse the implementer's reasoning:
   delegate to the `code-reviewer-edho-ferdian` agent where the harness can
   delegate, else run `code-review-edho-ferdian` directly; add
@@ -197,16 +204,5 @@ Phase 1  Project Decision Register (PDR)             → references/intake-valid
 Phase 2  Context Pack + agent roster + memory files  → references/context-pack-memory.md
                                                       references/agent-harness.md
 Phase 3  Execution loop, per task                    → references/execution-loop.md
-Phase 4  Snapshot & recovery (continuous)            → references/execution-loop.md
-```
-
----
-
-## Phase 0 — Intake, role mapping & cross-document validation
-
-**Done criteria:** intake matrix shown · both mandatory roles covered ·
-≥4 consistency axes checked · zero undecided BLOCKERs.
-
-**Document-agnostic** — never require specific filenames. Classify whatever
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/dev-kickoff-edho-ferdian/SKILL.md` for complete instructions.

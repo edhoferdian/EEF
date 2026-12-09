@@ -77,6 +77,13 @@ PLAN → TEST → IMPLEMENT → REVIEW → VERIFY → REMEMBER → IMPROVE
 
   The `skill-guard` hook names the owner skill on the first edit of such
   a file when it isn't loaded yet; treat that note as this rule firing.
+
+  **Last step, SIMPLIFY:** once GREEN is committed, check the task's own
+  diff for an over-long function, deep nesting, duplication or a
+  single-caller abstraction. Mandatory check, conditional change: a trigger
+  loads `code-simplification-edho-ferdian`; none → "checked, nothing
+  applied" in the Reflection block. Details and limits:
+  `references/execution-loop.md`.
 - **REVIEW** — the reviewer must not reuse the implementer's reasoning:
   delegate to the `code-reviewer-edho-ferdian` agent where the harness can
   delegate, else run `code-review-edho-ferdian` directly; add

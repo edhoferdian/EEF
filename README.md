@@ -610,8 +610,12 @@ the harness, and mostly needs no explicit invocation:
   skill inline.
 - Most skills are self-contained; a few (`dev-kickoff-edho-ferdian`
   especially) auto-invoke several others mid-task per their own PLAN →
-  IMPLEMENT → REVIEW → VERIFY loop — that's expected, not a sign you
-  triggered the wrong one.
+  TEST → IMPLEMENT → REVIEW → VERIFY → REMEMBER → IMPROVE loop — that's
+  expected, not a sign you triggered the wrong one. The last step of
+  IMPLEMENT is a simplify check on the task's own diff: once the test is
+  green and committed, an over-long function, deep nesting, duplication or
+  a single-caller abstraction loads `code-simplification-edho-ferdian`;
+  otherwise the task just records "checked, nothing applied".
 - **Known limit — SEO audit from pasted snippets.** `seo-audit-edho-ferdian`
   loads when the site's repo is open or you give it a URL. With the HTML
   pasted straight into the chat, Claude answers in one turn without

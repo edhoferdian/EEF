@@ -28,6 +28,7 @@ owns that surface instead of guessing.
 | IMPLEMENT (backend) | Touched files are server-side services, jobs, queues | `backend-engineering-edho-ferdian` |
 | IMPLEMENT (API surface) | Touched files define/change endpoints or contracts | `api-design-edho-ferdian` |
 | IMPLEMENT (data layer) | Touched files are schema, migration, ORM, query | `data-layer-patterns-edho-ferdian` |
+| IMPLEMENT (simplify) | A SIMPLIFY trigger fires in the task's diff (see the SIMPLIFY step) | `code-simplification-edho-ferdian` |
 | REVIEW | Any completed IMPLEMENT | `code-review-edho-ferdian`; add its stack lens via `language-code-review-edho-ferdian` when the stack has one |
 | REVIEW (HIGH-RISK) | Auth, payments, migrations, personal data, permissions | `security-review-edho-ferdian`, in addition to the above |
 | REVIEW (E2E-shaped) | A user-facing flow with multiple state-changing steps | `e2e-testing-edho-ferdian` or `click-path-audit-edho-ferdian` |
@@ -131,8 +132,11 @@ minimal task-level trail is three commits on the *current active branch*:
 | Stage | Commit message shape | What it proves |
 |-------|----------------------|----------------|
 | after RED validated | `test: add reproducer for <feature/bug>` | the failing test existed before the fix |
-| after GREEN validated | `fix: <feature/bug>` | the same test target was re-run and passed |
-| after refactor (optional) | `refactor: clean up after <feature/bug>` | behavior unchanged, suite still green |
+| after GREEN validated | `feat: <feature>` or `fix: <bug>` | the same test target was re-run and passed |
+| after SIMPLIFY changed code (Stage 3) | `refactor: clean up after <feature/bug>` | behavior unchanged, suite still green; no commit when nothing changed |
+
+Commit GREEN **before** simplifying, so the refactor reverts without losing
+the feature.
 
 Rules: no separate evidence-only commits are needed; do not count commits from
 other branches or earlier unrelated work as checkpoint evidence; verify each
@@ -164,6 +168,37 @@ its reason:
 Real code until the test passes. No pseudocode, no `// implement later`.
 Follow PDR §3 conventions. Do not edit the test to make it pass — if the test
 is wrong, say so explicitly and fix it as a separate, stated step.
+
+### SIMPLIFY — last step of IMPLEMENT
+
+Not an eighth stage: the stage names stay. Once the test is GREEN and the
+`feat:`/`fix:` checkpoint is committed, run a simplify check. **The check is
+mandatory; the change is conditional.**
+
+**Scope.** Only code this task touched. Duplication against old code the
+task did not touch is not rewritten here: point the new code at the existing
+function if that fits, and record changing the old one as debt in
+`02-gap-analysis.md`.
+
+**Triggers** (any one, in this task's diff; size and nesting thresholds live
+in `code-review-edho-ferdian/references/baseline-conventions.md`, not here):
+an over-long function, deep nesting, duplicated logic, an abstraction with
+one caller. None fire → write `Simplify: checked, nothing applied` in the
+Reflection block and move on. A one- or two-line fix gets that one line and
+no other process.
+
+**When a trigger fires**, load `code-simplification-edho-ferdian` with the
+Skill tool and follow it:
+
+- One pattern at a time; run the test after each.
+- A test goes red → revert that pattern. Do not patch forward.
+- A bug surfaces → stop; it is a separate change, not part of the refactor.
+- No test net (config, scaffolding, visual work) → mechanical changes only.
+- Commit as `refactor:` only if code changed.
+
+**REVIEW findings about complexity** come back through this same step: fix,
+re-run the test, and the second REVIEW reads only that fix diff, not the
+whole task again. A finding that is only taste is noted, not fixed.
 
 If implementation forces a decision not in the PDR → **STOP**, propose it with
 options and a recommendation, wait for approval, record it in
@@ -364,12 +399,12 @@ Run these checks, in order, once REMEMBER has closed for the task:
    confirmation? If Stage 6's own promotion rule already fires, execute the
    promotion here — write the new PDR §3 convention — don't leave it as a
    dangling "propose promoting" note.
-2. **Cheap-refactor check.** If IMPLEMENT left an intentional shortcut
-   (named as such in the Reflection block, not a silent one) that is now
-   cheap to clean up because the surrounding code is already open and fresh
-   in context, do it now — before the diff is closed and reopening it costs
-   a fresh context load. If the shortcut is not cheap right now, leave it
-   named as debt in `02-gap-analysis.md` rather than force it.
+2. **Intentional-shortcut check.** Cleanup of code this task touched
+   happens in SIMPLIFY (end of Stage 3), before REVIEW and VERIFY, so the
+   checked code is the final code. Here, only confirm that any shortcut
+   IMPLEMENT named in the Reflection block was either cleaned up there or
+   recorded as debt in `02-gap-analysis.md`. Do not change code at this
+   stage without re-running VERIFY.
 3. **Dead-code signal.** If IMPLEMENT or REVIEW surfaced code that is now
    unreachable (an old code path fully replaced, a flag that's always the
    same value post-change), invoke `dead-code-cleanup-edho-ferdian` rather
@@ -397,7 +432,8 @@ without saying so; "checked, nothing applied" is a valid Stage 7 outcome,
 CATATAN REFLEKSI — TASK [id]
 Gate 1: All acceptance criteria met?                          [.]
 Gate 2: Test written before implementation (or escape hatch
-        named with reason)?                                   [.]
+        named with reason), and the simplify check recorded
+        (applied, or "checked, nothing applied")?             [.]
 Gate 3: PDR §3 conventions followed?                          [.]
 Gate 4: No NON-GOALS territory touched?                       [.]
 Gate 5: Error handling & edge cases present? — checked against
