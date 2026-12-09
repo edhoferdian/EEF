@@ -2,6 +2,22 @@
 
 Generated from conventional commits by `scripts/generate_changelog.py` — do not edit by hand.
 
+## [v1.26.0](https://github.com/edhoferdian/EEF/releases/tag/v1.26.0) — 2026-12-10
+
+### Fixes
+
+- **agents:** quote Claude agent descriptions so the front matter is valid YAML (#38) ([6166073](https://github.com/edhoferdian/EEF/commit/6166073))
+- **plugin:** use ./ as the marketplace source so claude.ai accepts the plugin (#39) ([b0c1842](https://github.com/edhoferdian/EEF/commit/b0c1842))
+
+### Documentation
+
+- regenerate CHANGELOG.md for v1.25.0 ([d4858a3](https://github.com/edhoferdian/EEF/commit/d4858a3))
+- **dev-kickoff:** SIMPLIFY step in IMPLEMENT (#40) ([7315dcf](https://github.com/edhoferdian/EEF/commit/7315dcf))
+
+### Maintenance
+
+- bump version to 1.26.0 (dev-kickoff gains a SIMPLIFY step at the end of IMPLEMENT: a mandatory check on the task's own diff, with code-simplification loaded only when a trigger fires; checkpoint commits now test / feat-or-fix / refactor; README and the loop wording in every dev-kickoff reference aligned.) ([607eb16](https://github.com/edhoferdian/EEF/commit/607eb16))
+
 ## [v1.25.0](https://github.com/edhoferdian/EEF/releases/tag/v1.25.0) — 2026-12-02
 
 ### Features
