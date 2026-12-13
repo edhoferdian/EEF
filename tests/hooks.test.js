@@ -257,6 +257,36 @@ test("skill-router reaches the less obvious skills from everyday Indonesian", ()
   }
 });
 
+test("skill-router keeps Blender/3D work away from the web and code skills", () => {
+  const webOrCode = /(design|frontend)-engineering|performance-audit|code-review/;
+  for (const prompt of [
+    "buatkan desain karakter low poly di blender",
+    "buat animasi walk cycle",
+    "render di blender saya lambat banget",
+    "review model blender saya sebelum export",
+    "review karakter.blend saya",
+  ]) {
+    const out = routerFor(prompt, ALL_SKILLS);
+    assert.doesNotMatch(out ? out.additionalContext : "", webOrCode, prompt);
+  }
+});
+
+test("skill-router still routes code and web prompts that sit near Blender/3D", () => {
+  // unchanged from before the exception: "animasikan" matches no route
+  assert.strictEqual(routerFor("animasikan sheet ini", ALL_SKILLS), null);
+  const cases = [
+    ["review kode ini", "code-review-edho-ferdian"],
+    ["review kode python bpy untuk addon blender ini", "code-review-edho-ferdian"],
+    ["review script export_fbx.py untuk blender", "code-review-edho-ferdian"],
+    ["bikin landing page untuk studio blender saya", "design-engineering-edho-ferdian"],
+    ["tampilkan model 3d di website pakai three.js, animasi halus", "design-engineering-edho-ferdian"],
+  ];
+  for (const [prompt, want] of cases) {
+    const out = routerFor(prompt, ALL_SKILLS);
+    assert.ok(out && out.additionalContext.includes(want), `${prompt} -> ${want}: ${out && out.additionalContext}`);
+  }
+});
+
 test("plugin hooks.json points only at hook files that exist", () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "hooks", "hooks.json"), "utf8"));
   for (const groups of Object.values(cfg.hooks)) {

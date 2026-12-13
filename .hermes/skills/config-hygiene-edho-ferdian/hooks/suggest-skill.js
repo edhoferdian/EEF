@@ -59,6 +59,14 @@ function globalCopyActive() {
 // and anchored on word boundaries; Indonesian and English both count.
 // `unless` drops a route when a more specific meaning is present.
 const UI_WORDS = /\b(tampilan|ui|ux|landing ?page|halaman|komponen|component|animasi|animation|css|tailwind)\b/i;
+
+// Blender/3D work belongs to the separately installed eef-blender plugin, so
+// the web and code routes below stand down for it — unless the prompt is also
+// plainly about code (a bpy script) or a web page (three.js, a landing page).
+const BLENDER_WORDS = /\bblender\b|\.blend\b|\b(low|high)[- ]?poly\b|\b(walk|run)[- ]?cycle\b|\b(rigging|armature|weight ?paint\w*|retopo\w*|uv[- ]?(unwrap\w*|map\w*))\b|\b(model|karakter|aset|asset|animasi|render) 3d\b|\b3d (model\w*|character|asset|animation|render\w*)\b/i;
+const CODE_OR_WEB_WORDS = /\b(bpy|python|script|skrip|kode|code|add-?on|landing ?page|web|web ?site|halaman|komponen|component|css|tailwind|react|next\.?js|three\.?js|dashboard)\b|\.py\b/i;
+const isBlenderWork = (text) => BLENDER_WORDS.test(text) && !CODE_OR_WEB_WORDS.test(text);
+
 const ROUTES = [
   { skills: ["ask-eef"], re: /\b(ask-eef|pakai skill apa|skill apa|mulai dari mana|harus mulai dari mana)\b/i },
   {
@@ -73,14 +81,14 @@ const ROUTES = [
     skills: ["design-engineering-edho-ferdian", "frontend-engineering-edho-ferdian"],
     re: /\b(tampilan|desain|design|ui|ux|landing ?page|halaman|web ?site|website|komponen|component|layout|animasi|animate|animation|transisi|transition|gesture|swipe|drawer|bottom ?sheet|modal|popover|tooltip|toast|responsive|responsif|css|tailwind|figma|polish|dashboard)\b/i,
     // "desain sistem" / "system design" alone is architecture, not UI
-    unless: (text) => /\b(system design|desain sistem|arsitektur|architecture|api design|desain api)\b/i.test(text) && !UI_WORDS.test(text),
+    unless: (text) => isBlenderWork(text) || (/\b(system design|desain sistem|arsitektur|architecture|api design|desain api)\b/i.test(text) && !UI_WORDS.test(text)),
   },
   { skills: ["backend-engineering-edho-ferdian"], re: /\b(backend|back-end|server|service layer|background job|queue|antrian|worker|cron|webhook|integrasi)\b/i },
   { skills: ["api-design-edho-ferdian"], re: /\b(endpoint|rest api|desain api|api design|api contract|openapi|graphql)\b/i },
   { skills: ["data-layer-patterns-edho-ferdian"], re: /\b(schema database|database schema|skema database|prisma|migration|migrasi|redis|postgres|mysql|database)\b/i },
   { skills: ["build-fix-edho-ferdian"], re: /\b(build error|gagal build|build gagal|compile error|tidak bisa jalan|gak bisa jalan|nggak jalan|stack trace|bug di production|kok error|kenapa error|intermittent|flaky|root cause|akar masalah|module not found|cannot find module|error saat build)\b/i },
-  { skills: ["code-review-edho-ferdian"], re: /\b(review|cek kode|cek kodenya|periksa kode|sebelum merge|ada yang salah gak)\b/i },
-  { skills: ["performance-audit-edho-ferdian"], re: /\b(lambat|lemot|lelet|slow|lag|janky|patah-patah|memory leak|optimasi performa)\b/i },
+  { skills: ["code-review-edho-ferdian"], re: /\b(review|cek kode|cek kodenya|periksa kode|sebelum merge|ada yang salah gak)\b/i, unless: isBlenderWork },
+  { skills: ["performance-audit-edho-ferdian"], re: /\b(lambat|lemot|lelet|slow|lag|janky|patah-patah|memory leak|optimasi performa)\b/i, unless: isBlenderWork },
   { skills: ["security-review-edho-ferdian"], re: /\b(keamanan|security|vulnerab\w*|celah keamanan|xss|sql injection|aman gak|audit keamanan)\b/i },
   { skills: ["test-authoring-edho-ferdian"], re: /\b(unit test|tulis test|bikin test|testing|pytest|vitest|jest|tes unit)\b/i },
   { skills: ["e2e-testing-edho-ferdian"], re: /\b(e2e|end-to-end|playwright|cypress|alur pengguna|user flow)\b/i },
@@ -97,6 +105,7 @@ const ROUTES = [
   {
     skills: ["language-code-review-edho-ferdian"],
     re: /\b(review|cek|audit)\b.*\b(go|golang|python|django|fastapi|flask|react|next\.?js|vue|rust|java|kotlin|swift|php|laravel|rails|ruby|typescript|node|nestjs|c#|\.net|flutter|dart)\b/i,
+    unless: isBlenderWork,
   },
   { skills: ["billing-ops-edho-ferdian"], re: /\b(refund|subscription|langganan ganda|tagih(an)? dua kali|double charge|checkout gagal|billing|invoice|stripe|midtrans|xendit)\b/i },
   { skills: ["click-path-audit-edho-ferdian"], re: /\b(tombol(nya)? (gak|tidak|nggak) (jalan|berfungsi)|diklik (tapi )?(gak|tidak) (ada|terjadi)|button does nothing|state(-nya)? balik lagi|onclick)\b/i },
