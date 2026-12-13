@@ -40,6 +40,7 @@ different work (e.g. "review the design" = motion review or code review?).
 
 | Situation | Load |
 |---|---|
+| Blender / 3D work: model, rig, animation, render, `.blend` (not the web or code skills; `bpy` code review stays in `code-review`) | `ask-blender-edho-ferdian` (from the separately installed `eef-blender` plugin; if missing, say so) |
 | Page, screen, component, landing page, dashboard | `frontend-engineering-edho-ferdian` + `design-engineering-edho-ferdian` |
 | Animation, gestures, polish, mobile feel, design options, Swift/Expo motion | `design-engineering-edho-ferdian` |
 | Critique a design, manual accessibility pass, interface text, design handoff | `design-engineering-edho-ferdian` |
