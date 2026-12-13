@@ -2,6 +2,20 @@
 
 Generated from conventional commits by `scripts/generate_changelog.py` — do not edit by hand.
 
+## [v1.26.1](https://github.com/edhoferdian/EEF/releases/tag/v1.26.1) — 2026-12-14
+
+### Fixes
+
+- **router:** keep Blender/3D prompts away from web and code skills (#43) ([c2f4a9e](https://github.com/edhoferdian/EEF/commit/c2f4a9e))
+
+### Documentation
+
+- regenerate CHANGELOG.md for v1.26.0 ([dfb6e2b](https://github.com/edhoferdian/EEF/commit/dfb6e2b))
+
+### Maintenance
+
+- bump version to 1.26.1 (Blender/3D prompts no longer routed to web or code skills) ([73377cc](https://github.com/edhoferdian/EEF/commit/73377cc))
+
 ## [v1.26.0](https://github.com/edhoferdian/EEF/releases/tag/v1.26.0) — 2026-12-10
 
 ### Fixes
