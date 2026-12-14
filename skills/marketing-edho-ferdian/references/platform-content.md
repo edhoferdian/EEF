@@ -83,8 +83,8 @@ to route around with generic content.
   narration.
 - The first seconds show the result, the problem, or the punch.
 - Do not write narration that reads better on paper than it plays on screen.
-- For recording mechanics, see
-  `e2e-testing-edho-ferdian/references/demo-recording.md`.
+- Making the video itself belongs to the separate `eef-blender` plugin; here
+  only the script and the post text.
 
 ### GitHub release notes / README
 - The most under-used surface for a solo dev, and the one with the highest

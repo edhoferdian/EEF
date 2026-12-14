@@ -1,6 +1,6 @@
 # GitHub Copilot Instructions — Ekosistem Edho Ferdian (EEF)
 
-This project ships 43 skills under `skills/*/SKILL.md` — each one a focused
+This project ships 42 skills under `skills/*/SKILL.md` — each one a focused
 playbook for a specific engineering task (code review, API design, test
 authoring, deployment, and more). This file is a router, not a full copy:
 skim the table below, and when a request matches a row, **read that skill's
@@ -57,7 +57,6 @@ method from its one-line description here — read the file.
 | `system-design-edho-ferdian` | Mid-project architecture decisions: ADRs, trade-off analysis, non-functional requirements, scaling tiers and blast radius. Use for "desain… | `skills/system-design-edho-ferdian/SKILL.md` |
 | `test-authoring-edho-ferdian` | Write unit and component tests well: React Testing Library, pytest, Go and Vue, plus regression-test patterns. Use for "tulis test untuk… | `skills/test-authoring-edho-ferdian/SKILL.md` |
 | `ux-discovery-edho-ferdian` | UX research: plan interviews and usability tests, synthesize, map journeys. Use for "riset user", "wawancara pengguna", "usability test",… | `skills/ux-discovery-edho-ferdian/SKILL.md` |
-| `video-style-edho-ferdian` | Measure a reference video's look and pacing (colour grade as a 3D LUT, cut rhythm, overlays) and reproduce it: grade, cut and composite new… | `skills/video-style-edho-ferdian/SKILL.md` |
 
 ## Notes for Copilot
 

@@ -67,6 +67,7 @@ and follow it — don't write its part from memory.
 - Search visibility of the page → `seo-audit-edho-ferdian`
 - Building the landing page → `frontend-engineering-edho-ferdian`
 - Motion and polish on the page → `design-engineering-edho-ferdian`
+- Producing or editing a video → the separate `eef-blender` plugin (ships separately)
 
 ## Language routing (fixed base rule — see skill-authoring-edho-ferdian §7; this skill extends it below)
 
@@ -220,6 +221,5 @@ Before delivering any copy, check it against this table:
 - bait-and-switch subject lines
 - copy that would work unchanged for any other product in the category
 
-Emit a short **Reflection Notes** line if you dropped or rewrote anything
 
 > **Truncated for Windsurf's 12,000-character workspace rule limit.** Read the full skill at `skills/marketing-edho-ferdian/SKILL.md` for complete instructions.

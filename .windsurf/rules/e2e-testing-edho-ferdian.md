@@ -118,24 +118,10 @@ location, and retention: **`references/artifact-strategy.md`**.
 
 ---
 
-## Alternate mode — post-deploy QA sweep
+## Demo and walkthrough recording
 
-When the request is "check the deploy", not "write a test for this flow", run a
-QA sweep instead of Phases 1–4: broad and shallow against a live URL, ending in
-a SHIP / SHIP WITH FIXES / DO NOT SHIP / INCONCLUSIVE verdict rather than a
-committed test file. Blast-radius rules (read-only by default, test credentials
-only, redact artifacts), the four sweep phases, and the verdict format:
-**`references/qa-sweep.md`**. A sweep never replaces journey tests — anything it
-finds that is repeatable gets mapped as a journey and tested.
-
-## Alternate mode — demo & walkthrough recording
-
-When the request is "record a demo of this flow" or "make a walkthrough video",
-not "test this flow", produce a video instead of a test file: discover real
-selectors, rehearse headless, then record with cursor overlay and deliberate
-pacing. **A demo recording is never counted as E2E coverage** — it has no
-assertions and does not belong in the test suite. See
-`references/demo-recording.md`.
+Recording a video of a flow is not testing and lives in the separate
+`eef-blender` plugin (`video-demo-edho-ferdian`). Say so if it is not installed.
 
 ---
 
@@ -151,7 +137,6 @@ assertions and does not belong in the test suite. See
 | "uji alur login dan reset password" | Phases 1-2 with page objects | `journey` list, ranked HIGH, MEDIUM, LOW |
 | "test ini kadang gagal, kadang lolos" | Phase 3, `references/flake-quarantine.md` | the failing test |
 | "cek deploy staging, aman gak?" | QA sweep, `references/qa-sweep.md` | `url` (staging or preview) |
-| "rekam demo alur onboarding" | demo recording, `references/demo-recording.md` | `journey` or flow; not counted as coverage |
 
 | Parameter | Required | Values | Default |
 |---|---|---|---|

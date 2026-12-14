@@ -248,7 +248,6 @@ test("skill-router reaches the less obvious skills from everyday Indonesian", ()
     ["bikin NDA untuk partner baru", "legal-ops-edho-ferdian"],
     ["riset dulu bandingkan Supabase vs Firebase", "research-ops-edho-ferdian"],
     ["repo ini gak ada dokumentasi, ekstrak spec dari kode", "spec-mining-edho-ferdian"],
-    ["samakan grading video ini", "video-style-edho-ferdian"],
     ["kenapa internet lambat di homelab", "networking-ops-edho-ferdian"],
   ];
   for (const [prompt, want] of cases) {
@@ -265,6 +264,8 @@ test("skill-router keeps Blender/3D work away from the web and code skills", () 
     "render di blender saya lambat banget",
     "review model blender saya sebelum export",
     "review karakter.blend saya",
+    "bikin video animasi tentang bayangan",
+    "buatkan video pendek yang animasinya lucu",
   ]) {
     const out = routerFor(prompt, ALL_SKILLS);
     assert.doesNotMatch(out ? out.additionalContext : "", webOrCode, prompt);
@@ -279,6 +280,7 @@ test("skill-router still routes code and web prompts that sit near Blender/3D", 
     ["review kode python bpy untuk addon blender ini", "code-review-edho-ferdian"],
     ["review script export_fbx.py untuk blender", "code-review-edho-ferdian"],
     ["bikin landing page untuk studio blender saya", "design-engineering-edho-ferdian"],
+    ["bikin komponen video player, animasi transisinya halus", "design-engineering-edho-ferdian"],
     ["tampilkan model 3d di website pakai three.js, animasi halus", "design-engineering-edho-ferdian"],
   ];
   for (const [prompt, want] of cases) {

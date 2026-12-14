@@ -12,7 +12,7 @@ invocation, the skill/agent relationship, harness support), see
 [README.md](README.md) first — this file is the reference table it points
 to, not a replacement for it.
 
-43 skills, 53 agents.
+42 skills, 52 agents.
 
 ## Skills
 
@@ -66,7 +66,6 @@ naming convention.
 | [`system-design-edho-ferdian`](skills/system-design-edho-ferdian/SKILL.md) | Mid-project architecture decisions: ADRs, trade-off analysis, non-functional requirements, scaling tiers and blast radius. Use for "desain arsitektur", "keputusan teknis besar", "bikin ADR", "trade-off antara X dan Y", "microservices atau monolith", "apa yang… | [`system-design-edho-ferdian`](agents/system-design-edho-ferdian/AGENT.md) |
 | [`test-authoring-edho-ferdian`](skills/test-authoring-edho-ferdian/SKILL.md) | Write unit and component tests well: React Testing Library, pytest, Go and Vue, plus regression-test patterns. Use for "tulis test untuk component ini", "bagaimana test hook ini", "test yang bagus untuk fitur X", "tulis test pytest/Go/Vue", or dev-kickoff's… | [`test-authoring-edho-ferdian`](agents/test-authoring-edho-ferdian/AGENT.md) |
 | [`ux-discovery-edho-ferdian`](skills/ux-discovery-edho-ferdian/SKILL.md) | UX research: plan interviews and usability tests, synthesize, map journeys. Use for "riset user", "wawancara pengguna", "usability test", "journey map". | [`ux-discovery-edho-ferdian`](agents/ux-discovery-edho-ferdian/AGENT.md) |
-| [`video-style-edho-ferdian`](skills/video-style-edho-ferdian/SKILL.md) | Measure a reference video's look and pacing (colour grade as a 3D LUT, cut rhythm, overlays) and reproduce it: grade, cut and composite new footage, verify numerically, hand off an NLE timeline. Use for "tiru look video ini", "samakan grading", "bikin video… | [`video-style-edho-ferdian`](agents/video-style-edho-ferdian/AGENT.md) |
 
 ## Agents
 
@@ -135,7 +134,6 @@ parallel fan-out) rather than just a scoped-down persona — README.md's
 | [`system-design-edho-ferdian`](agents/system-design-edho-ferdian/AGENT.md) | Agent form of the system-design-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Mid-project architectural decision-making — Architecture Decision Records (ADRs), structured… | [`system-design-edho-ferdian`](skills/system-design-edho-ferdian/SKILL.md) |
 | [`test-authoring-edho-ferdian`](agents/test-authoring-edho-ferdian/AGENT.md) | Agent form of the test-authoring-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Guidance for WRITING unit and component tests well — React/Testing Library, Python/pytest, Go, and… | [`test-authoring-edho-ferdian`](skills/test-authoring-edho-ferdian/SKILL.md) |
 | [`ux-discovery-edho-ferdian`](agents/ux-discovery-edho-ferdian/AGENT.md) | Agent form of the ux-discovery-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. UX research and discovery: pick a method, plan interviews and usability tests, synthesize findings,… | [`ux-discovery-edho-ferdian`](skills/ux-discovery-edho-ferdian/SKILL.md) |
-| [`video-style-edho-ferdian`](agents/video-style-edho-ferdian/AGENT.md) | Agent form of the video-style-edho-ferdian skill. Use the skill inline instead; delegate here only for large, isolated or parallel work, never a small task. Capture the look and pacing of reference videos as measurements, then reproduce them: distill… | [`video-style-edho-ferdian`](skills/video-style-edho-ferdian/SKILL.md) |
 
 ## Regenerating
 
