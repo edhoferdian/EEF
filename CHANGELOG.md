@@ -2,6 +2,20 @@
 
 Generated from conventional commits by `scripts/generate_changelog.py` — do not edit by hand.
 
+## [v1.27.0](https://github.com/edhoferdian/EEF/releases/tag/v1.27.0) — 2026-12-15
+
+### Refactoring
+
+- **video:** move video-style and demo recording to eef-blender (#46) ([2716466](https://github.com/edhoferdian/EEF/commit/2716466))
+
+### Documentation
+
+- regenerate CHANGELOG.md for v1.26.1 ([45c1a0a](https://github.com/edhoferdian/EEF/commit/45c1a0a))
+
+### Maintenance
+
+- bump version to 1.27.0 (video style and demo recording moved to the eef-blender plugin) ([d58a985](https://github.com/edhoferdian/EEF/commit/d58a985))
+
 ## [v1.26.1](https://github.com/edhoferdian/EEF/releases/tag/v1.26.1) — 2026-12-14
 
 ### Fixes
