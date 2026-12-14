@@ -93,11 +93,10 @@ different work (e.g. "review the design" = motion review or code review?).
 | Positioning, landing copy, launch plan | `marketing-edho-ferdian` |
 | Pricing and plans, first customers, reviews, onboarding, app store listing (ASO) | `marketing-edho-ferdian` |
 | Moving or restructuring a site, keeping rankings | `seo-audit-edho-ferdian` |
-| Promo film from product screens, cut to music | `video-style-edho-ferdian` |
 | Inbox / messages to triage, draft replies | `communications-triage-edho-ferdian` |
 | An agent or reply facing customers/suppliers | `counterparty-comms-edho-ferdian` |
 | Agreements from a template, e-sign drafts | `legal-ops-edho-ferdian` |
-| Video look and cut rhythm from a reference | `video-style-edho-ferdian` |
+| Making or styling a video (story, promo, reference look) | the separate `eef-blender` plugin; say so if it is not installed |
 
 ### The ecosystem itself
 

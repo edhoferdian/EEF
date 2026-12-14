@@ -124,7 +124,6 @@ const ROUTES = [
   { skills: ["skill-audit-edho-ferdian"], re: /\b(audit skill|skill (yang )?basi|skill redundan|cek skill)\b/i },
   { skills: ["skill-authoring-edho-ferdian"], re: /\b(bikin skill|buat skill|skill baru|skill\.md|fork skill|package skill|\.skill)\b/i },
   { skills: ["spec-mining-edho-ferdian"], re: /\b(ekstrak spec|spec dari kode|reverse-?engineer|tidak ada dokumentasi|gak ada dokumentasi|behaviou?r spec)\b/i },
-  { skills: ["video-style-edho-ferdian"], re: /\b(video|grading|color grade|lut|cut rhythm|footage|editing video|reels?|tiktok)\b/i },
 ];
 
 const TASK_LIKE = /\b(buat|buatkan|bikin|bikinin|tolong|bantu|perbaiki|benerin|tambah|tambahkan|ubah|ganti|implement\w*|create|build|make|add|fix|refactor|setup|set up|pasang|mau|ingin)\b/i;

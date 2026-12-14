@@ -248,7 +248,6 @@ test("skill-router reaches the less obvious skills from everyday Indonesian", ()
     ["bikin NDA untuk partner baru", "legal-ops-edho-ferdian"],
     ["riset dulu bandingkan Supabase vs Firebase", "research-ops-edho-ferdian"],
     ["repo ini gak ada dokumentasi, ekstrak spec dari kode", "spec-mining-edho-ferdian"],
-    ["samakan grading video ini", "video-style-edho-ferdian"],
     ["kenapa internet lambat di homelab", "networking-ops-edho-ferdian"],
   ];
   for (const [prompt, want] of cases) {
