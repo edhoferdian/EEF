@@ -65,7 +65,9 @@ const UI_WORDS = /\b(tampilan|ui|ux|landing ?page|halaman|komponen|component|ani
 // plainly about code (a bpy script) or a web page (three.js, a landing page).
 const BLENDER_WORDS = /\bblender\b|\.blend\b|\b(low|high)[- ]?poly\b|\b(walk|run)[- ]?cycle\b|\b(rigging|armature|weight ?paint\w*|retopo\w*|uv[- ]?(unwrap\w*|map\w*))\b|\b(model|karakter|aset|asset|animasi|render) 3d\b|\b3d (model\w*|character|asset|animation|render\w*)\b/i;
 const CODE_OR_WEB_WORDS = /\b(bpy|python|script|skrip|kode|code|add-?on|landing ?page|web|web ?site|halaman|komponen|component|css|tailwind|react|next\.?js|three\.?js|dashboard)\b|\.py\b/i;
-const isBlenderWork = (text) => BLENDER_WORDS.test(text) && !CODE_OR_WEB_WORDS.test(text);
+// Making a video is eef-blender's too: "video animasi" is not UI animation.
+const VIDEO_WORDS = /\b(buat(kan)?|bikin(in)?|edit|render|rekam|record|create|make)\b[^.?!\n]{0,30}\b(video|reels?|shorts|animatic)\b|\bvideo (animasi|demo|promo|cerita|pendek)\b/i;
+const isBlenderWork = (text) => (BLENDER_WORDS.test(text) || VIDEO_WORDS.test(text)) && !CODE_OR_WEB_WORDS.test(text);
 
 const ROUTES = [
   { skills: ["ask-eef"], re: /\b(ask-eef|pakai skill apa|skill apa|mulai dari mana|harus mulai dari mana)\b/i },

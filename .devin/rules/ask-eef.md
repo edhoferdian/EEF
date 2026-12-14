@@ -96,7 +96,7 @@ different work (e.g. "review the design" = motion review or code review?).
 | Inbox / messages to triage, draft replies | `communications-triage-edho-ferdian` |
 | An agent or reply facing customers/suppliers | `counterparty-comms-edho-ferdian` |
 | Agreements from a template, e-sign drafts | `legal-ops-edho-ferdian` |
-| Making or styling a video (story, promo, reference look) | the separate `eef-blender` plugin; say so if it is not installed |
+| Making or editing a video (story, promo, app demo, reference look) | the separate `eef-blender` plugin; say so if it is not installed |
 
 ### The ecosystem itself
 
