@@ -2,6 +2,17 @@
 
 Generated from conventional commits by `scripts/generate_changelog.py` — do not edit by hand.
 
+## [v1.27.2](https://github.com/edhoferdian/EEF/releases/tag/v1.27.2) — 2026-12-15
+
+### Documentation
+
+- regenerate CHANGELOG.md for v1.27.1 ([bb33186](https://github.com/edhoferdian/EEF/commit/bb33186))
+- **plugin:** name the eef-studio plugin and its ask-studio router (formerly eef-blender and ask-blender) (#52) ([10d2b70](https://github.com/edhoferdian/EEF/commit/10d2b70))
+
+### Maintenance
+
+- bump version to 1.27.2 (plugin docs name eef-studio and its ask-studio router (formerly eef-blender)) ([c414bd2](https://github.com/edhoferdian/EEF/commit/c414bd2))
+
 ## [v1.27.1](https://github.com/edhoferdian/EEF/releases/tag/v1.27.1) — 2026-12-15
 
 ### Fixes
