@@ -5,7 +5,7 @@ A native Claude Code skill ecosystem — 42 skills covering engineering
 operations (deployment, containers, networking, git/release), and
 cross-cutting practices (code review, spec mining, marketing, research,
 counterparty communications, legal ops). Video and Blender skills live in the
-separate `eef-blender` plugin.
+separate `eef-studio` plugin.
 
 Standalone by design — no external harness install, no dependency on
 another project's paths or infrastructure.

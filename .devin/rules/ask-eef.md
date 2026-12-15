@@ -40,7 +40,7 @@ different work (e.g. "review the design" = motion review or code review?).
 
 | Situation | Load |
 |---|---|
-| Blender / 3D work: model, rig, animation, render, `.blend` (not the web or code skills; `bpy` code review stays in `code-review`) | `ask-blender-edho-ferdian` (from the separately installed `eef-blender` plugin; if missing, say so) |
+| Blender / 3D work: model, rig, animation, render, `.blend` (not the web or code skills; `bpy` code review stays in `code-review`) | `ask-studio-edho-ferdian` (from the separately installed `eef-studio` plugin; if missing, say so) |
 | Page, screen, component, landing page, dashboard | `frontend-engineering-edho-ferdian` + `design-engineering-edho-ferdian` |
 | Animation, gestures, polish, mobile feel, design options, Swift/Expo motion | `design-engineering-edho-ferdian` |
 | Critique a design, manual accessibility pass, interface text, design handoff | `design-engineering-edho-ferdian` |
@@ -96,7 +96,7 @@ different work (e.g. "review the design" = motion review or code review?).
 | Inbox / messages to triage, draft replies | `communications-triage-edho-ferdian` |
 | An agent or reply facing customers/suppliers | `counterparty-comms-edho-ferdian` |
 | Agreements from a template, e-sign drafts | `legal-ops-edho-ferdian` |
-| Making or editing a video (story, promo, app demo, reference look) | the separate `eef-blender` plugin; say so if it is not installed |
+| Making or editing a video (story, promo, app demo, reference look) | the separate `eef-studio` plugin; say so if it is not installed |
 
 ### The ecosystem itself
 

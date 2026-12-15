@@ -121,7 +121,7 @@ location, and retention: **`references/artifact-strategy.md`**.
 ## Demo and walkthrough recording
 
 Recording a video of a flow is not testing and lives in the separate
-`eef-blender` plugin (`video-demo-edho-ferdian`). Say so if it is not installed.
+`eef-studio` plugin (`video-demo-edho-ferdian`). Say so if it is not installed.
 
 ---
 
