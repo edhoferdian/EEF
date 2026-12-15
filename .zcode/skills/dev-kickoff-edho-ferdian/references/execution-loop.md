@@ -211,7 +211,7 @@ isolation over merely framing it as "fresh-context":
 
 - **Harness with sub-agent delegation** (Claude Code's `Agent` tool,
   OpenCode's agent block, ...) → delegate to the `code-reviewer-edho-ferdian`
-  agent (`agents/code-reviewer-edho-ferdian/AGENT.md`) — a genuinely separate
+  agent (`agent-sources/code-reviewer-edho-ferdian/AGENT.md`) — a genuinely separate
   context that never saw the implementer's own reasoning, not just a fresh
   read of the same session.
 - **No delegation primitive** → invoke the `code-review-edho-ferdian` skill

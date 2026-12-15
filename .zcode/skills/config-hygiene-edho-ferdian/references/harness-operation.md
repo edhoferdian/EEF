@@ -182,7 +182,7 @@ two positions — routine and deep — and move both together.
 
 This ecosystem's own agents apply the table above per agent: each
 `AGENT.md` declares a `tier:` (light/standard/deep) and an `effort:`, and
-`agents/model-profiles.json` maps tiers to each harness's models (D-060).
+`agent-sources/model-profiles.json` maps tiers to each harness's models (D-060).
 
 ### 4.2 Escalating a delegated step
 

@@ -189,7 +189,7 @@ jobs:
         run: |
           d=/tmp/eef-cli-test-codex-agents
           CODEX_AGENTS_DIR=$d node "$GITHUB_WORKSPACE/cli/eef.js" --target codex-agents --profile maksimal
-          python3 -c "import tomllib,glob,sys; fs=glob.glob('$d/*.toml'); assert len(fs)==len(glob.glob('$GITHUB_WORKSPACE/agents/*/AGENT.md')); d=tomllib.load(open('$d/code-reviewer-edho-ferdian.toml','rb')); assert d['model_reasoning_effort']=='xhigh', d"
+          python3 -c "import tomllib,glob,sys; fs=glob.glob('$d/*.toml'); assert len(fs)==len(glob.glob('$GITHUB_WORKSPACE/agent-sources/*/AGENT.md')); d=tomllib.load(open('$d/code-reviewer-edho-ferdian.toml','rb')); assert d['model_reasoning_effort']=='xhigh', d"
       - name: install target=opencode-agents merges without clobbering existing config
         run: |
           mkdir -p /tmp/eef-cli-test-opencode-agents

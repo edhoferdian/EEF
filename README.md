@@ -269,7 +269,7 @@ A second, newer layer alongside `skills/` — for the harnesses that support
 *sub-agent delegation* (a scoped-down persona with its own tool access,
 callable mid-task) rather than only single-agent instructions:
 
-- **[`agents/`](agents/)** — canonical agent definitions (`AGENT.md`:
+- **[`agent-sources/`](agent-sources/)** — canonical agent definitions (`AGENT.md`:
   `name`/`description`/`tools`/`skills`/`tier`/`effort` frontmatter + a
   system-prompt body).
   Each agent stays thin on purpose — it delegates to the matching
@@ -291,7 +291,7 @@ agent is wrong, is the mistake loud or quiet?* Loud mistakes (a broken
 link, a linter that won't run) tolerate a cheap model; quiet ones (a review
 that misses a bug, a plausible-but-wrong synthesis) do not. `effort:`
 (`low`…`xhigh`) tunes depth inside a tier, often a cheaper lever than a
-bigger model. [`agents/model-profiles.json`](agents/model-profiles.json)
+bigger model. [`agent-sources/model-profiles.json`](agent-sources/model-profiles.json)
 maps tiers to each harness's models under three cost profiles:
 
 | Profile | deep | standard | light |
@@ -605,7 +605,7 @@ the harness, and mostly needs no explicit invocation:
   first?** [CATALOG.md](CATALOG.md) lists all of them with a one-line
   purpose and a "use when" — skim it instead of guessing from a folder
   name in `skills/`.
-- **Agents** (the `agents/`/`dist/agents/claude/` layer) are for delegation,
+- **Agents** (the `agent-sources/`/`dist/agents/claude/` layer) are for delegation,
   not day-to-day use directly — see "Agent orchestration" above for when a
   task is substantial enough to hand off to one instead of just using the
   skill inline.
@@ -645,7 +645,7 @@ AGENTS.md, GEMINI.md generated cross-vendor router files
 CATALOG.md           generated skill+agent index, see scripts/generate_catalog.py
 skills/              source of truth — 38 skill folders
 rules/               always-on baseline rules for Claude Code (claude-rules target)
-agents/, workflows/  canonical sub-agent + multi-agent-workflow definitions (experimental)
+agent-sources/, workflows/  canonical sub-agent + multi-agent-workflow definitions (experimental)
 dist/                packaged .skill archives (Option B), one per skill; also dist/agents/opencode/
 cli/eef.js           npm CLI entry point (Option A)
 scripts/             packaging + validation + cross-harness export scripts

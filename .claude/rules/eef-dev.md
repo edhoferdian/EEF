@@ -1,6 +1,6 @@
 # Working on the EEF repo itself
 
-- Source of truth is `skills/`, `agents/`, `rules/`. Everything else
+- Source of truth is `skills/`, `agent-sources/`, `rules/`. Everything else
   (`dist/`, `.cursor/`, `.kiro/`, `.hermes/`, `.agents/`, `.zcode/`,
   `AGENTS.md`, `GEMINI.md`, `CATALOG.md`, `CHANGELOG.md`) is generated:
   edit the source, then `python scripts/regen_all.py`.

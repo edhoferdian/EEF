@@ -232,7 +232,7 @@ const TARGETS = {
   },
 
   "claude-agents": {
-    label: "Claude Code sub-agents (agents/*/AGENT.md roster; --profile picks the model mix, --roster inti keeps only isolation agents)",
+    label: "Claude Code sub-agents (agent-sources/*/AGENT.md roster; --profile picks the model mix, --roster inti keeps only isolation agents)",
     scope: "global (or $CLAUDE_AGENTS_DIR)",
     install(_skillNames, opts) {
       const destRoot = claudeAgentsDir();

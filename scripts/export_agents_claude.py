@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Generate dist/agents/claude/*.md — one file per canonical agent under
-agents/, in Claude Code's own native subagent format (frontmatter: name,
+agent-sources/, in Claude Code's own native subagent format (frontmatter: name,
 description, tools, skills, model, effort; body: system prompt).
 
 Nearly a 1:1 mapping — Claude Code's subagent format IS the canonical
-agents/*/AGENT.md format this ecosystem writes agents in. The only
+agent-sources/*/AGENT.md format this ecosystem writes agents in. The only
 reshaping is Claude-specific: the canonical comma-separated `skills:`
 becomes a YAML list (which Claude Code preloads), `Skill` is added to
 tools, a short install-location note is appended to the body (see
 CLAUDE_LOCATION_NOTE below for why), and the harness-neutral `tier`/`effort`
 pair becomes Claude Code's `model`/`effort` through the default profile in
-agents/model-profiles.json (D-060). `eef-install --profile` rewrites those
+agent-sources/model-profiles.json (D-060). `eef-install --profile` rewrites those
 two lines at install time for the other profiles.
 
 Usage:
