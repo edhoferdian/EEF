@@ -83,7 +83,7 @@ to route around with generic content.
   narration.
 - The first seconds show the result, the problem, or the punch.
 - Do not write narration that reads better on paper than it plays on screen.
-- Making the video itself belongs to the separate `eef-blender` plugin; here
+- Making the video itself belongs to the separate `eef-studio` plugin; here
   only the script and the post text.
 
 ### GitHub release notes / README
