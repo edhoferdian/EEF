@@ -42,7 +42,7 @@ python scripts/validate_skills.py
 
 # Regenerate every generated file (dist/*.skill, every cross-harness
 # adapter, CATALOG.md, CHANGELOG.md, skill counts) if you touched skills/,
-# agents/, rules/ or scripts/. The list of generators lives in this one
+# agent-sources/, rules/ or scripts/. The list of generators lives in this one
 # script; CI and the pre-commit hook call the same script.
 python scripts/regen_all.py
 

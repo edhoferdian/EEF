@@ -3,8 +3,8 @@
 # scripts (AGENTS.md, CATALOG.md, dist/*.skill, .cursor/rules, etc.) that
 # CI's export-targets-sync job checks on every push. Mirrors
 # .github/workflows/ci.yml's validate/dist-sync/export-targets-sync jobs,
-# but scoped to only run when skills/, agents/ or the generators changed
-# (agents/ was once missing here, so agent edits could reach CI unsynced).
+# but scoped to only run when skills/, agent-sources/ or the generators changed
+# (agent-sources/ was once missing here, so agent edits could reach CI unsynced).
 
 # Benchmark records under evals/review-seeded-bugs/results*/runs/ are
 # append-only: e072dc1 (2026-10-08) overwrote the committed 60-run v1
@@ -12,12 +12,12 @@
 python evals/review-seeded-bugs/run.py --check-records || exit 1
 python evals/build-fix/run.py --check-records || exit 1
 
-STAGED=$(git diff --cached --name-only -- 'skills/' 'agents/' 'scripts/' 'rules/')
+STAGED=$(git diff --cached --name-only -- 'skills/' 'agent-sources/' 'scripts/' 'rules/')
 if [ -z "$STAGED" ]; then
   exit 0
 fi
 
-echo "skills/, agents/, scripts/ or rules/ changed — validating and checking cross-harness export sync..."
+echo "skills/, agent-sources/, scripts/ or rules/ changed — validating and checking cross-harness export sync..."
 
 FAIL=0
 python scripts/validate_skills.py || FAIL=1

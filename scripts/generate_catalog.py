@@ -31,7 +31,7 @@ def agent_skill_aliases(agents) -> dict[str, list[str]]:
 HEADER_TEMPLATE = """\
 # EEF Skill & Agent Catalog
 
-Generated from every `skills/*/SKILL.md` and `agents/*/AGENT.md`
+Generated from every `skills/*/SKILL.md` and `agent-sources/*/AGENT.md`
 frontmatter in this repo — run `python scripts/generate_catalog.py` after
 adding or editing a skill/agent rather than hand-editing this file, the
 same convention every other generated file here follows (see README.md's
@@ -122,7 +122,7 @@ def build_content() -> str:
             agent_names.append(s.name)
         agent_names.extend(extra_agents_by_skill.get(s.name, []))
         if agent_names:
-            agent_cell = ", ".join(f"[`{name}`](agents/{name}/AGENT.md)" for name in agent_names)
+            agent_cell = ", ".join(f"[`{name}`](agent-sources/{name}/AGENT.md)" for name in agent_names)
         else:
             agent_cell = "—"
         skill_rows.append(f"| [`{s.name}`](skills/{s.name}/SKILL.md) | {use_when} | {agent_cell} |")
@@ -139,7 +139,7 @@ def build_content() -> str:
             )
         else:
             skill_cell = "— (see README.md's Agent orchestration section)"
-        agent_rows.append(f"| [`{a.name}`](agents/{a.name}/AGENT.md) | {use_when} | {skill_cell} |")
+        agent_rows.append(f"| [`{a.name}`](agent-sources/{a.name}/AGENT.md) | {use_when} | {skill_cell} |")
 
     return header + "\n".join(skill_rows) + AGENTS_HEADER + "\n".join(agent_rows) + FOOTER
 

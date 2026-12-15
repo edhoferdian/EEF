@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate a single Hermes skill that documents how to realize this
-ecosystem's canonical agents/*/AGENT.md roster using Hermes' own
+ecosystem's canonical agent-sources/*/AGENT.md roster using Hermes' own
 `delegate_task` tool.
 
 Hermes has no static per-agent file format (confirmed against Hermes'
@@ -54,7 +54,7 @@ def build_skill_md(agents: list[Agent]) -> str:
         "---\n",
         f"name: {SKILL_NAME}\n",
         "description: >-\n",
-        "  Realize this ecosystem's named agent roster (agents/*/AGENT.md in the\n",
+        "  Realize this ecosystem's named agent roster (agent-sources/*/AGENT.md in the\n",
         "  edho-ferdian ecosystem) inside Hermes, which has no static per-agent\n",
         "  file format of its own. Use this whenever a task calls for delegating\n",
         "  to one of the named roles below via Hermes' delegate_task tool, instead\n",
@@ -67,7 +67,7 @@ def build_skill_md(agents: list[Agent]) -> str:
         "for each named agent below, call `delegate_task` with `role=\"leaf\"` and\n",
         "pass the agent's system prompt as the goal/context, instead of\n",
         "improvising a new persona each time the same role is needed again.\n\n",
-        "Generated from this ecosystem's canonical `agents/*/AGENT.md` — never\n",
+        "Generated from this ecosystem's canonical `agent-sources/*/AGENT.md` — never\n",
         "hand-edit this file, regenerate it instead\n",
         "(`python scripts/export_agents_hermes.py`) so it can't drift from the\n",
         "canonical definitions the other harnesses' agents are also generated\n",

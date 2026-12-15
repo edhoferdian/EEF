@@ -21,7 +21,7 @@ Checks (all must pass):
    deliberately narrower than a full cross-skill-reference audit (which
    needs human judgment on prose context) — it only fails on names that
    don't exist anywhere in the repo, which is unambiguous.
-5. Agents (D-055) — every agents/*/AGENT.md names its wrapped skill(s) in
+5. Agents (D-055) — every agent-sources/*/AGENT.md names its wrapped skill(s) in
    `skills:` and carries the "Loading the wrapped skill" section.
 6. No filesystem-wide searches (D-055) — no skill/agent line tells a model
    to search from a drive or home root (`<!-- fs-search-ok -->` exempts a
@@ -29,7 +29,7 @@ Checks (all must pass):
 7. No live pointers into the external rules tree (D-034) — historical
    mentions carry `<!-- d034-ok -->`.
 8. Model routing (D-060) — every agent declares a valid `tier:`/`effort:`
-   and no harness-specific `model:`; agents/model-profiles.json maps every
+   and no harness-specific `model:`; agent-sources/model-profiles.json maps every
    tier on every harness; a checker agent never ranks below what it checks.
 9. Review date — every SKILL.md carries `metadata.last_reviewed` as a
    quoted ISO date, not in the future. Older than REVIEW_WARN_DAYS is a
@@ -50,6 +50,10 @@ skill-audit-edho-ferdian runs, since they need human judgment and are
 prone to false positives in CI): staleness of provenance dates,
 description vagueness/redundancy, absolute local paths, secret-shaped
 strings. See skills/skill-audit-edho-ferdian/ for those.
+
+11. No root `agents/` folder — plugin sync scans it even though plugin.json
+   lists the shipped agents, and rejects the source format. Sources live in
+   agent-sources/.
 """
 import datetime
 import json
@@ -133,7 +137,7 @@ def check_broken_references(errors: list[str]) -> None:
                     errors.append(f"{rel}:{i}: references/{ref_name} does not exist anywhere in skills/*/references/")
 
 
-AGENTS_DIR = REPO_ROOT / "agents"
+AGENTS_DIR = REPO_ROOT / "agent-sources"
 AGENT_SKILLS_RE = re.compile(r"^skills:\s*(.+)$", re.MULTILINE)
 LOADING_SECTION_HEADING = "## Loading the wrapped skill"
 # A skill or agent that tells a model to search from a drive or home root
@@ -242,7 +246,7 @@ CHECKER_PAIRS = [
 
 
 def check_model_profiles(errors: list[str]) -> dict | None:
-    """agents/model-profiles.json is complete: every profile maps every
+    """agent-sources/model-profiles.json is complete: every profile maps every
     tier to a model on every harness, and its ladders are well-formed."""
     rel = PROFILES_PATH.relative_to(REPO_ROOT)
     try:
@@ -298,7 +302,7 @@ def check_agent_routing(errors: list[str]) -> None:
             rank[agent_md.parent.name] = (tiers.index(tier), levels.index(effort))
     for checker, checked in CHECKER_PAIRS:
         if checker in rank and checked in rank and rank[checker] < rank[checked]:
-            errors.append(f"agents/{checker}: ranks below agents/{checked}, which it checks — raise its tier/effort")
+            errors.append(f"agent-sources/{checker}: ranks below agent-sources/{checked}, which it checks — raise its tier/effort")
 
 
 def check_review_dates(errors: list[str], warnings: list[str], today: datetime.date | None = None) -> None:
@@ -396,6 +400,11 @@ def check_host_compat(errors: list[str], export_dirs: list[Path] | None = None) 
         errors.append("host-compat: no exported file was scanned")
 
 
+def check_no_root_agents_dir(errors: list[str]) -> None:
+    if (REPO_ROOT / "agents").exists():
+        errors.append("agents/: plugin sync scans this folder; agent sources belong in agent-sources/")
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -403,6 +412,7 @@ def main() -> int:
     check_frontmatter_and_description(errors)
     check_ecc_mentions(errors)
     check_broken_references(errors)
+    check_no_root_agents_dir(errors)
     check_agents(errors)
     check_agent_routing(errors)
     check_filesystem_wide_search(errors)

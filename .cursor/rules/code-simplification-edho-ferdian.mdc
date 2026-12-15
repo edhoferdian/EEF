@@ -242,4 +242,4 @@ ecosystem's own domain split against `code-review-edho-ferdian`
 (CQ-01/CQ-04/CQ-04b), `dead-code-cleanup-edho-ferdian`, and
 `build-fix-edho-ferdian`'s explicit "never refactor while fixing" rule.
 Built 2026-09-12 per direct user request, after confirming via grep that no
-equivalent skill or agent already existed in `skills/` or `agents/`.
+equivalent skill or agent already existed in `skills/` or `agent-sources/`.

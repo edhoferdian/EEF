@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a thin agents/<name>/AGENT.md stub for every skill under
+"""Generate a thin agent-sources/<name>/AGENT.md stub for every skill under
 skills/ that doesn't already have one.
 
 Every -edho-ferdian skill gets an agent counterpart — not because every
@@ -21,7 +21,7 @@ reasoning: a delegated reviewer that CAN'T write anything is a stronger
 isolation guarantee than one that merely shouldn't.
 
 tier:/effort: are always "standard"/"medium" here (D-060) — never a model
-name; agents/model-profiles.json maps tiers to each harness's models.
+name; agent-sources/model-profiles.json maps tiers to each harness's models.
 Moving a new agent to "light" or "deep" is a deliberate edit made after
 asking "is a wrong answer from it loud or quiet?", not something this
 generator should guess per skill.
@@ -39,7 +39,7 @@ import sys
 
 from lib_skills import SKILLS_DIR, load_skills
 
-AGENTS_DIR = SKILLS_DIR.parent / "agents"
+AGENTS_DIR = SKILLS_DIR.parent / "agent-sources"
 
 # code-review-edho-ferdian is already covered by the hand-tuned pilot
 # agent code-reviewer-edho-ferdian (an actor-noun name predating this
@@ -61,7 +61,7 @@ READ_ONLY_SKILLS = {
 # the skill's own name verbatim — deriving a natural actor-noun for all 33
 # names mechanically isn't reliable ("backend-engineering" -> "backend
 # engineer"? "dead-code-cleanup" -> "dead-code-cleaner"?), and Claude
-# Code's skills/ and agents/ are separate registries, so the identical
+# Code's skills/ and agent-sources/ are separate registries, so the identical
 # name causes no collision.
 def agent_name(skill_name: str) -> str:
     return skill_name

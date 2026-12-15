@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate OpenCode's agent artifacts from agents/*/AGENT.md.
+"""Generate OpenCode's agent artifacts from agent-sources/*/AGENT.md.
 
 OpenCode has no per-agent file format the way Claude Code does — a
 sub-agent is a `agent.<name>` block inside the project's own opencode.json

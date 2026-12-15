@@ -1,6 +1,6 @@
-"""Shared helper for reading agents/*/AGENT.md frontmatter, used by every
+"""Shared helper for reading agent-sources/*/AGENT.md frontmatter, used by every
 export_agents_*.py target-adapter script. Mirrors lib_skills.py's parsing
-approach so both layers (skills/ and agents/) stay consistent.
+approach so both layers (skills/ and agent-sources/) stay consistent.
 """
 import json
 import re
@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-AGENTS_DIR = REPO_ROOT / "agents"
+AGENTS_DIR = REPO_ROOT / "agent-sources"
 PROFILES_PATH = AGENTS_DIR / "model-profiles.json"
 
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
@@ -28,11 +28,11 @@ class Agent:
     tools: str  # comma-separated, as written in frontmatter
     # Harness-neutral routing (D-060): `tier` is light|standard|deep and
     # `effort` is low|medium|high|xhigh. Never a model name — resolve_model()
-    # turns the pair into one per harness via agents/model-profiles.json.
+    # turns the pair into one per harness via agent-sources/model-profiles.json.
     tier: str
     effort: str
     body: str  # markdown body after the frontmatter (the system prompt)
-    dir: Path  # agents/<name>/
+    dir: Path  # agent-sources/<name>/
     # The -edho-ferdian skill(s) this agent wraps, from the comma-separated
     # `skills:` frontmatter field. Harness exporters that support preloading
     # (Claude Code) emit it so the agent never has to go looking for them.
@@ -86,7 +86,7 @@ def _parse_agent_md(agent_md: Path) -> Agent:
 
 
 def load_agents() -> list[Agent]:
-    """Return every agent under agents/, sorted by name."""
+    """Return every agent under agent-sources/, sorted by name."""
     return sorted(
         (_parse_agent_md(p) for p in AGENTS_DIR.glob("*/AGENT.md")),
         key=lambda a: a.name,
@@ -94,7 +94,7 @@ def load_agents() -> list[Agent]:
 
 
 def load_profiles() -> dict:
-    """Return agents/model-profiles.json, the tier -> model mapping (D-060)."""
+    """Return agent-sources/model-profiles.json, the tier -> model mapping (D-060)."""
     return json.loads(PROFILES_PATH.read_text(encoding="utf-8"))
 
 

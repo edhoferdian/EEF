@@ -1,7 +1,7 @@
 ---
 name: agent-delegation-edho-ferdian
 description: >-
-  Realize this ecosystem's named agent roster (agents/*/AGENT.md in the
+  Realize this ecosystem's named agent roster (agent-sources/*/AGENT.md in the
   edho-ferdian ecosystem) inside Hermes, which has no static per-agent
   file format of its own. Use this whenever a task calls for delegating
   to one of the named roles below via Hermes' delegate_task tool, instead
@@ -17,7 +17,7 @@ for each named agent below, call `delegate_task` with `role="leaf"` and
 pass the agent's system prompt as the goal/context, instead of
 improvising a new persona each time the same role is needed again.
 
-Generated from this ecosystem's canonical `agents/*/AGENT.md` — never
+Generated from this ecosystem's canonical `agent-sources/*/AGENT.md` — never
 hand-edit this file, regenerate it instead
 (`python scripts/export_agents_hermes.py`) so it can't drift from the
 canonical definitions the other harnesses' agents are also generated

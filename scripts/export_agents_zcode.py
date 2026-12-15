@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate dist/agents/zcode/*.md — one file per canonical agent under
-agents/, in ZCode's own native Subagent format.
+agent-sources/, in ZCode's own native Subagent format.
 
 Confirmed against a real file ZCode itself wrote (not guessed from source
 alone): the user created one subagent through ZCode's own "New Agent"

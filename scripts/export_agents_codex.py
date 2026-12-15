@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate dist/agents/codex/*.toml — one Codex custom-agent file per
-canonical agent under agents/, installed by `eef-install --target
+canonical agent under agent-sources/, installed by `eef-install --target
 codex-agents` into `.codex/agents/` (or `~/.codex/agents/` with --global).
 
 Codex reads one standalone TOML file per custom agent with `name`,
@@ -12,7 +12,7 @@ never an EEF-only field like `tier` or `skills`.
 
 Field mapping:
   - model / model_reasoning_effort come from the default profile in
-    agents/model-profiles.json (D-060); `eef-install --profile` rewrites
+    agent-sources/model-profiles.json (D-060); `eef-install --profile` rewrites
     both lines for the other profiles at install time.
   - sandbox_mode is "read-only" for agents with no Write/Edit tool (the
     review/audit agents) — the same isolation guarantee their Claude Code
