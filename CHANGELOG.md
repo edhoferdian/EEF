@@ -2,6 +2,20 @@
 
 Generated from conventional commits by `scripts/generate_changelog.py` — do not edit by hand.
 
+## [v1.27.1](https://github.com/edhoferdian/EEF/releases/tag/v1.27.1) — 2026-12-15
+
+### Fixes
+
+- **plugin:** move agent sources to agent-sources/ (#49) ([cd01291](https://github.com/edhoferdian/EEF/commit/cd01291))
+
+### Documentation
+
+- regenerate CHANGELOG.md for v1.27.0 ([facce9f](https://github.com/edhoferdian/EEF/commit/facce9f))
+
+### Maintenance
+
+- bump version to 1.27.1 (agent sources moved to agent-sources/ so plugin sync accepts the plugin) ([a301396](https://github.com/edhoferdian/EEF/commit/a301396))
+
 ## [v1.27.0](https://github.com/edhoferdian/EEF/releases/tag/v1.27.0) — 2026-12-15
 
 ### Refactoring
